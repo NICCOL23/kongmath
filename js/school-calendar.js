@@ -11,6 +11,13 @@
   nearest.dataset.calendarNearest = '';
   nearest.hidden = true;
   heading.after(nearest);
+  function showSelectionHint() {
+    nearest.replaceChildren();
+    nearest.classList.remove('school-calendar-nearest--empty');
+    const title = document.createElement('strong'); title.textContent = 'D-day';
+    const hint = document.createElement('p'); hint.textContent = '학교·학년을 선택해 주세요';
+    nearest.append(title, hint); nearest.hidden = false;
+  }
   function renderNearest(rows, today, message) {
     nearest.replaceChildren();
     const upcoming = rows.filter(row => isExam(row) && row.AA_YMD >= today);
@@ -140,6 +147,7 @@
   async function updateNearest(today) {
     const school = activeSchool;
     const grade = document.querySelector('#report-grade').value;
+    if (!grade) { nearestController?.abort(); nearestKey = ''; showSelectionHint(); return; }
     const start = [monthInput.value, koreaToday().slice(0, 7)].sort().at(-1);
     const key = [school[0], grade, start, today].join(':');
     if (key === nearestKey && (nearestBusy || Date.now() - nearestChecked < 300000)) {
@@ -186,7 +194,7 @@
 
   function render() {
     list.replaceChildren();
-    if (!loaded || !activeSchool) return;
+    if (!loaded || !activeSchool) { if (!schoolInput.value.trim() || !document.querySelector('#report-grade').value) showSelectionHint(); return; }
     const rows = visibleRows();
     const [year, month] = monthInput.value.split('-');
     status.textContent = `${year}년 ${Number(month)}월 · ${examOnly ? '시험 일정' : '전체 일정'} ${rows.length}건`;
@@ -239,12 +247,13 @@
     note.hidden = true;
     retry.hidden = true;
     panel.setAttribute('aria-busy', 'false');
-    panel.hidden = !schoolInput.value.trim();
+    panel.hidden = false;
     activeSchool = findSchool(schoolInput.value.trim()) || null;
     heading.textContent = activeSchool ? activeSchool[1] + ' 시험·학사일정' : '학교 시험·학사일정';
     controls.hidden = !activeSchool;
     const requestedKey = activeSchool ? activeSchool[0] + ':' + monthInput.value : '';
     if (!requestedKey || requestedKey !== updatedKey) { updated.hidden = true; updated.textContent = ''; }
+    if (!schoolInput.value.trim() || !document.querySelector('#report-grade').value) showSelectionHint();
     if (!activeSchool) {
       status.textContent = schoolInput.value.trim()
         ? '이 학교의 일정 연결 정보가 아직 없습니다. 학교 목록에서 등록된 학교를 선택해 주세요.'
