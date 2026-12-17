@@ -112,6 +112,8 @@ function setupChecklist(panel) {
   const content = panel.querySelector('[data-prep-content]');
   const retry = panel.querySelector('[data-prep-retry]');
   const hint = document.querySelector('[data-prep-hint]');
+  const refreshMs = 60000;
+  let refreshTimer;
   let requestId = 0, viewId = 0, controller, evidenceController, inputTimer;
   let reports = [], activeReport = null, loadedKey = '', loadedAt = 0, renderedSignature = '';
   const progressMemory = new Map();
@@ -295,13 +297,14 @@ function setupChecklist(panel) {
     try {
       const found = await collectPrepReports(chosen, controller.signal);
       if (id !== requestId) return;
+      const followedLatest = !activeReport || activeReport.id === reports[0]?.id;
       reports = found; loadedKey = key; loadedAt = Date.now();
       if (!reports.length) {
         viewId++; content.replaceChildren(); activeReport = null; renderedSignature = '';
         status.textContent = '선택한 학교·학년과 연도·학기·시험 조건에 맞는 공개 내신리포트가 없습니다. 다른 조건을 선택해 주세요.';
         return;
       }
-      const selected = sameSelection && activeReport ? reports.find(report => report.id === activeReport.id) || reports[0] : reports[0];
+      const selected = sameSelection && activeReport && !followedLatest ? reports.find(report => report.id === activeReport.id) || reports[0] : reports[0];
       status.textContent = '공개 내신리포트의 ‘다음 시험 대비 포인트’를 원문 그대로 모았습니다.';
       if (renderedSignature !== signature(selected) || !sameSelection) renderReport(selected);
     } catch (error) {
@@ -318,10 +321,23 @@ function setupChecklist(panel) {
   form.addEventListener('submit', () => load(true));
   form.addEventListener('reset', () => { clearTimeout(inputTimer); requestAnimationFrame(() => load(true)); });
   retry.addEventListener('click', () => load(true));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - loadedAt >= 300000) load(true); });
+  function refreshIfReady() {
+    if (document.hidden || !school.value.trim() || !grade.value ||
+        panel.getAttribute('aria-busy') === 'true' || panel.querySelector('a[aria-busy="true"]') ||
+        document.getElementById('km-article-reader')?.open) return;
+    load(true);
+  }
+  function startRefresh() {
+    clearInterval(refreshTimer);
+    refreshTimer = setInterval(refreshIfReady, refreshMs);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - loadedAt >= refreshMs) refreshIfReady();
+  });
   window.addEventListener('online', () => load(true));
-  window.addEventListener('pagehide', () => { controller?.abort(); evidenceController?.abort(); });
-  window.addEventListener('pageshow', event => { if (event.persisted) load(true); });
+  window.addEventListener('pagehide', () => { clearInterval(refreshTimer); controller?.abort(); evidenceController?.abort(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) { startRefresh(); load(true); } });
+  startRefresh();
   load();
 }
 const panel = document.getElementById('exam-prep-checklist');
