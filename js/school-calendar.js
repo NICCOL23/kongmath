@@ -239,6 +239,12 @@
     monthInput.value = next.toISOString().slice(0, 7);
     load();
   });
+  document.querySelector('[data-calendar-shortcut]')?.addEventListener('click', () => {
+    const hasSchool = Boolean(findSchool(schoolInput.value.trim()));
+    const target = hasSchool ? panel : form;
+    target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    (hasSchool ? heading : schoolInput).focus({ preventScroll: true });
+  });
   let refreshTimer;
   function startRefreshTimer() {
     clearInterval(refreshTimer);

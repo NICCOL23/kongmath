@@ -30,3 +30,16 @@
   #school-calendar input { width:calc(100% - 112px); flex:1 1 120px; }
   #school-calendar .school-calendar-event { grid-template-columns:82px minmax(0,1fr); gap:8px; padding:12px 6px; font-size:14px; }
 }
+
+/* 제목 옆에서 현재 페이지의 학교 선택·일정 영역으로 바로 이동합니다. */
+#treatment.exam-reports .treatment-title { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 24px; }
+#treatment.exam-reports .treatment-title > h2 { grid-column:1; grid-row:1; margin:0; }
+#treatment.exam-reports .treatment-title > p { grid-column:1 / -1; grid-row:2; }
+#treatment.exam-reports .school-calendar-shortcut { grid-column:2; grid-row:1; display:inline-flex; justify-content:center; align-items:center; gap:18px; box-sizing:border-box; min-height:56px; padding:14px 20px; border:2px solid #087bff; border-radius:10px; background:#182d4d; color:#fff; font:inherit; font-size:18px; font-weight:700; line-height:1.4; cursor:pointer; }
+#treatment.exam-reports .school-calendar-shortcut:hover { background:#244368; }
+#treatment.exam-reports .school-calendar-shortcut:focus-visible { outline:3px solid #087bff; outline-offset:4px; }
+#school-calendar, #exam-report-search { scroll-margin-top:120px; }
+@media(max-width:600px) {
+  #treatment.exam-reports .treatment-title { grid-template-columns:minmax(0,1fr); gap:12px; }
+  #treatment.exam-reports .school-calendar-shortcut { grid-column:1; grid-row:3; width:100%; min-height:50px; padding:12px 14px; font-size:16px; }
+}

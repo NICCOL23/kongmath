@@ -47,7 +47,7 @@
   <script defer src="js/exam-reports.js?v=school-alias-merge-1"></script>
 <link rel="stylesheet" href="css/board-theme.css?v=1.24.1">
 <link rel="stylesheet" href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_board_design_css&amp;board=reports">
-<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=1"><script defer src="js/school-calendar.js?v=auto-refresh-1"></script></head>
+<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=title-shortcut-1"><script defer src="js/school-calendar.js?v=title-shortcut-1"></script></head>
 
 <body>
   <div id="wrap">
@@ -72,6 +72,7 @@
         <div class="inner">
           <div class="treatment-title">
             <h2 id="exam-reports-title">공쌤의 <span>내신리포트</span></h2>
+            <button type="button" class="school-calendar-shortcut" data-calendar-shortcut aria-controls="school-calendar" aria-label="학교 시험·학사일정 바로 보기"><span>학교 시험·학사일정</span><span aria-hidden="true">↓</span></button>
             <p>2026학년도 2학기 학교별 수학 기출문제 분석</p>
           </div>
           <div class="exam-report-tools">
@@ -90,7 +91,7 @@
             <noscript><p><a href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_exam_reports">전체 분석 글과 사진 읽기</a></p></noscript>
           </div>
           <section id="school-calendar" aria-labelledby="school-calendar-heading" aria-busy="false">
-            <h3 id="school-calendar-heading" data-calendar-heading>학교 시험·학사일정</h3>
+            <h3 id="school-calendar-heading" tabindex="-1" data-calendar-heading>학교 시험·학사일정</h3>
             <div data-calendar-controls hidden>
               <div class="school-calendar-month">
                 <label for="school-calendar-month">일정 조회 월</label>
