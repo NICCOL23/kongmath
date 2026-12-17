@@ -95,25 +95,16 @@ function setup() {
   }
   function show(school, grade, exam, message, checked = false) {
     card.replaceChildren();
-    const label = document.createElement('p');
-    label.textContent = school[1] + ' · ' + grade + ' · 가장 가까운 시험';
     const value = document.createElement('strong');
     value.textContent = exam ? examCountdown(exam.AA_YMD, koreaToday().replaceAll('-', '')) : message;
     card.classList.toggle('home-exam-dday--message', !exam);
-    card.append(label, value);
+    card.append(value);
     if (exam) {
       const detail = document.createElement('p');
       detail.textContent = exam.AA_YMD.slice(0,4) + '년 ' + Number(exam.AA_YMD.slice(4,6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
       card.append(detail);
     }
-    if (checked) {
-      const note = document.createElement('p'); note.className = 'home-exam-dday__note';
-      note.textContent = '마지막 확인: ' + new Date().toLocaleString('ko-KR', {timeZone:'Asia/Seoul',hourCycle:'h23'}) + ' (한국 시간) · 5분마다 자동 확인';
-      card.append(note);
-    }
-    const source = document.createElement('p'); source.className = 'home-exam-dday__note';
-    source.textContent = '학교 공개 시험 일정 기준 · 수학 과목별 시험일은 학교의 최종 안내를 확인해 주세요.';
-    card.append(source); card.hidden = false;
+    card.hidden = false;
   }
   async function load() {
     const id = ++version; controller?.abort(); controller = new AbortController();
