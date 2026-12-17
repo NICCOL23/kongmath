@@ -53,3 +53,11 @@
 
 .home-school-calendar .home-school-picker__trigger{position:relative;justify-content:center;text-align:center;padding-left:32px;padding-right:32px}
 .home-school-calendar .home-school-picker__trigger > span:last-child{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1}
+
+.home-exam-dday{grid-column:1/-1;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:18px 24px;border:1px solid #bfd5ed;border-radius:10px;background:#edf5ff;text-align:center;color:#163454}
+.home-exam-dday[hidden]{display:none}
+.home-exam-dday p{margin:0;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.home-exam-dday strong{display:block;margin:6px 0;font-size:32px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.home-exam-dday--message strong{font-size:18px;font-weight:600}
+.home-exam-dday .home-exam-dday__note{margin-top:6px;font-size:13px;color:#526178}
+@media(max-width:960px){.home-exam-dday{margin-top:16px;padding:16px}.home-exam-dday strong{font-size:26px}.home-exam-dday--message strong{font-size:17px}}
