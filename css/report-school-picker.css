@@ -24,3 +24,5 @@
 @media(max-width:600px){.exam-report-search .report-school{width:100%;flex-basis:100%}}
 
 .exam-report-search #report-school{height:56px;min-height:56px}
+
+.exam-report-search :is(#report-grade,#report-year,#report-term,#report-exam){height:56px;min-height:56px}
