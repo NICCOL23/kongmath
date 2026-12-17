@@ -6,12 +6,16 @@ function setupPracticeLink() {
   if (!entry || !school || !grade || !form) return;
   const link = entry.querySelector('[data-practice-link]');
   const compare = document.createElement('a'); compare.dataset.comparisonLink = ''; entry.append(compare);
+  const trend = document.createElement('a'); trend.dataset.examTrendLink = ''; trend.textContent = '지난 시험 변화 비교 →'; entry.append(trend);
   function update() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
-    entry.hidden = !(middle || high);
+    const hasTrend = ['항도중','부산항도중','항도중학교'].includes(name) && grade.value === '중1';
+    entry.hidden = !(middle || high || hasTrend);
+    link.hidden = !(middle || high); compare.hidden = link.hidden; trend.hidden = !hasTrend;
     if (entry.hidden) return;
+    if (hasTrend) { trend.href = 'exam-trend.html?school=항도중&grade=중1&year=2026&v=1'; return; }
     const set = middle ? 'middle' : 'high';
     compare.href = 'solution-compare.html?set=' + set + '&v=entry-20261217';
     compare.textContent = '서술형 풀이 비교 →';

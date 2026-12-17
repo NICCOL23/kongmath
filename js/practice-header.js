@@ -6,11 +6,13 @@ export function reportFallback(set, href) {
 export function allowedReturn(referrer, href) {
   try {
     const url = new URL(referrer);
-    if (url.origin === new URL(href).origin && ['/', '/index.html', '/reports.html', '/practice-sample.html', '/solution-compare.html'].includes(url.pathname)) return url.href;
+    if (url.origin === new URL(href).origin && ['/', '/index.html', '/reports.html', '/practice-sample.html', '/solution-compare.html', '/exam-trend.html'].includes(url.pathname)) return url.href;
   } catch {}
   return null;
 }
 class PracticeHeader extends HTMLElement {
+  static get observedAttributes() { return ['return-to']; }
+  attributeChangedCallback() { this.refreshReturn?.(); }
   connectedCallback() {
     if (this.dataset.ready) return;
     this.dataset.ready = 'true';
@@ -19,8 +21,11 @@ class PracticeHeader extends HTMLElement {
     const previous = allowedReturn(document.referrer, location.href);
     const update = selectedSet => {
       const set = typeof selectedSet === 'string' ? selectedSet : document.querySelector('.choices [aria-pressed="true"]')?.dataset.target;
-      back.href = previous || reportFallback(set, location.href);
+      let configured = null;
+      try { const value = this.getAttribute('return-to'); if (value) configured = allowedReturn(new URL(value,location.href).href,location.href); } catch {}
+      back.href = previous || configured || reportFallback(set, location.href);
     };
+    this.refreshReturn = () => update();
     update();
     document.querySelectorAll('[data-target]').forEach(button => button.addEventListener('click', () => update(button.dataset.target)));
     back.addEventListener('click', event => {
