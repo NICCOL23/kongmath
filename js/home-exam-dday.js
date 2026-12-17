@@ -106,12 +106,19 @@ function setup() {
     }
     card.hidden = false;
   }
+  function showSelectionHint() {
+    card.replaceChildren();
+    card.classList.remove('home-exam-dday--message');
+    const title = document.createElement('strong'); title.textContent = 'D-day';
+    const hint = document.createElement('p'); hint.textContent = '학교·학년을 선택해 주세요';
+    card.append(title, hint); card.hidden = false;
+  }
   async function load() {
     const id = ++version; controller?.abort(); controller = new AbortController();
     const signal = controller.signal;
     const {school, grade} = state();
-    if (!school || !grade) { card.hidden = true; return; }
-    if (grade[0] !== (school[0].startsWith('715') ? '고' : '중')) { card.hidden = true; gradeField.value = ''; return; }
+    if (!school || !grade) { showSelectionHint(); return; }
+    if (grade[0] !== (school[0].startsWith('715') ? '고' : '중')) { gradeField.value = ''; showSelectionHint(); return; }
     show(school,grade,null,'일정 확인 중…');
     const today = koreaToday().replaceAll('-', '');
     const [year,month] = koreaToday().slice(0,7).split('-').map(Number);
