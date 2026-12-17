@@ -6,6 +6,30 @@
   const form = document.querySelector('#exam-report-search');
   const controls = panel.querySelector('[data-calendar-controls]');
   const heading = panel.querySelector('[data-calendar-heading]');
+  const nearest = document.createElement('div');
+  nearest.className = 'school-calendar-nearest';
+  nearest.dataset.calendarNearest = '';
+  nearest.hidden = true;
+  heading.after(nearest);
+  function renderNearest(rows, today) {
+    nearest.replaceChildren();
+    const upcoming = rows.filter(row => isExam(row) && row.AA_YMD >= today);
+    const exam = upcoming[0];
+    const label = document.createElement('p');
+    label.textContent = monthInput.value.replace('-', '년 ') + '월 · 가장 가까운 시험';
+    const value = document.createElement('strong');
+    nearest.classList.toggle('school-calendar-nearest--empty', !exam);
+    if (exam) {
+      value.textContent = examCountdown(exam.AA_YMD, today);
+      const detail = document.createElement('p');
+      detail.textContent = Number(exam.AA_YMD.slice(4, 6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
+      nearest.append(label, value, detail);
+    } else {
+      value.textContent = '조회 월에 오늘 이후의 공개 시험 일정이 없습니다.';
+      nearest.append(label, value);
+    }
+    nearest.hidden = false;
+  }
   const status = panel.querySelector('[data-calendar-status]');
   const updated = document.createElement('p');
   updated.className = 'exam-prep__report-meta';
@@ -125,6 +149,7 @@
     }
     const today = koreaToday().replaceAll('-', '');
     renderedDay = today;
+    renderNearest(rows, today);
     for (const row of rows) {
       const item = document.createElement('li');
       item.className = 'school-calendar-event';
@@ -159,6 +184,7 @@
     controller?.abort();
     controller = new AbortController();
     loaded = false;
+    nearest.hidden = true;
     activeRows = [];
     list.replaceChildren();
     note.hidden = true;
