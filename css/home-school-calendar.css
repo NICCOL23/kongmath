@@ -19,9 +19,9 @@
 @media(max-width:360px){.home-school-calendar{padding:20px 16px}.home-school-calendar__title h3{font-size:20px}}
 
 @media(min-width:961px){
- .home-school-calendar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px}
+ .home-school-calendar{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:24px}
  .home-school-calendar__title{white-space:nowrap}
- .home-school-calendar__form{grid-template-columns:minmax(180px,320px) auto;justify-content:start;gap:12px}
+ .home-school-calendar__form{grid-template-columns:minmax(180px,320px) auto;justify-content:start;align-items:center;gap:12px}
  .home-school-calendar button{white-space:nowrap}
 }
 
@@ -46,3 +46,5 @@
 .home-school-picker__check{visibility:hidden;flex-shrink:0}
 .home-school-picker__option[aria-selected=true] .home-school-picker__check{visibility:visible}
 @media(max-width:960px){.home-school-picker__panel{width:100%;max-width:none}.home-school-picker__header{gap:8px;padding-left:12px}.home-school-picker__header h4{font-size:17px}.home-school-calendar .home-school-picker__option{padding:10px 8px}}
+
+.home-school-calendar__form > button[type="submit"]{font-size:18px;min-height:56px;padding:13px 20px}
