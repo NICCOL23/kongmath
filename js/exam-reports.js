@@ -13,6 +13,7 @@
   function chooseSchool(value) {
     const direct = value === '__direct';
     schoolSelect.value = direct ? '' : value;
+    schoolSelect.dispatchEvent(new Event('change', { bubbles: true }));
     schoolSelect.placeholder = direct ? '학교명 직접 입력' : '전체 학교';
     closeSchools();
     schoolSelect.focus();

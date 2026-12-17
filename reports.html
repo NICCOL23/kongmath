@@ -44,10 +44,10 @@
   <link rel="stylesheet" href="css/kongmath.css?v=blur-removal">
   <script defer src="js/footer-component.js?v=managed-layout"></script>
   <link rel="stylesheet" href="css/exam-reports.css?v=title-content-align">
-  <script defer src="js/exam-reports.js?v=ten-pages-1"></script>
+  <script defer src="js/exam-reports.js?v=school-calendar-1"></script>
 <link rel="stylesheet" href="css/board-theme.css?v=1.24.1">
 <link rel="stylesheet" href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_board_design_css&amp;board=reports">
-<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script></head>
+<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=1"><script defer src="js/school-calendar.js?v=1"></script></head>
 
 <body>
   <div id="wrap">
@@ -89,6 +89,26 @@
             <button id="exam-report-retry" type="button" hidden>다시 불러오기</button>
             <noscript><p><a href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_exam_reports">전체 분석 글과 사진 읽기</a></p></noscript>
           </div>
+          <section id="school-calendar" aria-labelledby="school-calendar-heading" aria-busy="false">
+            <h3 id="school-calendar-heading" data-calendar-heading>학교 시험·학사일정</h3>
+            <a class="school-calendar-source" href="https://www.data.go.kr/data/15137088/openapi.do" target="_blank" rel="noopener noreferrer">나이스 학사일정 자료 안내 ↗</a>
+            <div data-calendar-controls hidden>
+              <div class="school-calendar-month">
+                <label for="school-calendar-month">일정 조회 월</label>
+                <button type="button" data-calendar-step="-1" aria-label="이전 달">이전</button>
+                <input id="school-calendar-month" type="month" min="2000-01" max="2100-12" data-calendar-month>
+                <button type="button" data-calendar-step="1" aria-label="다음 달">다음</button>
+              </div>
+              <div class="school-calendar-filters" role="group" aria-label="학사일정 종류">
+                <button type="button" data-calendar-filter="all" aria-pressed="true">전체 일정</button>
+                <button type="button" data-calendar-filter="exams" aria-pressed="false">시험 일정</button>
+              </div>
+            </div>
+            <p data-calendar-status role="status">위에서 학교를 선택하면 시험·방학·개학 등 학사일정을 볼 수 있습니다.</p>
+            <button type="button" data-calendar-retry hidden>일정 다시 불러오기</button>
+            <ul data-calendar-list tabindex="0" aria-label="선택한 학교의 월별 학사일정"></ul>
+            <p data-calendar-note hidden></p>
+          </section>
           <ul class="exam-report-list" id="exam-report-results" aria-busy="true"></ul>
           <nav class="exam-report-paging" id="exam-report-paging" aria-label="분석 목록 페이지"></nav>
         </div>
