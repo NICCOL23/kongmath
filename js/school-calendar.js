@@ -15,18 +15,16 @@
     nearest.replaceChildren();
     const upcoming = rows.filter(row => isExam(row) && row.AA_YMD >= today);
     const exam = upcoming[0];
-    const label = document.createElement('p');
-    label.textContent = '가장 가까운 시험 · ' + (document.querySelector('#report-grade').value || '전체 학년');
     const value = document.createElement('strong');
     nearest.classList.toggle('school-calendar-nearest--empty', !exam);
     if (exam) {
-      value.textContent = examCountdown(exam.AA_YMD, today);
+      value.textContent = examCountdown(exam.AA_YMD, today).split(' · ')[0];
       const detail = document.createElement('p');
-      detail.textContent = exam.AA_YMD.slice(0, 4) + '년 ' + Number(exam.AA_YMD.slice(4, 6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
-      nearest.append(label, value, detail);
+      detail.textContent = exam.AA_YMD.slice(0, 4) + '년 ' + Number(exam.AA_YMD.slice(4, 6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM + (exam.AA_YMD === today ? ' · 오늘 시험' : '');
+      nearest.append(value, detail);
     } else {
-      value.textContent = message || '앞으로의 시험 일정을 확인하고 있습니다.';
-      nearest.append(label, value);
+      value.textContent = message || '일정 확인 중…';
+      nearest.append(value);
     }
     nearest.hidden = false;
   }
@@ -175,12 +173,12 @@
         if (candidates.length) { nearestRows = candidates; break; }
       }
       if (signal.aborted || key !== nearestKey) return;
-      nearestMessage = start + ' ~ ' + endLabel + '에 공개된 예정 시험 일정이 없습니다.';
+      nearestMessage = '예정 시험 없음';
       nearestChecked = Date.now();
       renderNearest(nearestRows, today, nearestMessage);
     } catch {
       if (signal.aborted || key !== nearestKey) return;
-      nearestMessage = '다음 시험 일정을 확인하지 못했습니다. 잠시 후 자동으로 다시 확인합니다.';
+      nearestMessage = '일정을 불러오지 못했습니다';
       nearestChecked = Date.now();
       renderNearest([], today, nearestMessage);
     } finally { if (key === nearestKey && !signal.aborted) nearestBusy = false; }
