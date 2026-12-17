@@ -49,4 +49,4 @@
 
 .home-school-calendar__form > button[type="submit"]{font-size:18px;min-height:56px;padding:13px 20px}
 
-.home-school-calendar .home-school-picker__trigger{min-height:56px;font-size:18px}
+.home-school-calendar .home-school-picker__trigger{min-height:56px;font-size:18px;font-weight:700}
