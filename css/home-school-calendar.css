@@ -82,3 +82,5 @@
  .home-school-calendar .home-exam-dday--message strong{font-size:17px;line-height:1.5}
  .home-school-calendar .home-exam-dday p{font-size:14px}
 }
+.home-school-calendar .home-school-calendar__form .home-practice-link{font-size:18px;font-weight:700}
+@media(min-width:1200px){.home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(160px,220px) 120px auto minmax(150px,180px)}}
