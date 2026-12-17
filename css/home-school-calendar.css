@@ -1,5 +1,5 @@
 /* 메인 학교 선택 카드 전용. 기존 문구·사진·다른 페이지는 보존합니다. */
-.home-school-calendar{box-sizing:border-box;position:relative;width:calc(100% - 32px);max-width:960px;margin:32px auto;padding:22px 24px 24px;border:1px solid #d7e1ec;border-radius:16px;background:#fff;box-shadow:0 8px 28px #1836530a;color:#163454}
+.home-school-calendar{box-sizing:border-box;position:relative;width:calc(100% - 40px);max-width:1420px;margin:32px auto;padding:22px 24px 24px;border:1px solid #d7e1ec;border-radius:16px;background:#fff;box-shadow:0 8px 28px #1836530a;color:#163454}
 .home-school-calendar__title{display:flex;align-items:center;gap:10px}
 .home-school-calendar__title h3{margin:0;font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.04em}
 .home-school-calendar__icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;background:#f4f0e5;color:#735315;font-size:24px;line-height:1}
