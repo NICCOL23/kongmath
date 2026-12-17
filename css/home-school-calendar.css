@@ -72,3 +72,13 @@
  .home-school-calendar .home-exam-dday{grid-column:auto;margin:0;padding:14px 16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
  .home-school-calendar .home-exam-dday[hidden]{display:none}
 }
+/* 학교·학년·보기·연습문제·D-day를 넓은 PC에서 한 줄로 배치합니다. */
+@media(min-width:1200px){
+ .home-school-calendar:has(.home-exam-dday:not([hidden])){grid-template-columns:auto minmax(0,1fr) 160px;gap:14px}
+ .home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(160px,220px) 120px auto minmax(120px,160px);gap:10px}
+ .home-school-calendar .home-school-calendar__form .home-practice-link{grid-column:auto;min-height:56px;padding:4px 6px;font-size:15px;white-space:nowrap}
+ .home-school-calendar .home-exam-dday{padding:10px;min-height:56px;align-self:center}
+ .home-school-calendar .home-exam-dday strong{margin:0;font-size:28px}
+ .home-school-calendar .home-exam-dday--message strong{font-size:17px;line-height:1.5}
+ .home-school-calendar .home-exam-dday p{font-size:14px}
+}

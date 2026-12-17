@@ -13,7 +13,8 @@ function setupHomePractice() {
     link.hidden = !(middle || high);
     if (link.hidden) return;
     link.href = 'practice-sample.html?set=' + (middle ? 'middle' : 'high') + '&v=retry-20261217';
-    link.textContent = (middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 · 정답·해설 보기 →';
+    link.setAttribute('aria-label',(middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 정답·해설 보기');
+    link.textContent = '연습문제 5개 →';
   }
   school.addEventListener('change',update);
   grade.addEventListener('change',update);
