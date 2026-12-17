@@ -50,3 +50,4 @@
 #school-calendar .school-calendar-nearest strong{margin:6px 0;font-size:32px;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
 #school-calendar .school-calendar-nearest--empty strong{font-size:18px;font-weight:600}
 @media(max-width:600px){#school-calendar .school-calendar-nearest{padding:16px}#school-calendar .school-calendar-nearest strong{font-size:26px}#school-calendar .school-calendar-nearest--empty strong{font-size:17px}}
+#school-calendar .school-calendar-nearest{text-align:center}
