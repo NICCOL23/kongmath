@@ -12,7 +12,7 @@ function setupHomePractice() {
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
     link.hidden = !(middle || high);
     if (link.hidden) return;
-    link.href = 'practice-sample.html?set=' + (middle ? 'middle' : 'high');
+    link.href = 'practice-sample.html?set=' + (middle ? 'middle' : 'high') + '&v=retry-20261217';
     link.textContent = (middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 · 정답·해설 보기 →';
   }
   school.addEventListener('change',update);
