@@ -61,3 +61,6 @@
 .home-exam-dday--message strong{font-size:18px;font-weight:600}
 .home-exam-dday .home-exam-dday__note{margin-top:6px;font-size:13px;color:#526178}
 @media(max-width:960px){.home-exam-dday{margin-top:16px;padding:16px}.home-exam-dday strong{font-size:26px}.home-exam-dday--message strong{font-size:17px}}
+
+.home-school-calendar #home-report-grade{min-height:56px;font-size:18px;font-weight:700;text-align:center;text-align-last:center;padding:11px 28px;color:#163454}
+@media(min-width:961px){.home-school-calendar__form{grid-template-columns:minmax(180px,280px) 130px auto}}

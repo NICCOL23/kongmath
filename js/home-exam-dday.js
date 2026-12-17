@@ -64,25 +64,34 @@ function setup() {
 
   const preferenceKey = 'km.reportSchoolGrade.v1';
   const form = select.closest('form');
-  const gradeField = document.createElement('input');
-  gradeField.type = 'hidden'; gradeField.name = 'grade'; form.append(gradeField);
+  const gradeField = document.getElementById('home-report-grade');
   const card = document.createElement('div'); card.className = 'home-exam-dday';
   card.dataset.homeExamDday = ''; card.hidden = true; box.append(card);
   let controller, version = 0, timer;
   function preference() {
     try {
       const saved = JSON.parse(localStorage.getItem(preferenceKey) || 'null');
-      if (saved && typeof saved.school === 'string' && saved.school.length <= 80 && /^(고|중)[123]$/.test(saved.grade)) return saved;
+      if (saved && typeof saved.school === 'string' && saved.school.length <= 80 && (saved.grade === '' || /^(고|중)[123]$/.test(saved.grade))) return saved;
     } catch {}
     return null;
   }
-  function state() {
-    const saved = preference();
+  function syncGrades() {
     const school = findSchool(select.value);
-    const remembered = saved && school && findSchool(saved.school)?.[0] === school[0];
-    const grade = remembered ? saved.grade : '';
-    gradeField.value = grade;
-    return {school, grade};
+    const level = school ? (school[0].startsWith('715') ? '고' : '중') : '';
+    for (const option of gradeField.options) {
+      option.disabled = Boolean(option.value && level && option.value[0] !== level);
+      option.hidden = option.disabled;
+    }
+    if (gradeField.value && level && gradeField.value[0] !== level) gradeField.value = '';
+  }
+  function remember() {
+    try {
+      if (!select.value && !gradeField.value) localStorage.removeItem(preferenceKey);
+      else localStorage.setItem(preferenceKey,JSON.stringify({school:select.value,grade:gradeField.value}));
+    } catch {}
+  }
+  function state() {
+    return {school:findSchool(select.value),grade:/^(고|중)[123]$/.test(gradeField.value) ? gradeField.value : ''};
   }
   function show(school, grade, exam, message, checked = false) {
     card.replaceChildren();
@@ -133,11 +142,13 @@ function setup() {
     const saved = preference();
     const school = saved && findSchool(saved.school);
     const option = school && [...select.options].find(option=>findSchool(option.value)?.[0] === school[0]);
-    if (option) { select.value = option.value; select.dispatchEvent(new Event('change',{bubbles:true})); }
-    else load();
+    if (option) { select.value = option.value; gradeField.value = saved.grade; select.dispatchEvent(new Event('change',{bubbles:true})); }
+    else { syncGrades(); load(); }
   }
-  select.addEventListener('change',load);
-  window.addEventListener('storage',event=>{if(event.key===preferenceKey || event.key===null)restore();});
+  select.addEventListener('change',()=>{syncGrades();remember();load();});
+  gradeField.addEventListener('change',()=>{syncGrades();remember();load();});
+  form.addEventListener('submit',remember);
+  window.addEventListener('storage',event=>{if(event.key===preferenceKey || event.key===null){if(event.newValue===null){select.value='';gradeField.value='';select.dispatchEvent(new Event('change',{bubbles:true}));}else restore();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore();});
   window.addEventListener('online',load);
   function start(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load();},300000);}
