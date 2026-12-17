@@ -21,6 +21,6 @@
 @media(min-width:961px){
  .home-school-calendar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px}
  .home-school-calendar__title{white-space:nowrap}
- .home-school-calendar__form{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .home-school-calendar__form{grid-template-columns:minmax(180px,320px) auto;justify-content:end;gap:12px}
  .home-school-calendar button{white-space:nowrap}
 }
