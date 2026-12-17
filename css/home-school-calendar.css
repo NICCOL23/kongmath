@@ -64,3 +64,11 @@
 
 .home-school-calendar #home-report-grade{min-height:56px;font-size:18px;font-weight:700;text-align:center;text-align-last:center;padding:11px 28px;color:#163454}
 @media(min-width:961px){.home-school-calendar__form{grid-template-columns:minmax(180px,280px) 130px auto}}
+
+/* 넓은 PC 화면에서는 오른쪽 여백에 시험 안내를 함께 배치합니다. */
+@media(min-width:1200px){
+ .home-school-calendar:has(.home-exam-dday:not([hidden])){grid-template-columns:auto auto minmax(240px,1fr);justify-content:stretch;gap:20px}
+ .home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(180px,240px) 100px auto}
+ .home-school-calendar .home-exam-dday{grid-column:auto;margin:0;padding:14px 16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .home-school-calendar .home-exam-dday[hidden]{display:none}
+}
