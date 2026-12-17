@@ -360,6 +360,29 @@
   }
 
   const initialParams = new URLSearchParams(location.search);
+  const preferenceKey = 'km.reportSchoolGrade.v1';
+  const gradeSelect = document.querySelector('#report-grade');
+  const validGrade = value => typeof value === 'string' && [...gradeSelect.options].some(option => option.value === value);
+  function rememberSelection() {
+    try {
+      const school = canonicalSchool(schoolSelect.value);
+      const grade = validGrade(gradeSelect.value) ? gradeSelect.value : '';
+      if (school.length > 80) return;
+      if (!school && !grade) localStorage.removeItem(preferenceKey);
+      else localStorage.setItem(preferenceKey, JSON.stringify({ school, grade }));
+    } catch { /* 저장소가 차단되어도 기존 검색은 계속 동작합니다. */ }
+  }
+  // 공유한 검색 조건과 직접 본문 링크가 저장된 선택보다 우선합니다.
+  const hasLinkedSelection = initialParams.has('school') || initialParams.has('grade') || /^#report-(?:wp-)?\d+$/.test(location.hash);
+  if (!hasLinkedSelection) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(preferenceKey) || 'null');
+      if (saved && typeof saved.school === 'string' && saved.school.length <= 80 && validGrade(saved.grade)) {
+        schoolSelect.value = canonicalSchool(saved.school);
+        gradeSelect.value = saved.grade;
+      }
+    } catch { /* 손상된 저장 값은 사용하지 않습니다. */ }
+  }
 
   for (const element of form.elements) {
     if (element.name && initialParams.has(element.name)) element.value = initialParams.get(element.name);
@@ -370,6 +393,7 @@
 
   function applySearch() {
     schoolSelect.value = canonicalSchool(schoolSelect.value);
+    rememberSelection();
     closeSchools();
     const params = searchParams();
     for (const [key, value] of [...params]) if (!value) params.delete(key);
@@ -377,11 +401,13 @@
     loadReports();
   }
   schoolSelect.addEventListener('change', applySearch);
+  gradeSelect.addEventListener('change', rememberSelection);
   form.addEventListener('submit', event => {
     event.preventDefault();
     applySearch();
   });
   form.addEventListener('reset', () => {
+    try { localStorage.removeItem(preferenceKey); } catch {}
     closeSchools();
     history.replaceState(null, '', location.pathname);
     requestAnimationFrame(() => {
