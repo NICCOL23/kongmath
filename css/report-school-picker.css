@@ -16,3 +16,9 @@
 .report-school-panel #report-school-options [role=option]:hover,.report-school-panel #report-school-options .school-option-active{background:#f3f7fb;outline:2px solid #0068dc;outline-offset:-2px}
 .report-school-panel .school-options-hint{grid-column:1/-1}
 @media(max-width:960px){.report-school-panel__header{padding-left:12px;gap:8px}.report-school-panel #report-school-options [role=option]{padding:10px 8px}}
+
+.exam-report-search #report-school{font-size:18px;font-weight:700;text-align:center;padding-left:24px;padding-right:24px;color:#163454}
+.exam-report-search #report-school-toggle{font-size:12px;font-weight:700;color:#163454;top:50%;transform:translateY(-50%);width:24px}
+.exam-report-search .report-school{width:180px}
+.exam-report-search #report-school::placeholder{color:#163454;opacity:1}
+@media(max-width:600px){.exam-report-search .report-school{width:100%;flex-basis:100%}}
