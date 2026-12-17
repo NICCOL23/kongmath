@@ -1,0 +1,27 @@
+function setupPracticeLink() {
+  const entry = document.getElementById('report-practice-entry');
+  const school = document.getElementById('report-school');
+  const grade = document.getElementById('report-grade');
+  const form = document.getElementById('exam-report-search');
+  if (!entry || !school || !grade || !form) return;
+  const link = entry.querySelector('[data-practice-link]');
+  function update() {
+    const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
+    const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
+    const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
+    entry.hidden = !(middle || high);
+    if (entry.hidden) return;
+    const set = middle ? 'middle' : 'high';
+    link.href = 'practice-sample.html?set=' + set;
+    link.textContent = (middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 · 정답·해설 보기 →';
+  }
+  school.addEventListener('change',update);
+  school.addEventListener('input',update);
+  grade.addEventListener('change',update);
+  form.addEventListener('submit',update);
+  form.addEventListener('reset',()=>requestAnimationFrame(update));
+  window.addEventListener('pageshow',update);
+  update();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setupPracticeLink,{once:true});
+else setupPracticeLink();
