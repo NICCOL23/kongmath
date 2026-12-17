@@ -1,0 +1,26 @@
+#exam-prep-checklist{box-sizing:border-box;width:calc(100% - 32px);max-width:960px;margin:0 auto 24px;padding:24px;border:1px solid #d5dfeb;border-radius:12px;background:#fff;color:#163454;scroll-margin-top:112px}
+#exam-prep-checklist[hidden]{display:none}
+.exam-prep__hint{box-sizing:border-box;width:calc(100% - 32px);max-width:960px;margin:0 auto 20px;color:#465a70;font-size:16px;line-height:1.6}
+.exam-prep__hint[hidden]{display:none}
+#exam-prep-checklist h3{margin:0 0 10px;font-size:22px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#exam-prep-checklist [data-prep-status]{margin:0 0 16px;color:#465a70;font-size:16px;line-height:1.6}
+.exam-prep__report-picker{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:12px}
+.exam-prep__report-picker label{font-size:18px;font-weight:700;white-space:nowrap}
+.exam-prep__report-picker select{box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:10px 12px;border:1px solid #a4b5c9;border-radius:8px;background:#fff;color:#163454;font:inherit;font-size:16px}
+.exam-prep__report-title{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.exam-prep__report-meta{margin:0 0 16px;color:#596b7c;font-size:14px;line-height:1.6}
+.exam-prep__progress{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:8px;background:#edf5fb;color:#163454;font-size:16px;font-weight:700}
+.exam-prep__list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.exam-prep__item{min-width:0;padding:16px;border:1px solid #dce5ef;border-radius:10px;background:#f9fbfd}
+.exam-prep__check-label{display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer}
+.exam-prep__check-label input{flex-shrink:0;width:24px;height:24px;margin:2px 0 0;accent-color:#163454;cursor:pointer}
+.exam-prep__item-title{font-size:18px;font-weight:700;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.exam-prep__detail{margin:4px 0 8px 36px;color:#465a70;font-size:16px;line-height:1.75;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.exam-prep__source-link{display:inline-flex;align-items:center;min-height:44px;margin-left:36px;color:#005bbf;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.exam-prep__footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.exam-prep__storage{margin:0;color:#596b7c;font-size:14px;line-height:1.6}
+#exam-prep-checklist button{box-sizing:border-box;min-height:44px;padding:8px 14px;border:1px solid #a4b5c9;border-radius:8px;background:#fff;color:#163454;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
+#exam-prep-checklist button[hidden]{display:none}
+#exam-prep-checklist :is(input,select,button,a):focus-visible{outline:3px solid #0068dc;outline-offset:3px}
+.exam-prep__empty{font-size:16px;line-height:1.7}
+@media(max-width:600px){#exam-prep-checklist{padding:20px 16px}#exam-prep-checklist h3{font-size:20px}.exam-prep__report-picker{grid-template-columns:1fr;gap:6px}.exam-prep__item{padding:14px 12px}.exam-prep__detail{margin-left:0}.exam-prep__source-link{margin-left:0}.exam-prep__footer{align-items:flex-start;flex-direction:column}}

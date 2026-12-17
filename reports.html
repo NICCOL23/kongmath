@@ -47,7 +47,7 @@
   <script defer src="js/exam-reports.js?v=school-grid-1"></script>
 <link rel="stylesheet" href="css/board-theme.css?v=1.24.1">
 <link rel="stylesheet" href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_board_design_css&amp;board=reports">
-<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=title-shortcut-1"><script defer src="js/school-calendar.js?v=school-choice-1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"></head>
+<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=title-shortcut-1"><script defer src="js/school-calendar.js?v=school-choice-1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"><link rel="stylesheet" href="css/report-prep-checklist.css?v=1"><script type="module" src="js/report-prep-checklist.js?v=1"></script></head>
 
 <body>
   <div id="wrap">
@@ -90,6 +90,14 @@
             <button id="exam-report-retry" type="button" hidden>다시 불러오기</button>
             <noscript><p><a href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_exam_reports">전체 분석 글과 사진 읽기</a></p></noscript>
           </div>
+          <p class="exam-prep__hint" data-prep-hint>학교와 학년을 선택하면 시험 대비 체크리스트를 볼 수 있습니다.</p>
+          <section id="exam-prep-checklist" aria-labelledby="exam-prep-heading" aria-busy="false" hidden>
+            <h3 id="exam-prep-heading" data-prep-heading>시험 대비 체크리스트</h3>
+            <p data-prep-status role="status"></p>
+            <button type="button" data-prep-retry hidden>체크리스트 다시 불러오기</button>
+            <div data-prep-content></div>
+            <div data-prep-source hidden></div>
+          </section>
           <section id="school-calendar" aria-labelledby="school-calendar-heading" aria-busy="false" hidden>
             <h3 id="school-calendar-heading" tabindex="-1" data-calendar-heading>학교 시험·학사일정</h3>
             <div data-calendar-controls hidden>
