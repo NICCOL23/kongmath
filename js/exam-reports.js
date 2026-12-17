@@ -8,11 +8,18 @@
   const schoolOptions = document.querySelector('#report-school-options');
   const schoolToggle = document.querySelector('#report-school-toggle');
   let schools = [];
+  const schoolGroups = [
+    { label: '덕명여중', reportNames: ['덕명여중', '부산덕명여중'], aliases: ['덕명여중', '부산덕명여중', '덕명여자중학교'] },
+    { label: '항도중', reportNames: ['항도중', '부산항도중'], aliases: ['항도중', '부산항도중', '항도중학교'] },
+  ];
+  const schoolKey = value => value.trim().replace(/\s+/g, '').normalize('NFC');
+  const schoolGroup = value => schoolGroups.find(group => group.aliases.some(name => schoolKey(name) === schoolKey(value)));
+  const canonicalSchool = value => schoolGroup(value)?.label || value.trim();
   let activeSchool = -1;
   let filterSchools = false;
   function chooseSchool(value) {
     const direct = value === '__direct';
-    schoolSelect.value = direct ? '' : value;
+    schoolSelect.value = direct ? '' : canonicalSchool(value);
     schoolSelect.dispatchEvent(new Event('change', { bubbles: true }));
     schoolSelect.placeholder = direct ? '학교명 직접 입력' : '전체 학교';
     closeSchools();
@@ -29,7 +36,8 @@
   function showSchools(filter = false) {
     filterSchools = filter;
     const query = filter ? schoolSelect.value.trim().toLocaleLowerCase() : '';
-    const matches = schools.filter(name => name.toLocaleLowerCase().includes(query));
+    const matches = schools.filter(name => name.toLocaleLowerCase().includes(query) ||
+      schoolGroup(name)?.aliases.some(alias => alias.toLocaleLowerCase().includes(query)));
     schoolOptions.replaceChildren();
     const values = query ? matches.slice(0, 50) : ['', ...matches.slice(0, 50)];
     for (const [index, name] of values.entries()) {
@@ -105,6 +113,7 @@
   const endpoint = 'https://kongmath.mycafe24.com/wp-admin/admin-post.php';
   let requestNumber = 0;
   let currentPage = 1;
+  let reportController;
 
   function searchParams() {
     const params = new URLSearchParams(new FormData(form));
@@ -183,8 +192,59 @@
     window.kmRenderBoardPagination(paging,{page,pages,onPage:async n=>{await loadReports(n);paging.querySelector('[aria-current="page"]')?.focus({preventScroll:true});form.scrollIntoView({block:'start'});}});
   }
 
+  async function readReportData(params, signal) {
+    const response = await fetch(endpoint + '?' + params, {
+      credentials: 'omit', cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    });
+    if (!response.ok) throw new Error('분석 목록 요청 실패');
+    const data = await response.json();
+    if (!Array.isArray(data.reports) || !Number.isInteger(data.total) ||
+        !Number.isInteger(data.pages) || data.pages < 0 || !Number.isInteger(data.page)) {
+      throw new Error('분석 목록 형식 오류');
+    }
+    return data;
+  }
+
+  async function readSchoolReports(params, signal) {
+    const group = schoolGroup(params.get('school') || '');
+    if (!group) return readReportData(params, signal);
+    // 저장된 분류·글은 그대로 두고 공개 검색 결과만 합칩니다.
+    const names = [...group.reportNames];
+    const combined = new Map();
+    let first;
+    for (let index = 0; index < names.length; index++) {
+      const query = new URLSearchParams(params);
+      query.set('school', names[index]);
+      query.set('report_page', '1');
+      const data = await readReportData(query, signal);
+      first ||= data;
+      for (const name of data.schools || []) {
+        if (typeof name === 'string' && schoolGroup(name) === group && !names.includes(name)) names.push(name);
+      }
+      function collect(reports) {
+        for (const report of reports) {
+          if (typeof report.school !== 'string' || canonicalSchool(report.school) !== group.label) continue;
+          if (typeof report.id !== 'string' || typeof report.datetime !== 'string') throw new Error('분석 글 식별 오류');
+          combined.set(report.id, report);
+        }
+      }
+      collect(data.reports);
+      for (let page = 2; page <= data.pages; page++) {
+        query.set('report_page', String(page));
+        collect((await readReportData(query, signal)).reports);
+      }
+    }
+    const reports = [...combined.values()].sort((a, b) => b.datetime.localeCompare(a.datetime) ||
+      b.id.localeCompare(a.id, 'en', { numeric: true }));
+    const pages = Math.ceil(reports.length / 10);
+    const page = Math.min(Math.max(1, Number(params.get('report_page')) || 1), Math.max(1, pages));
+    return { ...first, reports: reports.slice((page - 1) * 10, page * 10), total: reports.length, pages, page };
+  }
+
   async function loadReports(page = 1, findAnchor = false) {
     const thisRequest = ++requestNumber;
+    reportController?.abort();
+    reportController = new AbortController();
     currentPage = page;
     const params = searchParams();
     params.set('action', 'km_exam_reports_data');
@@ -198,15 +258,9 @@
     retry.hidden = true;
     list.setAttribute('aria-busy', 'true');
     try {
-      const response = await fetch(endpoint + '?' + params, {
-        credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error('분석 목록 요청 실패');
-      const data = await response.json();
-      if (!Array.isArray(data.reports) || !Number.isInteger(data.total)) {
-        throw new Error('분석 목록 형식 오류');
-      }
+      const data = await readSchoolReports(params, reportController.signal);
       if (thisRequest !== requestNumber) return;
+      currentPage = data.page;
       if (data.intro && typeof data.intro === 'object') {
         const intro = data.intro;
         const title = document.querySelector('#exam-reports-title');
@@ -234,7 +288,7 @@
         }
       }
       if (Array.isArray(data.schools)) {
-        schools = data.schools.filter(name => typeof name === 'string');
+        schools = [...new Set(data.schools.filter(name => typeof name === 'string').map(canonicalSchool))];
         if (!schoolOptions.hidden) showSchools(filterSchools);
       }
       list.replaceChildren(...data.reports.map(renderReport));
@@ -255,10 +309,12 @@
   for (const element of form.elements) {
     if (element.name && initialParams.has(element.name)) element.value = initialParams.get(element.name);
   }
+  schoolSelect.value = canonicalSchool(schoolSelect.value);
   keywordChoice.value = [...keywordChoice.options].some(option => option.value === keywordInput.value)
     ? keywordInput.value : '__direct';
 
   function applySearch() {
+    schoolSelect.value = canonicalSchool(schoolSelect.value);
     closeSchools();
     const params = searchParams();
     for (const [key, value] of [...params]) if (!value) params.delete(key);
