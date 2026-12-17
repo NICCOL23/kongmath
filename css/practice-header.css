@@ -1,0 +1,9 @@
+
+km-practice-header{display:block}
+.practice-header__nav{align-items:center;flex-wrap:wrap}
+.practice-header .practice-brand{display:inline-flex;align-items:center;min-height:48px}
+.practice-header .practice-brand img{display:block;width:190px;max-width:100%;height:auto;max-height:52px;object-fit:contain}
+.practice-header__actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.practice-header__actions a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.practice-header .practice-return{padding:8px 14px;border:1px solid #9cb1ca;border-radius:8px;color:#163454;background:#fff}
+@media(max-width:600px){.practice-header .practice-brand img{width:160px}.practice-header__actions{gap:8px 16px}.practice-header__actions a{font-size:15px}}
