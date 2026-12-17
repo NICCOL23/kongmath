@@ -1,0 +1,25 @@
+function setupHomePractice() {
+  const school = document.getElementById('home-report-school');
+  const grade = document.getElementById('home-report-grade');
+  const form = school?.closest('form');
+  if (!school || !grade || !form) return;
+  const link = document.createElement('a');
+  link.className = 'home-practice-link'; link.hidden = true;
+  link.dataset.homePracticeLink = ''; form.append(link);
+  function update() {
+    const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
+    const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
+    const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
+    link.hidden = !(middle || high);
+    if (link.hidden) return;
+    link.href = 'practice-sample.html?set=' + (middle ? 'middle' : 'high');
+    link.textContent = (middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 · 정답·해설 보기 →';
+  }
+  school.addEventListener('change',update);
+  grade.addEventListener('change',update);
+  form.addEventListener('submit',update);
+  window.addEventListener('pageshow',update);
+  update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHomePractice,{once:true});
+else setupHomePractice();
