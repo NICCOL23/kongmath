@@ -84,3 +84,15 @@
 }
 .home-school-calendar .home-school-calendar__form .home-practice-link{font-size:18px;font-weight:700}
 @media(min-width:1200px){.home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(160px,220px) 120px auto minmax(150px,180px)}}
+.home-school-calendar .home-learning-links{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;min-width:0}
+.home-school-calendar .home-learning-links[hidden]{display:none}
+.home-school-calendar .home-school-calendar__form .home-learning-links a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:4px 2px;color:#075db0;font-size:18px;font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:3px;text-align:center;white-space:nowrap}
+.home-school-calendar .home-learning-links a[hidden]{display:none}
+.home-school-calendar .home-learning-links a:focus-visible{outline:3px solid #087bff;outline-offset:3px}
+@media(min-width:1200px){.home-school-calendar .home-learning-links{grid-column:auto;flex-direction:column;flex-wrap:nowrap;gap:0}}
+@media(min-width:1280px){
+ .home-school-calendar:has(.home-learning-links:not([hidden])){grid-template-columns:auto minmax(0,1fr) 150px;gap:10px}
+ .home-school-calendar:has(.home-learning-links:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(150px,220px) 120px auto minmax(260px,290px)}
+ .home-school-calendar .home-learning-links{flex-direction:row;gap:8px}
+ .home-school-calendar .home-school-calendar__form .home-learning-links a{min-height:56px}
+}

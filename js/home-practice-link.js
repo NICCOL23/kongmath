@@ -5,13 +5,21 @@ function setupHomePractice() {
   if (!school || !grade || !form) return;
   const link = document.createElement('a');
   link.className = 'home-practice-link'; link.hidden = true;
-  link.dataset.homePracticeLink = ''; form.append(link);
+  link.dataset.homePracticeLink = '';
+  const group = document.createElement('div'); group.className = 'home-learning-links'; group.hidden = true;
+  const compare = document.createElement('a'); compare.className = 'home-comparison-link'; compare.dataset.homeComparisonLink = '';
+  group.append(link,compare); form.append(group);
   function update() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
     link.hidden = !(middle || high);
+    group.hidden = link.hidden; compare.hidden = link.hidden;
     if (link.hidden) return;
+    const set = middle ? 'middle' : 'high';
+    compare.href = 'solution-compare.html?set=' + set + '&v=entry-20261217';
+    compare.textContent = '풀이 비교 →';
+    compare.setAttribute('aria-label',(middle ? '덕명여중 중2' : '양정고 고1') + ' 서술형 풀이 비교');
     link.href = 'practice-sample.html?set=' + (middle ? 'middle' : 'high') + '&v=retry-20261217';
     link.setAttribute('aria-label',(middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 정답·해설 보기');
     link.textContent = '연습문제 5개 →';

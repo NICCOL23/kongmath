@@ -5,6 +5,7 @@ function setupPracticeLink() {
   const form = document.getElementById('exam-report-search');
   if (!entry || !school || !grade || !form) return;
   const link = entry.querySelector('[data-practice-link]');
+  const compare = document.createElement('a'); compare.dataset.comparisonLink = ''; entry.append(compare);
   function update() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
@@ -12,6 +13,9 @@ function setupPracticeLink() {
     entry.hidden = !(middle || high);
     if (entry.hidden) return;
     const set = middle ? 'middle' : 'high';
+    compare.href = 'solution-compare.html?set=' + set + '&v=entry-20261217';
+    compare.textContent = '서술형 풀이 비교 →';
+    compare.setAttribute('aria-label',(middle ? '덕명여중 중2' : '양정고 고1') + ' 서술형 풀이 비교');
     link.href = 'practice-sample.html?set=' + set + '&v=retry-20261217';
     link.textContent = (middle ? '덕명여중 중2' : '양정고 고1') + ' 연습문제 5개 · 정답·해설 보기 →';
   }
