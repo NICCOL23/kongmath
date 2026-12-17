@@ -63,15 +63,12 @@
     function position() {
       const bounds = trigger.getBoundingClientRect();
       const below = innerHeight - bounds.bottom - 16;
-      const above = bounds.top - 100;
-      const opensAbove = below < 240 && above > below;
-      panel.classList.toggle('home-school-picker__panel--above', opensAbove);
-      panel.style.maxHeight = Math.max(160, Math.min(420, opensAbove ? above : below)) + 'px';
+      panel.style.maxHeight = Math.max(120, Math.min(420, below)) + 'px';
       if (topLayer) {
         panel.style.width = (matchMedia('(max-width: 960px)').matches ? bounds.width : Math.min(560, innerWidth - 80)) + 'px';
         const size = panel.getBoundingClientRect();
         panel.style.left = Math.max(12, Math.min(bounds.left, innerWidth - size.width - 12)) + 'px';
-        panel.style.top = (opensAbove ? bounds.top - size.height - 8 : bounds.bottom + 8) + 'px';
+        panel.style.top = bounds.bottom + 8 + 'px';
       }
     }
     function hide(restoreFocus = false) {
@@ -81,6 +78,7 @@
       if (restoreFocus) trigger.focus({ preventScroll: true });
     }
     function show() {
+      if (innerHeight - trigger.getBoundingClientRect().bottom < 240) trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
       panel.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
       if (topLayer && !panel.matches(':popover-open')) panel.showPopover();
@@ -140,7 +138,7 @@
     select.addEventListener('change', sync);
     window.addEventListener('pageshow', sync);
     window.addEventListener('resize', () => { if (!panel.hidden) position(); });
-    window.addEventListener('scroll', () => { if (!panel.hidden) hide(); }, { passive: true });
+    window.addEventListener('scroll', () => { if (!panel.hidden) { const bounds = trigger.getBoundingClientRect(); if (bounds.bottom < 80 || bounds.top > innerHeight) hide(); else position(); } }, { passive: true });
     rebuild();
     return { rebuild, isUsing: () => wrapper.contains(document.activeElement) || !panel.hidden };
   }

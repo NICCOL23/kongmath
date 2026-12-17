@@ -142,6 +142,7 @@
     note.hidden = true;
     retry.hidden = true;
     panel.setAttribute('aria-busy', 'false');
+    panel.hidden = !schoolInput.value.trim();
     activeSchool = findSchool(schoolInput.value.trim()) || null;
     heading.textContent = activeSchool ? activeSchool[1] + ' 시험·학사일정' : '학교 시험·학사일정';
     controls.hidden = !activeSchool;
