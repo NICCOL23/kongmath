@@ -50,6 +50,12 @@
   const calendarDate = date => date.toISOString().slice(0, 10).replaceAll('-', '');
   const isExam = row => /고사|지필|정기시험/.test(row.EVENT_NM) &&
     !/모의|학력|수능|대학수학능력|듣기/.test(row.EVENT_NM);
+  function examCountdown(date, today) {
+    const day = value => Date.UTC(Number(value.slice(0, 4)), Number(value.slice(4, 6)) - 1, Number(value.slice(6, 8)));
+    const days = Math.round((day(date) - day(today)) / 86400000);
+    return days > 0 ? 'D-' + days + ' · ' + days + '일 남음' : days === 0 ? 'D-day · 오늘 시험' : '지난 시험 일정';
+  }
+  let renderedDay = '';
   let activeSchool = null;
   let activeRows = [];
   let complete = true;
@@ -118,6 +124,7 @@
         : '선택한 월·학년에 공개된 학사일정이 없습니다. 다른 월을 확인해 주세요.';
     }
     const today = koreaToday().replaceAll('-', '');
+    renderedDay = today;
     for (const row of rows) {
       const item = document.createElement('li');
       item.className = 'school-calendar-event';
@@ -130,6 +137,7 @@
       const content = document.createElement('div');
       const title = document.createElement('strong');
       title.textContent = row.EVENT_NM;
+      if (isExam(row)) title.textContent += ' · ' + examCountdown(row.AA_YMD, today);
       content.append(title);
       const grades = ['ONE_GRADE_EVENT_YN', 'TW_GRADE_EVENT_YN', 'THREE_GRADE_EVENT_YN']
         .flatMap((key, index) => row[key] === 'Y' ? [index + 1] : []);
@@ -270,7 +278,14 @@
   let refreshTimer;
   function startRefreshTimer() {
     clearInterval(refreshTimer);
-    refreshTimer = setInterval(refresh, 5 * 60 * 1000);
+    refreshTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && loaded && renderedDay !== koreaToday().replaceAll('-', '')) {
+        const top = list.scrollTop;
+        render();
+        list.scrollTop = top;
+      }
+      refresh();
+    }, 5 * 60 * 1000);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') refresh();
