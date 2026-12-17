@@ -258,13 +258,17 @@
   keywordChoice.value = [...keywordChoice.options].some(option => option.value === keywordInput.value)
     ? keywordInput.value : '__direct';
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  function applySearch() {
     closeSchools();
     const params = searchParams();
     for (const [key, value] of [...params]) if (!value) params.delete(key);
     history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''));
     loadReports();
+  }
+  schoolSelect.addEventListener('change', applySearch);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    applySearch();
   });
   form.addEventListener('reset', () => {
     closeSchools();
