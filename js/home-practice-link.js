@@ -8,13 +8,19 @@ function setupHomePractice() {
   link.dataset.homePracticeLink = '';
   const group = document.createElement('div'); group.className = 'home-learning-links'; group.hidden = true;
   const compare = document.createElement('a'); compare.className = 'home-comparison-link'; compare.dataset.homeComparisonLink = '';
-  group.append(link,compare); form.append(group);
+  const trend = document.createElement('a'); trend.className = 'home-trend-link'; trend.dataset.homeTrendLink = ''; trend.hidden = true;
+  trend.href = 'exam-trend.html?school=항도중&grade=중1&year=2026&v=1';
+  trend.textContent = '지난 시험 변화 비교 →';
+  trend.setAttribute('aria-label','항도중 중1 지난 시험 변화 비교');
+  group.append(link,compare,trend); form.append(group);
   function update() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
+    const hangdo = ['항도중','부산항도중','항도중학교','부산항도중학교'].includes(name) && grade.value === '중1';
     link.hidden = !(middle || high);
-    group.hidden = link.hidden; compare.hidden = link.hidden;
+    trend.hidden = !hangdo;
+    group.hidden = link.hidden && trend.hidden; compare.hidden = link.hidden;
     if (link.hidden) return;
     const set = middle ? 'middle' : 'high';
     compare.href = 'solution-compare.html?set=' + set + '&v=entry-20261217';
