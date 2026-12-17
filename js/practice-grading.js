@@ -110,8 +110,6 @@ function setupPracticeSet(set, configs, section, onBack) {
       const form = element('form', 'answer-form'); form.noValidate = true;
       const fields = element('fieldset');
       fields.append(element('legend', '', '나의 답'));
-      const note = element('p', 'answer-note', config.note || '단위는 칸에 표시되어 있습니다. 숫자 또는 분수(예: 3/8)를 입력하세요. 확률은 소수·%도 가능합니다.');
-      fields.append(note);
       const grid = element('div', 'answer-grid');
       const inputs = config.fields.map((item, part) => {
         const label = element('label'); label.append(element('span', '', item.label));
@@ -120,7 +118,7 @@ function setupPracticeSet(set, configs, section, onBack) {
         if (item.choices) {
           const option = element('option', '', '선택하세요'); option.value = ''; input.append(option);
           item.choices.forEach(value => { const choice = element('option', '', value + ' 항공사'); choice.value = value; input.append(choice); });
-        } else { input.type = 'text'; input.maxLength = 60; input.autocomplete = 'off'; input.spellcheck = false; }
+        } else { input.type = 'text'; input.placeholder = '답 입력'; input.maxLength = 60; input.autocomplete = 'off'; input.spellcheck = false; }
         label.append(input); grid.append(label); return input;
       });
       fields.append(grid);
