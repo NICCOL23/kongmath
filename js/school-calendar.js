@@ -11,21 +11,21 @@
   nearest.dataset.calendarNearest = '';
   nearest.hidden = true;
   heading.after(nearest);
-  function renderNearest(rows, today) {
+  function renderNearest(rows, today, message) {
     nearest.replaceChildren();
     const upcoming = rows.filter(row => isExam(row) && row.AA_YMD >= today);
     const exam = upcoming[0];
     const label = document.createElement('p');
-    label.textContent = monthInput.value.replace('-', '년 ') + '월 · 가장 가까운 시험';
+    label.textContent = '가장 가까운 시험 · ' + (document.querySelector('#report-grade').value || '전체 학년');
     const value = document.createElement('strong');
     nearest.classList.toggle('school-calendar-nearest--empty', !exam);
     if (exam) {
       value.textContent = examCountdown(exam.AA_YMD, today);
       const detail = document.createElement('p');
-      detail.textContent = Number(exam.AA_YMD.slice(4, 6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
+      detail.textContent = exam.AA_YMD.slice(0, 4) + '년 ' + Number(exam.AA_YMD.slice(4, 6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
       nearest.append(label, value, detail);
     } else {
-      value.textContent = '조회 월에 오늘 이후의 공개 시험 일정이 없습니다.';
+      value.textContent = message || '앞으로의 시험 일정을 확인하고 있습니다.';
       nearest.append(label, value);
     }
     nearest.hidden = false;
@@ -120,13 +120,12 @@
     return { rows, complete: count === rows.length };
   }
 
-  function visibleRows() {
-    const grade = document.querySelector('#report-grade').value;
+  function visibleRows(sourceRows = activeRows, school = activeSchool, grade = document.querySelector('#report-grade').value, onlyExams = examOnly) {
     const field = { '1': 'ONE_GRADE_EVENT_YN', '2': 'TW_GRADE_EVENT_YN', '3': 'THREE_GRADE_EVENT_YN' }[grade.slice(-1)];
-    const schoolLevel = activeSchool?.[0].startsWith('715') ? '고' : '중';
+    const schoolLevel = school?.[0].startsWith('715') ? '고' : '중';
     const unique = new Map();
-    for (const row of activeRows) {
-      if (examOnly && !isExam(row)) continue;
+    for (const row of sourceRows) {
+      if (onlyExams && !isExam(row)) continue;
       if (grade && grade[0] !== schoolLevel) continue;
       if (field && row[field] === 'N') continue;
       const key = [row.AA_YMD, row.EVENT_NM, row.EVENT_CNTNT,
@@ -134,6 +133,57 @@
       unique.set(key, row);
     }
     return [...unique.values()].sort((a, b) => a.AA_YMD.localeCompare(b.AA_YMD) || a.EVENT_NM.localeCompare(b.EVENT_NM, 'ko'));
+  }
+
+
+  let nearestController, nearestKey = '', nearestChecked = 0, nearestBusy = false;
+  let nearestRows = [], nearestMessage = '';
+  const futureCache = new Map();
+  async function updateNearest(today) {
+    const school = activeSchool;
+    const grade = document.querySelector('#report-grade').value;
+    const start = [monthInput.value, koreaToday().slice(0, 7)].sort().at(-1);
+    const key = [school[0], grade, start, today].join(':');
+    if (key === nearestKey && (nearestBusy || Date.now() - nearestChecked < 300000)) {
+      renderNearest(nearestRows, today, nearestMessage); return;
+    }
+    nearestController?.abort();
+    nearestController = new AbortController();
+    const signal = nearestController.signal;
+    nearestKey = key; nearestBusy = true; nearestRows = []; nearestMessage = '';
+    renderNearest([], today);
+    try {
+      const [year, month] = start.split('-').map(Number);
+      let endLabel = start;
+      for (let offset = 0; offset < 12; offset++) {
+        const from = new Date(Date.UTC(year, month - 1 + offset, 1));
+        const to = new Date(Date.UTC(year, month + offset, 0));
+        if (from.getUTCFullYear() > 2100) break;
+        const ym = from.toISOString().slice(0, 7);
+        endLabel = ym;
+        const cacheKey = school[0] + ':' + ym;
+        const saved = futureCache.get(cacheKey);
+        const usingLoaded = ym === monthInput.value && loaded;
+        const usingCache = !usingLoaded && saved && Date.now() - saved.time < 300000;
+        const result = usingLoaded ? {rows: activeRows, complete} :
+          usingCache ? saved.result : await queryRange(school, from, to, signal);
+        if (signal.aborted || key !== nearestKey) return;
+        if (!result.complete) throw new Error('일부 시험 일정 미제공');
+        const checkedAt = usingLoaded ? (cache.get(cacheKey)?.time || Date.now()) : usingCache ? saved.time : Date.now();
+        futureCache.set(cacheKey, {result, time: checkedAt});
+        const candidates = visibleRows(result.rows, school, grade, true).filter(row => row.AA_YMD >= today);
+        if (candidates.length) { nearestRows = candidates; break; }
+      }
+      if (signal.aborted || key !== nearestKey) return;
+      nearestMessage = start + ' ~ ' + endLabel + '에 공개된 예정 시험 일정이 없습니다.';
+      nearestChecked = Date.now();
+      renderNearest(nearestRows, today, nearestMessage);
+    } catch {
+      if (signal.aborted || key !== nearestKey) return;
+      nearestMessage = '다음 시험 일정을 확인하지 못했습니다. 잠시 후 자동으로 다시 확인합니다.';
+      nearestChecked = Date.now();
+      renderNearest([], today, nearestMessage);
+    } finally { if (key === nearestKey && !signal.aborted) nearestBusy = false; }
   }
 
   function render() {
@@ -149,7 +199,7 @@
     }
     const today = koreaToday().replaceAll('-', '');
     renderedDay = today;
-    renderNearest(rows, today);
+    updateNearest(today);
     for (const row of rows) {
       const item = document.createElement('li');
       item.className = 'school-calendar-event';
@@ -185,6 +235,7 @@
     controller = new AbortController();
     loaded = false;
     nearest.hidden = true;
+    nearestController?.abort(); nearestKey = '';
     activeRows = [];
     list.replaceChildren();
     note.hidden = true;
@@ -225,6 +276,7 @@
       complete = result.complete;
       loaded = true;
       loadedKey = key;
+      nearestChecked = 0;
       render();
     } catch {
       if (id !== requestId) return;
@@ -259,6 +311,7 @@
       showUpdatedTime(key, checkedAt);
       activeRows = result.rows;
       complete = result.complete;
+      nearestChecked = 0;
       const scrollTop = list.scrollTop;
       const scrollLeft = window.scrollX;
       const scrollY = window.scrollY;
@@ -317,7 +370,7 @@
     if (document.visibilityState === 'visible') refresh();
   });
   window.addEventListener('online', refresh);
-  window.addEventListener('pagehide', () => clearInterval(refreshTimer));
+  window.addEventListener('pagehide', () => { clearInterval(refreshTimer); nearestController?.abort(); nearestKey = ''; });
   window.addEventListener('pageshow', event => {
     if (event.persisted) { startRefreshTimer(); refresh(); }
   });
