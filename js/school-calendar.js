@@ -40,6 +40,7 @@
   let activeRows = [];
   let complete = true;
   let loaded = false;
+  let loadedKey = '';
   let examOnly = false;
   let controller;
   let requestId = 0;
@@ -51,7 +52,7 @@
     const params = new URLSearchParams({ Type: 'json', ATPT_OFCDC_SC_CODE: 'C10',
       SD_SCHUL_CODE: school[0], AA_FROM_YMD: calendarDate(from), AA_TO_YMD: calendarDate(to) });
     const response = await fetch('https://open.neis.go.kr/hub/SchoolSchedule?' + params,
-      { credentials: 'omit', signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) });
+      { credentials: 'omit', cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) });
     if (!response.ok) throw new Error('일정 서버 응답 오류');
     const data = await response.json();
     if (data.RESULT?.CODE === 'INFO-200') return { rows: [], complete: true };
@@ -169,10 +170,49 @@
       activeRows = result.rows;
       complete = result.complete;
       loaded = true;
+      loadedKey = key;
       render();
     } catch {
       if (id !== requestId) return;
       status.textContent = '학교 일정을 불러오지 못했습니다. 잠시 후 다시 불러오기를 눌러 주세요. 아래 내신리포트는 계속 이용할 수 있습니다.';
+      retry.hidden = false;
+    } finally {
+      if (id === requestId) panel.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  async function refresh() {
+    // 숨겨진 탭과 진행 중인 조회는 추가 요청하지 않습니다.
+    if (document.visibilityState !== 'visible' || panel.getAttribute('aria-busy') === 'true') return;
+    const school = findSchool(schoolInput.value.trim());
+    const value = monthInput.value;
+    if (!school || !/^\d{4}-\d{2}$/.test(value) || value < '2000-01' || value > '2100-12') return;
+    const [year, month] = value.split('-').map(Number);
+    if (month < 1 || month > 12) return;
+    const key = school[0] + ':' + value;
+    if (!loaded || loadedKey !== key) { await load(true); return; }
+    const id = ++requestId;
+    controller?.abort();
+    controller = new AbortController();
+    panel.setAttribute('aria-busy', 'true');
+    try {
+      // 자동 갱신은 10분 캐시를 건너뛰어 공개 서버에서 다시 확인합니다.
+      const result = await queryRange(school, new Date(Date.UTC(year, month - 1, 1)),
+        new Date(Date.UTC(year, month, 0)), controller.signal);
+      if (id !== requestId) return;
+      cache.set(key, { result, time: Date.now() });
+      activeRows = result.rows;
+      complete = result.complete;
+      const scrollTop = list.scrollTop;
+      const scrollLeft = window.scrollX;
+      const scrollY = window.scrollY;
+      render();
+      list.scrollTop = scrollTop;
+      window.scrollTo({ left: scrollLeft, top: scrollY, behavior: 'instant' });
+      retry.hidden = true;
+    } catch {
+      if (id !== requestId) return;
+      status.textContent = '일정 자동 갱신에 실패해 마지막으로 조회한 일정을 표시하고 있습니다. 잠시 후 다시 갱신합니다.';
       retry.hidden = false;
     } finally {
       if (id === requestId) panel.setAttribute('aria-busy', 'false');
@@ -199,5 +239,19 @@
     monthInput.value = next.toISOString().slice(0, 7);
     load();
   });
+  let refreshTimer;
+  function startRefreshTimer() {
+    clearInterval(refreshTimer);
+    refreshTimer = setInterval(refresh, 5 * 60 * 1000);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh();
+  });
+  window.addEventListener('online', refresh);
+  window.addEventListener('pagehide', () => clearInterval(refreshTimer));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { startRefreshTimer(); refresh(); }
+  });
+  startRefreshTimer();
   load();
 })();
