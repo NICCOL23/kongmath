@@ -12,7 +12,7 @@
     trigger.setAttribute('aria-expanded', 'false');
     const value = document.createElement('span');
     const chevron = document.createElement('span');
-    chevron.textContent = '⌄';
+    chevron.textContent = '▼';
     chevron.setAttribute('aria-hidden', 'true');
     trigger.append(value, chevron);
     const panel = document.createElement('div');
