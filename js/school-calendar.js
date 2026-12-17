@@ -7,6 +7,20 @@
   const controls = panel.querySelector('[data-calendar-controls]');
   const heading = panel.querySelector('[data-calendar-heading]');
   const status = panel.querySelector('[data-calendar-status]');
+  const updated = document.createElement('p');
+  updated.className = 'exam-prep__report-meta';
+  updated.dataset.calendarUpdated = '';
+  updated.hidden = true;
+  status.after(updated);
+  let updatedKey = '';
+  function showUpdatedTime(key, time) {
+    updatedKey = key;
+    updated.textContent = '마지막 갱신: ' + new Date(time).toLocaleString('ko-KR', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }) + ' (한국 시간) · 5분마다 자동 확인';
+    updated.hidden = false;
+  }
   const list = panel.querySelector('[data-calendar-list]');
   const monthInput = panel.querySelector('[data-calendar-month]');
   const retry = panel.querySelector('[data-calendar-retry]');
@@ -146,6 +160,8 @@
     activeSchool = findSchool(schoolInput.value.trim()) || null;
     heading.textContent = activeSchool ? activeSchool[1] + ' 시험·학사일정' : '학교 시험·학사일정';
     controls.hidden = !activeSchool;
+    const requestedKey = activeSchool ? activeSchool[0] + ':' + monthInput.value : '';
+    if (!requestedKey || requestedKey !== updatedKey) { updated.hidden = true; updated.textContent = ''; }
     if (!activeSchool) {
       status.textContent = schoolInput.value.trim()
         ? '이 학교의 일정 연결 정보가 아직 없습니다. 학교 목록에서 등록된 학교를 선택해 주세요.'
@@ -164,10 +180,13 @@
     panel.setAttribute('aria-busy', 'true');
     status.textContent = '학교 일정을 불러오는 중입니다.';
     try {
-      const result = !force && saved && Date.now() - saved.time < 600000 ? saved.result :
+      const usingCache = !force && saved && Date.now() - saved.time < 600000;
+      const result = usingCache ? saved.result :
         await queryRange(school, new Date(Date.UTC(year, month - 1, 1)), new Date(Date.UTC(year, month, 0)), controller.signal);
       if (id !== requestId) return;
-      cache.set(key, { result, time: Date.now() });
+      const checkedAt = usingCache ? saved.time : Date.now();
+      cache.set(key, { result, time: checkedAt });
+      showUpdatedTime(key, checkedAt);
       activeRows = result.rows;
       complete = result.complete;
       loaded = true;
@@ -201,7 +220,9 @@
       const result = await queryRange(school, new Date(Date.UTC(year, month - 1, 1)),
         new Date(Date.UTC(year, month, 0)), controller.signal);
       if (id !== requestId) return;
-      cache.set(key, { result, time: Date.now() });
+      const checkedAt = Date.now();
+      cache.set(key, { result, time: checkedAt });
+      showUpdatedTime(key, checkedAt);
       activeRows = result.rows;
       complete = result.complete;
       const scrollTop = list.scrollTop;
