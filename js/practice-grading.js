@@ -53,24 +53,57 @@ function element(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-export function setupGrading() {
-  for (const [set, configs] of Object.entries(answerSets)) {
-    const section = document.getElementById(set);
-    if (!section || section.dataset.gradingReady) continue;
+let retrySequence = 0;
+function setupPracticeSet(set, configs, section, onBack) {
+    if (!section || section.dataset.gradingReady) return;
     const articles = [...section.querySelectorAll('article.question')];
-    if (articles.length !== configs.length) continue;
+    if (articles.length !== configs.length) return;
     section.dataset.gradingReady = 'true';
     const bar = element('div', 'grading-bar');
     const total = element('p', 'grading-total', '답을 입력하고 채점해 보세요.');
     total.setAttribute('role', 'status');
-    const all = element('button', 'grading-primary', '5문제 채점하기'); all.type = 'button';
+    const all = element('button', 'grading-primary', configs.length + '문제 채점하기'); all.type = 'button';
     const reset = element('button', 'grading-reset', '답안 초기화'); reset.type = 'button';
     bar.append(total, all, reset); articles[0].before(bar);
     const entries = [];
+    const retry = element('button', 'grading-reset grading-retry', '틀린 문제만 다시 풀기 (0)');
+    retry.type = 'button'; retry.disabled = true;
+    if (onBack) {
+      const back = element('button', 'grading-reset', '원래 풀이로 돌아가기'); back.type = 'button';
+      back.addEventListener('click', onBack); bar.append(back);
+    } else {
+      bar.append(retry);
+      retry.addEventListener('click', () => {
+        const wrong = entries.filter(entry => entry.state === 'wrong');
+        if (!wrong.length) return;
+        const scrollY = window.scrollY;
+        const retryId = set + '-retry-' + (++retrySequence);
+        const retrySection = element('section', 'retry-section'); retrySection.id = retryId;
+        const title = element('h2', '', '틀린 문제 ' + wrong.length + '개 다시 풀기');
+        title.id = retryId + '-title'; title.tabIndex = -1;
+        retrySection.setAttribute('aria-labelledby', title.id);
+        retrySection.append(title, element('p', 'retry-note', '처음 풀이 결과는 그대로 보관합니다. 답을 새로 입력해 다시 채점해 보세요.'));
+        for (const entry of wrong) {
+          const clone = entry.article.cloneNode(true);
+          clone.querySelector('.answer-form')?.remove();
+          clone.removeAttribute('data-answer-state'); clone.hidden = false;
+          clone.querySelector('details').open = false;
+          retrySection.append(clone);
+        }
+        articles[0].before(retrySection); bar.hidden = true; articles.forEach(article => article.hidden = true);
+        setupPracticeSet(retryId, wrong.map(entry => entry.config), retrySection, () => {
+          retrySection.remove(); bar.hidden = false; articles.forEach(article => article.hidden = false);
+          requestAnimationFrame(() => { window.scrollTo({top:scrollY,behavior:'instant'}); retry.focus({preventScroll:true}); });
+        });
+        retrySection.scrollIntoView({block:'start',behavior:'instant'}); title.focus({preventScroll:true});
+      });
+    }
+
     function updateTotal() {
       const counts = {correct:0, wrong:0, missing:0, invalid:0, pending:0};
       entries.forEach(entry => counts[entry.state]++);
-      total.textContent = '정답 ' + counts.correct + '/5 · 오답 ' + counts.wrong + ' · 미입력 ' + counts.missing + ' · 형식 확인 ' + counts.invalid + ' · 미채점 ' + counts.pending;
+      retry.disabled = counts.wrong === 0; retry.textContent = '틀린 문제만 다시 풀기 (' + counts.wrong + ')';
+      total.textContent = '정답 ' + counts.correct + '/' + configs.length + ' · 오답 ' + counts.wrong + ' · 미입력 ' + counts.missing + ' · 형식 확인 ' + counts.invalid + ' · 미채점 ' + counts.pending;
     }
     articles.forEach((article, index) => {
       const config = configs[index];
@@ -117,8 +150,11 @@ export function setupGrading() {
     all.addEventListener('click', () => entries.forEach(entry => entry.grade()));
     reset.addEventListener('click', () => {
       entries.forEach(entry => { entry.inputs.forEach(input => input.value = ''); entry.state = 'pending'; entry.feedback.textContent = ''; entry.article.removeAttribute('data-answer-state'); entry.details.open = false; });
+      updateTotal();
       total.textContent = '답안을 초기화했습니다. 다시 풀어 보세요.';
     });
-  }
+}
+export function setupGrading() {
+  for (const [set, configs] of Object.entries(answerSets)) setupPracticeSet(set, configs, document.getElementById(set));
 }
 if (typeof document !== 'undefined') setupGrading();
