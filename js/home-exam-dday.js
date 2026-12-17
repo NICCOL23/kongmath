@@ -96,12 +96,12 @@ function setup() {
   function show(school, grade, exam, message, checked = false) {
     card.replaceChildren();
     const value = document.createElement('strong');
-    value.textContent = exam ? examCountdown(exam.AA_YMD, koreaToday().replaceAll('-', '')) : message;
+    value.textContent = exam ? examCountdown(exam.AA_YMD, koreaToday().replaceAll('-', '')).split(' · ')[0] : message;
     card.classList.toggle('home-exam-dday--message', !exam);
     card.append(value);
     if (exam) {
       const detail = document.createElement('p');
-      detail.textContent = exam.AA_YMD.slice(0,4) + '년 ' + Number(exam.AA_YMD.slice(4,6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM;
+      detail.textContent = exam.AA_YMD.slice(0,4) + '년 ' + Number(exam.AA_YMD.slice(4,6)) + '월 ' + Number(exam.AA_YMD.slice(6)) + '일 · ' + exam.EVENT_NM + (exam.AA_YMD === koreaToday().replaceAll('-', '') ? ' · 오늘 시험' : '');
       card.append(detail);
     }
     card.hidden = false;
@@ -112,7 +112,7 @@ function setup() {
     const {school, grade} = state();
     if (!school || !grade) { card.hidden = true; return; }
     if (grade[0] !== (school[0].startsWith('715') ? '고' : '중')) { card.hidden = true; gradeField.value = ''; return; }
-    show(school,grade,null,'다음 시험 일정을 확인하고 있습니다.');
+    show(school,grade,null,'일정 확인 중…');
     const today = koreaToday().replaceAll('-', '');
     const [year,month] = koreaToday().slice(0,7).split('-').map(Number);
     const field = {1:'ONE_GRADE_EVENT_YN',2:'TW_GRADE_EVENT_YN',3:'THREE_GRADE_EVENT_YN'}[grade.slice(-1)];
@@ -124,9 +124,9 @@ function setup() {
         const exams = result.rows.filter(row=>isExam(row) && row.AA_YMD >= today && row[field] !== 'N').sort((a,b)=>a.AA_YMD.localeCompare(b.AA_YMD));
         if (exams.length) { show(school,grade,exams[0],'',true); return; }
       }
-      if (id === version) show(school,grade,null,'앞으로 12개월에 공개된 예정 시험 일정이 없습니다.',true);
+      if (id === version) show(school,grade,null,'예정 시험 없음',true);
     } catch {
-      if (!signal.aborted && id === version) show(school,grade,null,'시험 일정을 확인하지 못했습니다. 잠시 후 자동으로 다시 확인합니다.');
+      if (!signal.aborted && id === version) show(school,grade,null,'일정을 불러오지 못했습니다');
     }
   }
   function restore() {
