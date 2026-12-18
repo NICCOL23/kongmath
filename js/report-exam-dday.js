@@ -62,12 +62,14 @@
   const box=document.getElementById('school-calendar'),output=document.getElementById('report-exam-dday');
   if(!schoolInput||!gradeInput||!form||!box||!output)return;
   let version=0,controller,inputTimer,timer,busy=false;
+  const isScheduleReportMode = () => new URL(location.href).searchParams.get('mode') === 'schedule' || window.kmReportMode === 'schedule';
   function show(value,detail=''){
     output.textContent=value;output.title=detail||value;output.setAttribute('aria-label','시험 D-day: '+(detail||value));
     output.classList.toggle('report-dday-value--message',!/^D-/.test(value)&&value!=='D-day');
   }
   function invalidate(){version++;controller?.abort();box.setAttribute('aria-busy','false');busy=false;show('—','학교와 학년을 선택해 주세요');}
   async function load(){
+    if (isScheduleReportMode()) { controller?.abort(); busy=false; box.setAttribute('aria-busy','false'); return; }
     const id=++version;controller?.abort();controller=new AbortController();const signal=controller.signal;busy=false;box.setAttribute('aria-busy','false');
     const school=findSchool(schoolInput.value.trim()),grade=gradeInput.value;
     if(!schoolInput.value.trim()||!grade){show('—','학교와 학년을 선택해 주세요');return;}
@@ -97,6 +99,7 @@
   const start=()=>{clearInterval(timer);timer=setInterval(refresh,300000)};
   document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh);
   window.addEventListener('pagehide',()=>{clearInterval(timer);clearTimeout(inputTimer);invalidate()});window.addEventListener('pageshow',e=>{if(e.persisted){start();load()}});
+  window.addEventListener('km:report-mode-change', load);
   start();load();
 
 })();
