@@ -64,7 +64,7 @@
   let controller;
   function setStatus(text) { status.textContent = text; }
   function queryParams(school, from, to, page) {
-    return new URLSearchParams({Type:'json',pIndex:String(page || 1),pSize:'100',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:school[0],AA_FROM_YMD:dateKey(from),AA_TO_YMD:dateKey(to)});
+    return new URLSearchParams({Type:'json',pIndex:String(page || 1),pSize:'1000',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:school[0],AA_FROM_YMD:dateKey(from),AA_TO_YMD:dateKey(to)});
   }
   async function fetchRange(school, from, to, signal) {
     const response = await fetch('https://open.neis.go.kr/hub/SchoolSchedule?' + queryParams(school,from,to,1), {credentials:'omit',cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
