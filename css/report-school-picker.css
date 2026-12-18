@@ -25,11 +25,11 @@
 
 .exam-report-search #report-school{height:56px;min-height:56px}
 
-.exam-report-search :is(#report-grade,#report-year,#report-term,#report-exam){height:56px;min-height:56px}
+.exam-report-search :is(#report-grade,#report-year,#report-term,#report-exam,#report-schedule-term){height:56px;min-height:56px}
 
 .exam-report-search :is(#report-keyword-choice,#report-keyword,button[type=submit],button[type=reset]){height:56px;min-height:56px}
 
-.exam-report-search :is(#report-grade,#report-year,#report-term,#report-exam){font-size:18px;font-weight:700;text-align:center;text-align-last:center}
+.exam-report-search :is(#report-grade,#report-year,#report-term,#report-exam,#report-schedule-term){font-size:18px;font-weight:700;text-align:center;text-align-last:center}
 
 .exam-report-search :is(#report-keyword-choice,#report-keyword,button[type=submit],button[type=reset]){font-size:18px;font-weight:700;text-align:center;text-align-last:center}
 
