@@ -185,4 +185,21 @@
   });
   window.addEventListener('online', updateSchools);
   updateSchools();
+
+  const homeForm = select.closest('form');
+  const homeYear = document.getElementById('home-report-year');
+  const homeTerm = document.getElementById('home-report-term');
+  const homeExamTerm = document.getElementById('home-report-exam-term');
+  const homeScheduleTerm = document.getElementById('home-report-schedule-term');
+  function syncHomePeriod() {
+    if (homeYear && !/^\d{4}$/.test(homeYear.value)) homeYear.value = String(new Date().getFullYear());
+  }
+  syncHomePeriod();
+  homeForm?.addEventListener('submit', () => {
+    syncHomePeriod();
+    const term = homeTerm?.value || '';
+    if (homeExamTerm) homeExamTerm.value = term;
+    if (homeScheduleTerm) homeScheduleTerm.value = term;
+  }, true);
+
 })();
