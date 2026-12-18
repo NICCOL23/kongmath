@@ -64,3 +64,13 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
 @media(max-width:600px){
   .exam-report-search [data-report-mode=schedule]{flex:1 1 calc(50% - 10px);min-width:0}
 }
+
+/* 학기 박스 폭을 일정 검색·시험 문제 검색 버튼과 강제로 동일하게 지정 */
+@media(min-width:601px){
+  .exam-report-search [data-report-mode=schedule]{display:block!important;flex:0 0 126px!important;width:126px!important;min-width:126px!important}
+  .exam-report-search #report-schedule-term{width:126px!important;min-width:126px!important}
+}
+@media(max-width:600px){
+  .exam-report-search [data-report-mode=schedule]{width:auto!important;min-width:0!important}
+  .exam-report-search #report-schedule-term{width:100%!important;min-width:0!important}
+}
