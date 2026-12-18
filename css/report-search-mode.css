@@ -46,13 +46,13 @@
   .exam-report-search > [data-report-mode=schedule]{order:4;flex:0 0 112px;width:112px;min-width:112px}
   .exam-report-search > div:has(> #report-term){order:5;flex:0 0 112px;width:112px}
   .exam-report-search > div:has(> #report-exam){order:6;flex:0 0 112px;width:112px}
-  .exam-report-search .report-mode-dday{order:7;display:flex;align-items:end;gap:4px;margin-left:auto;flex:0 0 auto}
+  .exam-report-search .report-mode-dday{order:7;display:flex;align-items:end;gap:2px;margin-left:auto;flex:0 0 auto}
   .exam-report-search .report-mode-switch{margin-left:0;flex:0 0 228px;width:228px;min-width:228px}
-  .exam-report-search .report-dday-field{flex:0 0 100px;width:100px;min-width:100px}
+  .exam-report-search .report-dday-field{flex:0 0 72px;width:72px;min-width:72px}
   .exam-report-search .report-quick-fields{display:none!important}
   .exam-report-search .report-keyword{order:8}
   .exam-report-search > button{order:9}
-  .exam-report-search #report-exam-dday,.exam-report-search #report-exam-dday.report-dday-value--message{height:56px;min-height:56px;padding:6px 4px;font-size:12px;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis}
+  .exam-report-search #report-exam-dday,.exam-report-search #report-exam-dday.report-dday-value--message{height:56px;min-height:56px;padding:6px 1px;font-size:10px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis}
 }
 
 /* 일정 검색 학기 선택과 주요 일정 요약 */
