@@ -162,6 +162,7 @@
   function setMode(mode, submit = false) {
     const next = mode === 'exam' ? 'exam' : 'schedule';
     window.kmReportMode = next;
+    window.dispatchEvent(new CustomEvent('km:report-mode-change', { detail: { mode: next } }));
     document.documentElement.dataset.reportMode = next;
     modeButtons.forEach(button => { const active = button.dataset.reportModeButton === next; button.setAttribute('aria-pressed',String(active)); });
     const examFields = [...form.querySelectorAll('[data-report-mode="exam"]')];
