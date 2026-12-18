@@ -6,6 +6,7 @@
   const schoolInput = document.querySelector('#report-school');
   const gradeInput = document.querySelector('#report-grade');
   const yearInput = document.querySelector('#report-year');
+  const semesterInput = document.querySelector('#report-schedule-term');
   const body = document.querySelector('#school-calendar-results-body');
   const summary = document.querySelector('#school-calendar-results-summary');
   const updated = document.querySelector('#school-calendar-results-updated');
@@ -28,6 +29,21 @@
   const inputDate = value => new Date(Date.UTC(Number(value.slice(0,4)),Number(value.slice(5,7))-1,Number(value.slice(8,10))));
   const isoDate = date => date.toISOString().slice(0,10);
   const yearBounds = year => ({from: year+'-01-01', to: year+'-12-31'});
+  const semesterOf = value => {
+    const month = Number(String(value || '').slice(4,6));
+    return month <= 2 || month >= 9 ? '2' : '1';
+  };
+  const majorCategory = row => {
+    const name = String(row.EVENT_NM || '') + ' ' + String(row.EVENT_CNTNT || '');
+    if (/중간고사|기말고사|고사|시험|지필/.test(name) && !/학력|모의|수능|듣기/.test(name)) return '시험';
+    if (/방학식|방학/.test(name)) return '방학';
+    if (/입학|개학|시업|종업|졸업/.test(name)) return '개학·입학·졸업';
+    if (/학력평가|전국연합|모의고사|수능|영어듣기/.test(name)) return '학력평가';
+    if (/개교기념|재량휴업|체험활동|학부모총회|축제|진로/.test(name)) return '학교 주요 행사';
+    return '';
+  };
+  const compactName = value => String(value || '주요 일정').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim() || '주요 일정';
+  const dayGap = (a,b) => Math.round((inputDate(String(b).slice(0,4)+'-'+String(b).slice(4,6)+'-'+String(b).slice(6,8)) - inputDate(String(a).slice(0,4)+'-'+String(a).slice(4,6)+'-'+String(a).slice(6,8))) / 86400000);
   const schoolGrade = (row, school, selected) => {
     const flags = {1:'ONE_GRADE_EVENT_YN',2:'TW_GRADE_EVENT_YN',3:'THREE_GRADE_EVENT_YN'};
     if (!selected) return '전교';
@@ -71,20 +87,36 @@
     return valid;
   }
   function renderRows(rows, school, grade) {
-    body.replaceChildren();
+    const groups = [];
     for (const row of rows) {
+      const category = majorCategory(row);
+      if (!category) continue;
+      const name = compactName(row.EVENT_NM || row.EVENT_CNTNT);
+      const last = groups[groups.length - 1];
+      if (last && last.category === category && last.name === name && dayGap(last.rows[last.rows.length - 1].AA_YMD,row.AA_YMD) <= 1) {
+        last.rows.push(row);
+      } else {
+        groups.push({category,name,rows:[row]});
+      }
+    }
+    body.replaceChildren();
+    for (const group of groups) {
+      const first = group.rows[0].AA_YMD;
+      const last = group.rows[group.rows.length - 1].AA_YMD;
       const tr = document.createElement('tr');
-      const date = document.createElement('td'); date.textContent = formatDate(row.AA_YMD);
-      const name = document.createElement('td'); name.textContent = row.EVENT_NM || '일정';
-      const content = document.createElement('td'); content.textContent = row.EVENT_CNTNT || '—';
-      const target = document.createElement('td'); target.textContent = schoolGrade(row,school,grade) || '해당 없음';
-      const loaded = document.createElement('td'); loaded.textContent = row.LOAD_DTM || '—';
+      const date = document.createElement('td'); date.textContent = first === last ? formatDate(first) : formatDate(first)+' ~ '+formatDate(last);
+      const name = document.createElement('td'); name.textContent = group.name;
+      const content = document.createElement('td'); content.textContent = group.category + ' · '+group.rows.length+'일 일정';
+      const target = document.createElement('td'); target.textContent = [...new Set(group.rows.map(row => schoolGrade(row,school,grade)).filter(Boolean))].join(', ') || '전교';
+      const loaded = document.createElement('td'); loaded.textContent = group.rows.map(row => row.LOAD_DTM).filter(Boolean).sort().at(-1) || '—';
       tr.append(date,name,content,target,loaded); body.append(tr);
     }
+    return groups;
   }
   function readQuery() {
     const year = /^\d{4}$/.test(yearInput.value) ? yearInput.value : String(new Date().getFullYear());
-    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,from:year+'-01-01',to:year+'-12-31'};
+    const bounds = yearBounds(year);
+    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,semester:semesterInput?.value || '',from:bounds.from,to:bounds.to};
   }
   async function load() {
     const query = readQuery();
@@ -97,14 +129,15 @@
       let rows = await fetchRange(query.school,query.from,query.to,controller.signal);
       rows = rows.filter(row => {
         const grade = schoolGrade(row,query.school,query.grade);
-        return grade && eventMatch(row,query.type) && (!query.keyword || ((row.EVENT_NM || '')+' '+(row.EVENT_CNTNT || '')).toLocaleLowerCase().includes(query.keyword.toLocaleLowerCase()));
+        return grade && (!query.semester || semesterOf(row.AA_YMD) === query.semester);
       }).sort((a,b) => (a.AA_YMD || '').localeCompare(b.AA_YMD || '') || (a.EVENT_NM || '').localeCompare(b.EVENT_NM || ''));
-      renderRows(rows,query.school,query.grade);
+      const majorRows = renderRows(rows,query.school,query.grade);
       const label = query.school[2] || query.school[1];
-      summary.textContent = label + (query.grade ? ' · '+query.grade : '') + ' · ' + query.year + '년 · 전체 일정 '+rows.length+'건';
+      const semesterLabel = query.semester ? ' · '+query.semester+'학기' : '';
+      summary.textContent = label + (query.grade ? ' · '+query.grade : '') + ' · ' + query.year + '년' + semesterLabel + ' · 주요 일정 '+majorRows.length+'건';
       const stamps = rows.map(row => row.LOAD_DTM).filter(Boolean).sort();
       updated.textContent = stamps.length ? 'NEIS 수정일: ' + stamps[stamps.length-1] : 'NEIS 수정일: —';
-      setStatus(rows.length ? 'NEIS가 제공한 일정을 모두 표시합니다.' : '조건에 맞는 일정이 없습니다.');
+      setStatus(rows.length ? 'NEIS 일정 '+rows.length+'건 중 시험·방학·개학 등 주요 일정만 묶어 표시합니다.' : '조건에 맞는 일정이 없습니다.');
     } catch (error) {
       if (error.name === 'AbortError') return;
       setStatus('일정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
@@ -118,7 +151,7 @@
     url.searchParams.set('mode',mode);
     if (mode === 'schedule') {
       const query = readQuery();
-      [['school',schoolInput.value.trim()],['grade',gradeInput.value],['year',query.year]].forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
+      [['school',schoolInput.value.trim()],['grade',gradeInput.value],['year',query.year],['schedule_term',query.semester]].forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
       ['term','exam','keyword','schedule_type','schedule_from','schedule_to','schedule_keyword'].forEach(key => url.searchParams.delete(key));
     }
     history.replaceState(null,'',url.pathname+'?'+url.searchParams.toString()+(location.hash || ''));
@@ -163,7 +196,10 @@
   for (const control of [document.querySelector('#report-term'), document.querySelector('#report-exam')].filter(Boolean)) {
     control.addEventListener('change', () => { if (window.kmReportMode === 'exam') form.requestSubmit(); }, true);
   }
+  semesterInput?.addEventListener('change', () => { if (window.kmReportMode === 'schedule') { updateUrl('schedule'); load(); } }, true);
+  const initialParams = new URL(location.href).searchParams;
+  if (semesterInput && ['1','2'].includes(initialParams.get('schedule_term'))) semesterInput.value = initialParams.get('schedule_term');
   retry.addEventListener('click',load);
-  const initialMode = new URL(location.href).searchParams.get('mode') === 'exam' ? 'exam' : 'schedule';
+  const initialMode = initialParams.get('mode') === 'exam' ? 'exam' : 'schedule';
   setMode(initialMode,false);
 })();
