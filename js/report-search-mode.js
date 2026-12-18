@@ -163,6 +163,8 @@
     modeButtons.forEach(button => { const active = button.dataset.reportModeButton === next; button.setAttribute('aria-pressed',String(active)); });
     const examFields = [...form.querySelectorAll('[data-report-mode="exam"]')];
     for (const field of examFields) { field.hidden = next !== 'exam'; field.setAttribute('aria-hidden',String(next !== 'exam')); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = next !== 'exam'; }); }
+    const scheduleFields = [...form.querySelectorAll('[data-report-mode="schedule"]')];
+    for (const field of scheduleFields) { field.hidden = next !== 'schedule'; field.setAttribute('aria-hidden',String(next !== 'schedule')); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = next !== 'schedule'; }); }
     const examExtraFields = [form.querySelector('.report-keyword')].filter(Boolean);
     examExtraFields.forEach(field => { field.hidden = true; field.setAttribute('aria-hidden','true'); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; }); });
     const keywordChoiceField = form.querySelector('.report-keyword-choice-field');
