@@ -151,3 +151,57 @@ html[data-report-mode="schedule"] #exam-report-status,
 html[data-report-mode="schedule"] #exam-report-retry{
   display:none!important;
 }
+
+/* 내신리포트 검색 버튼을 메인 검색 버튼과 동일한 구조로 고정 */
+.exam-report-search .report-mode-switch{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:228px;
+  width:auto;
+}
+.exam-report-search .report-mode-switch button{
+  box-sizing:border-box;
+  flex:0 0 108px;
+  width:108px;
+  height:56px;
+  min-height:56px;
+  padding:8px 14px;
+  border:1px solid #9db7d1;
+  border-radius:6px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-weight:700;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.exam-report-search .report-mode-switch button[aria-pressed="true"]{
+  border-color:#087bff!important;
+  background:#087bff!important;
+  color:#fff!important;
+}
+.exam-report-search .report-mode-switch button[aria-pressed="false"]{
+  border-color:#9db7d1!important;
+  background:#fff!important;
+  color:#163454!important;
+}
+.exam-report-search .report-mode-switch button:focus-visible{
+  outline:3px solid #087bff;
+  outline-offset:3px;
+}
+@media(max-width:700px){
+  .exam-report-search .report-mode-switch{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    min-width:0;
+    width:100%;
+  }
+  .exam-report-search .report-mode-switch button{
+    width:auto;
+    min-width:0;
+    flex:initial;
+    padding:8px 10px;
+  }
+}
