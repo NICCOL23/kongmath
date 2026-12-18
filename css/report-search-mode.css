@@ -131,3 +131,12 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   .exam-report-search .report-mode-dday #report-mode-exam{grid-column:2}
   .exam-report-search .report-mode-dday #report-exam-dday{font-size:10px;padding:6px 1px}
 }
+
+/* 모든 입력 박스와 검색 버튼 사이를 동일한 간격으로 유지 */
+@media(min-width:701px){
+  .exam-report-search{position:static!important;box-sizing:border-box;width:100%;padding-right:18px!important;display:flex;flex-wrap:nowrap;align-items:end;gap:12px}
+  .exam-report-search .report-mode-dday{position:static!important;display:flex;align-items:end;gap:0;margin:0!important;order:7;flex:0 0 auto;width:auto;min-width:0}
+  .exam-report-search .report-mode-dday .report-mode-switch{display:flex;align-items:end;gap:12px;margin:0;flex:0 0 auto;width:auto;min-width:0}
+  .exam-report-search .report-mode-dday .report-mode-switch button{flex:0 0 108px;width:108px}
+  .exam-report-search .report-mode-dday .report-dday-field{flex:0 0 72px;width:72px;min-width:72px;margin:0}
+}
