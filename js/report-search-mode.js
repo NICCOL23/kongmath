@@ -130,8 +130,14 @@
     modeButtons.forEach(button => { const active = button.dataset.reportModeButton === next; button.setAttribute('aria-pressed',String(active)); });
     const examFields = [...form.querySelectorAll('[data-report-mode="exam"]')];
     for (const field of examFields) { field.hidden = next !== 'exam'; field.setAttribute('aria-hidden',String(next !== 'exam')); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = next !== 'exam'; }); }
-    const examExtraFields = [form.querySelector('.report-quick-fields'), form.querySelector('.report-keyword')].filter(Boolean);
+    const examExtraFields = [form.querySelector('.report-keyword')].filter(Boolean);
     examExtraFields.forEach(field => { field.hidden = true; field.setAttribute('aria-hidden','true'); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; }); });
+    const keywordChoiceField = form.querySelector('.report-keyword-choice-field');
+    if (keywordChoiceField) {
+      keywordChoiceField.hidden = true;
+      keywordChoiceField.setAttribute('aria-hidden','true');
+      keywordChoiceField.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; });
+    }
     const examOutput = [document.querySelector('#exam-report-results'),document.querySelector('#exam-report-paging'),document.querySelector('#exam-report-status'),document.querySelector('#exam-report-retry'),document.querySelector('#exam-prep-checklist'),document.querySelector('#report-practice-entry')].filter(Boolean);
     examOutput.forEach(element => { element.hidden = next !== 'exam'; element.setAttribute('aria-hidden',String(next !== 'exam')); });
     results.hidden = next !== 'schedule'; results.setAttribute('aria-hidden',String(next !== 'schedule'));
