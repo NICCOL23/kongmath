@@ -140,3 +140,14 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   .exam-report-search .report-mode-dday .report-mode-switch button{flex:0 0 108px;width:108px}
   .exam-report-search .report-mode-dday .report-dday-field{flex:0 0 72px;width:72px;min-width:72px;margin:0}
 }
+
+
+/* 일정 모드에서는 시험 전용 결과·체크리스트·추가 링크를 숨김 */
+html[data-report-mode="schedule"] #report-practice-entry,
+html[data-report-mode="schedule"] #exam-prep-checklist,
+html[data-report-mode="schedule"] #exam-report-results,
+html[data-report-mode="schedule"] #exam-report-paging,
+html[data-report-mode="schedule"] #exam-report-status,
+html[data-report-mode="schedule"] #exam-report-retry{
+  display:none!important;
+}
