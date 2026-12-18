@@ -6,10 +6,6 @@
   const schoolInput = document.querySelector('#report-school');
   const gradeInput = document.querySelector('#report-grade');
   const yearInput = document.querySelector('#report-year');
-  const typeInput = document.querySelector('#report-schedule-type');
-  const fromInput = document.querySelector('#report-schedule-from');
-  const toInput = document.querySelector('#report-schedule-to');
-  const keywordInput = document.querySelector('#report-schedule-keyword');
   const body = document.querySelector('#school-calendar-results-body');
   const summary = document.querySelector('#school-calendar-results-summary');
   const updated = document.querySelector('#school-calendar-results-updated');
@@ -48,7 +44,6 @@
     return true;
   };
   let controller;
-  let lastQuery = null;
   function setStatus(text) { status.textContent = text; }
   function queryParams(school, from, to, page) {
     return new URLSearchParams({Type:'json',pIndex:String(page || 1),pSize:'100',ATPT_OFCDC_SC_CODE:'C10',SD_SCHUL_CODE:school[0],AA_FROM_YMD:dateKey(from),AA_TO_YMD:dateKey(to)});
@@ -89,12 +84,10 @@
   }
   function readQuery() {
     const year = /^\d{4}$/.test(yearInput.value) ? yearInput.value : String(new Date().getFullYear());
-    const bounds = yearBounds(year);
-    const from = fromInput.value || bounds.from; const to = toInput.value || bounds.to;
-    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,from,to,type:typeInput.value,keyword:keywordInput.value.trim()};
+    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,from:year+'-01-01',to:year+'-12-31'};
   }
   async function load() {
-    const query = readQuery(); lastQuery = query;
+    const query = readQuery();
     controller?.abort(); controller = new AbortController();
     body.replaceChildren(); updated.textContent = ''; retry.hidden = true; results.setAttribute('aria-busy','true');
     if (!query.school) { setStatus('학교명을 선택하면 NEIS 전체 일정을 확인할 수 있습니다.'); summary.textContent = ''; results.removeAttribute('aria-busy'); return; }
@@ -121,10 +114,12 @@
     }
   }
   function updateUrl(mode) {
-    const url = new URL(location.href); url.searchParams.set('mode',mode);
+    const url = new URL(location.href);
+    url.searchParams.set('mode',mode);
     if (mode === 'schedule') {
       const query = readQuery();
-      [['school',schoolInput.value.trim()],['grade',gradeInput.value],['year',query.year],['schedule_type',typeInput.value],['schedule_from',fromInput.value],['schedule_to',toInput.value],['schedule_keyword',keywordInput.value.trim()]].forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
+      [['school',schoolInput.value.trim()],['grade',gradeInput.value],['year',query.year]].forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
+      ['term','exam','keyword','schedule_type','schedule_from','schedule_to','schedule_keyword'].forEach(key => url.searchParams.delete(key));
     }
     history.replaceState(null,'',url.pathname+'?'+url.searchParams.toString()+(location.hash || ''));
   }
@@ -135,18 +130,18 @@
     modeButtons.forEach(button => { const active = button.dataset.reportModeButton === next; button.setAttribute('aria-pressed',String(active)); });
     const examFields = [...form.querySelectorAll('[data-report-mode="exam"]')];
     for (const field of examFields) { field.hidden = next !== 'exam'; field.setAttribute('aria-hidden',String(next !== 'exam')); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = next !== 'exam'; }); }
-    const scheduleField = document.querySelector('#report-schedule-fields');
-    scheduleField.hidden = next !== 'schedule'; scheduleField.setAttribute('aria-hidden',String(next !== 'schedule')); scheduleField.querySelectorAll('input,select').forEach(control => { control.disabled = next !== 'schedule'; });
     const examOutput = [document.querySelector('#exam-report-results'),document.querySelector('#exam-report-paging'),document.querySelector('#exam-report-status'),document.querySelector('#exam-report-retry'),document.querySelector('#exam-prep-checklist'),document.querySelector('#report-practice-entry')].filter(Boolean);
     examOutput.forEach(element => { element.hidden = next !== 'exam'; element.setAttribute('aria-hidden',String(next !== 'exam')); });
     results.hidden = next !== 'schedule'; results.setAttribute('aria-hidden',String(next !== 'schedule'));
+    const formActions = [...form.querySelectorAll('button[type="submit"],button[type="reset"]')];
+    formActions.forEach(control => { control.hidden = next === 'schedule'; control.setAttribute('aria-hidden',String(next === 'schedule')); control.disabled = next === 'schedule'; });
     if (next === 'schedule') { updateUrl('schedule'); load(); }
     else { updateUrl('exam'); if (submit) setTimeout(() => form.querySelector('button[type="submit"]')?.click(),0); }
   }
   modeButtons.forEach(button => button.addEventListener('click',() => setMode(button.dataset.reportModeButton,true)));
   form.addEventListener('submit',event => { if (window.kmReportMode !== 'schedule') return; event.preventDefault(); event.stopImmediatePropagation(); updateUrl('schedule'); load(); },true);
-  form.addEventListener('reset',event => { if (window.kmReportMode !== 'schedule') return; event.preventDefault(); event.stopImmediatePropagation(); fromInput.value=''; toInput.value=''; typeInput.value=''; keywordInput.value=''; load(); },true);
   schoolInput.addEventListener('change',event => { if (window.kmReportMode === 'schedule') { event.stopImmediatePropagation(); load(); } },true);
+  for (const control of [gradeInput, yearInput]) control.addEventListener('change', () => { if (window.kmReportMode === 'schedule') load(); }, true);
   retry.addEventListener('click',load);
   const initialMode = new URL(location.href).searchParams.get('mode') === 'exam' ? 'exam' : 'schedule';
   setMode(initialMode,false);
