@@ -142,7 +142,7 @@
 @media(max-width:960px){
  #main-visual .visual-text .visual-desc{display:none}
  #main-visual .visual-top{gap:35px}
- #main-visual .visual-btn{gap:7px}
+ #main-visual .visual-btn{display:none;gap:7px}
  #main-visual .hero-controls{display:none;margin:0}
  #main-visual .visual-content .hero-contact-cards{gap:10.5px;margin-top:16.8px}
  #main-visual .visual-content .hero-contact-cards>.hero-contact-card{padding-top:8.5px;padding-bottom:8.5px;gap:0}
