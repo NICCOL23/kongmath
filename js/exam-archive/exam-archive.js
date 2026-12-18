@@ -1,8 +1,9 @@
-import {schools,materials,canonicalSchool,filterMaterials} from './archive-data.js?v=school-pdfs-1';
+import {schools,canonicalSchool,filterMaterials} from './archive-data.js?v=school-pdfs-1';
 import {config,authorizeDownload,safeURL} from './archive-access.js';
 import {initSchoolPicker} from './school-picker.js';
 const school=document.querySelector('#report-school'),grade=document.querySelector('#report-grade'),form=document.querySelector('#exam-report-search'),results=document.querySelector('#archive-results'),dialog=document.querySelector('#access-dialog'),errorBox=document.querySelector('#archive-error');
 initSchoolPicker(schools);
+let materials=[],loading=true,refreshing=false;
 const params=new URLSearchParams(location.search);school.value=canonicalSchool(params.get('school')||'');const requestedGrade=params.get('grade')||'';if([...grade.options].some(o=>o.value===requestedGrade))grade.value=requestedGrade;
 function text(tag,value,className){const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node;}
 let opener=null;
@@ -62,11 +63,30 @@ function render(){
   for(const material of rows){
     const card=text('article','','material-card'),top=text('div','','card-top');top.append(text('span',`${material.school} · ${material.grade}`,'school-badge'),text('span',material.exam,'exam-kind'));
     const heading=text('h3',material.title);heading.id=`material-${material.id}`;card.setAttribute('aria-labelledby',heading.id);
-    const meta=text('p','','material-meta');meta.append(text('span',`${material.questionCount}문항`),text('span',material.difficulty));
+    const meta=text('p','','material-meta');if(material.questionCount)meta.append(text('span',`${material.questionCount}문항`));if(material.difficulty)meta.append(text('span',material.difficulty));
     const actions=text('div','','card-actions'),preview=text('a','문제 미리보기 (1p)','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
     const full=text('button',config.accessMode==='public'?'전체 문제·해설 PDF 무료 다운로드':'전체 문제·해설 PDF 다운로드','button primary');full.type='button';full.disabled=downloadBusy;full.setAttribute('aria-label',`${material.title} 전체 문제·해설 PDF${config.accessMode==='public'?' 무료':''} 다운로드`);full.addEventListener('click',()=>download(material,full));
-    actions.append(preview,full);card.append(top,heading,meta,text('p',material.sourceLabel||'리포트 참고 창작문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
+    actions.append(preview,full);card.append(top,heading,meta,text('p',material.sourceLabel||'수학 연습문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
   }
-  document.querySelector('#archive-count').textContent=`자료 ${rows.length}개`;document.querySelector('#archive-empty').hidden=rows.length>0;
+  document.querySelector('#archive-count').textContent=loading?'자료 불러오는 중…':`자료 ${rows.length}개`;document.querySelector('#archive-empty').hidden=loading||rows.length>0;
 }
 form.addEventListener('submit',e=>{e.preventDefault();render();});school.addEventListener('change',render);school.addEventListener('input',render);grade.addEventListener('change',render);form.addEventListener('reset',()=>requestAnimationFrame(render));render();
+async function refreshMaterials(){
+  if(refreshing||downloadBusy||freeDialog.open||dialog.open)return;
+  refreshing=true;
+  try{
+    const response=await fetch('https://kongmath.mycafe24.com/wp-json/kongmath/v1/exam-archive',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw Error('자료실을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
+    const data=await response.json();
+    if(downloadBusy||freeDialog.open||dialog.open)return;
+    if(data.freeOpen!==true||!Array.isArray(data.materials))throw Error('무료 자료실 정보를 확인하지 못했습니다.');
+    const next=data.materials.filter(row=>row&&typeof row.id==='string'&&typeof row.school==='string'&&typeof row.grade==='string'&&typeof row.title==='string'&&safeURL(row.previewUrl)&&safeURL(row.fullUrl));
+    if(next.length!==data.materials.length)throw Error('자료 주소를 확인하지 못했습니다.');
+    const changed=JSON.stringify(next)!==JSON.stringify(materials);materials=next;loading=false;
+    if(changed||!results.children.length)render();
+  }catch(error){if(downloadBusy||freeDialog.open||dialog.open)return;materials=[];loading=false;render();document.querySelector('#archive-empty').hidden=true;errorBox.textContent=error.message;errorBox.hidden=false;}
+  finally{refreshing=false;}
+}
+refreshMaterials();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMaterials();});
+setInterval(()=>{if(!document.hidden)refreshMaterials();},60000);
