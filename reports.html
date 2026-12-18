@@ -43,11 +43,11 @@
 
   <link rel="stylesheet" href="css/kongmath.css?v=blur-removal">
   <script defer src="js/footer-component.js?v=managed-layout"></script>
-  <link rel="stylesheet" href="css/exam-reports.css?v=title-content-align">
+  <link rel="stylesheet" href="css/exam-reports.css?v=mode-split-1">
   <script defer src="js/exam-reports.js?v=remember-school-1"></script>
 <link rel="stylesheet" href="css/board-theme.css?v=1.24.1">
 <link rel="stylesheet" href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_board_design_css&amp;board=reports">
-<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/report-exam-dday.css?v=type-18"><script defer src="js/report-exam-dday.js?v=1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"><link rel="stylesheet" href="css/report-prep-checklist.css?v=1"><script type="module" src="js/report-prep-checklist.js?v=3"></script><style>#report-practice-entry[hidden]{display:none}#report-practice-entry a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #b9cde4;border-radius:8px;background:#edf5ff;color:#075db0;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}#report-practice-entry a:focus-visible{outline:3px solid #087bff;outline-offset:3px}</style><script type="module" src="js/report-practice-link.js?v=auto-trend-1"></script><style>#report-practice-entry{display:flex;flex-wrap:wrap;gap:10px}#report-practice-entry[hidden]{display:none}</style><style>#report-practice-entry a[hidden]{display:none}</style></head>
+<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/report-exam-dday.css?v=type-18"><script defer src="js/report-exam-dday.js?v=1"></script><link rel="stylesheet" href="css/report-search-mode.css?v=final-1"><script defer src="js/report-search-mode.js?v=final-1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"><link rel="stylesheet" href="css/report-prep-checklist.css?v=1"><script type="module" src="js/report-prep-checklist.js?v=3"></script><style>#report-practice-entry[hidden]{display:none}#report-practice-entry a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #b9cde4;border-radius:8px;background:#edf5ff;color:#075db0;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}#report-practice-entry a:focus-visible{outline:3px solid #087bff;outline-offset:3px}</style><script type="module" src="js/report-practice-link.js?v=auto-trend-1"></script><style>#report-practice-entry{display:flex;flex-wrap:wrap;gap:10px}#report-practice-entry[hidden]{display:none}</style><style>#report-practice-entry a[hidden]{display:none}</style></head>
 
 <body>
   <div id="wrap">
@@ -79,12 +79,41 @@
               <div class="report-school"><label for="report-school">학교명</label><div class="school-combobox"><input id="report-school" name="school" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="report-school-options" autocomplete="off" maxlength="60" placeholder="전체 학교"><button id="report-school-toggle" type="button" aria-label="학교 목록 열기" aria-controls="report-school-options" aria-expanded="false">▼</button><ul id="report-school-options" role="listbox" aria-label="학교 목록" hidden></ul></div></div>
               <div><label for="report-grade">학년</label><select id="report-grade" name="grade"><option value="">전체 학년</option><option>고3</option><option>고2</option><option>고1</option><option>중3</option><option>중2</option><option>중1</option></select></div>
               <div><label for="report-year">연도</label><input id="report-year" name="year" type="number" min="2000" max="2100" value="2026" placeholder="전체" style="width:88px"></div>
-              <div><label for="report-term">학기</label><select id="report-term" name="term"><option value="">전체</option><option value="1">1학기</option><option value="2">2학기</option></select></div>
-              <div><label for="report-exam">시험</label><select id="report-exam" name="exam"><option value="">전체</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>기타</option></select></div>
-              <div class="report-quick-fields"><div class="report-keyword-choice-field"><label for="report-keyword-choice">자주 찾는 검색어</label><select id="report-keyword-choice"><option value="">전체 내용</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>서술형</option><option>서답형</option><option>고난도</option><option>기출문제</option><option>다음 시험 대비</option><option value="__direct">직접 입력</option></select></div><div id="school-calendar" class="report-dday-field" aria-busy="false"><label for="report-exam-dday">D-day</label><button id="report-exam-dday" class="report-dday-value report-dday-value--message" type="button" aria-live="polite" aria-label="시험 D-day: 학교와 학년을 선택해 주세요">—</button></div></div>
-              <div class="report-keyword"><label for="report-keyword">제목·본문 검색</label><input id="report-keyword" name="keyword" type="search" maxlength="100" placeholder="선택하거나 직접 입력"></div>
+                            <div class="report-mode-switch" role="group" aria-label="검색 종류">
+                <button id="report-mode-schedule" type="button" data-report-mode-button="schedule" aria-pressed="true" aria-controls="school-calendar-results">일정 검색</button>
+                <button id="report-mode-exam" type="button" data-report-mode-button="exam" aria-pressed="false" aria-controls="exam-report-results">시험 문제 검색</button>
+              </div>
+              <div data-report-mode="exam"><label for="report-term">학기</label><select id="report-term" name="term"><option value="">전체</option><option value="1">1학기</option><option value="2">2학기</option></select></div>
+              <div data-report-mode="exam"><label for="report-exam">시험</label><select id="report-exam" name="exam"><option value="">전체</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>기타</option></select></div>
+              <div class="report-quick-fields" data-report-mode="exam"><div class="report-keyword-choice-field"><label for="report-keyword-choice">자주 찾는 검색어</label><select id="report-keyword-choice"><option value="">전체 내용</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>서술형</option><option>서답형</option><option>고난도</option><option>기출문제</option><option>다음 시험 대비</option><option value="__direct">직접 입력</option></select></div><div id="school-calendar" class="report-dday-field" aria-busy="false"><label for="report-exam-dday">D-day</label><button id="report-exam-dday" class="report-dday-value report-dday-value--message" type="button" aria-live="polite" aria-label="시험 D-day: 학교와 학년을 선택해 주세요">—</button></div></div>
+                            <div id="report-schedule-fields" class="report-schedule-fields" data-report-mode="schedule" hidden>
+                <div><label for="report-schedule-type">일정 종류</label><select id="report-schedule-type" name="schedule_type">
+                  <option value="">전체 일정</option><option value="exam">시험 일정</option><option value="vacation">방학</option><option value="school">개학·입학·졸업</option><option value="holiday">휴업·재량휴업</option>
+                </select></div>
+                <div><label for="report-schedule-from">조회 시작일</label><input id="report-schedule-from" name="schedule_from" type="date"></div>
+                <div><label for="report-schedule-to">조회 종료일</label><input id="report-schedule-to" name="schedule_to" type="date"></div>
+                <div class="report-schedule-keyword"><label for="report-schedule-keyword">일정명 검색</label><input id="report-schedule-keyword" name="schedule_keyword" type="search" maxlength="100" placeholder="예: 방학, 개학, 시험"></div>
+              </div>
+              <div class="report-keyword" data-report-mode="exam"><label for="report-keyword">제목·본문 검색</label><input id="report-keyword" name="keyword" type="search" maxlength="100" placeholder="선택하거나 직접 입력"></div>
               <button type="submit">검색</button><button type="reset">초기화</button>
             </form>
+            <section id="school-calendar-results" class="school-calendar-results" aria-labelledby="school-calendar-results-title" hidden>
+              <div class="school-calendar-results__header">
+                <div>
+                  <h3 id="school-calendar-results-title">일정 검색 결과</h3>
+                  <p id="school-calendar-results-summary" role="status"></p>
+                </div>
+                <p id="school-calendar-results-updated"></p>
+              </div>
+              <p id="school-calendar-results-status" role="status" aria-live="polite"></p>
+              <div class="school-calendar-results__table-wrap">
+                <table>
+                  <thead><tr><th scope="col">날짜</th><th scope="col">일정명</th><th scope="col">상세 내용</th><th scope="col">대상 학년</th><th scope="col">NEIS 수정일</th></tr></thead>
+                  <tbody id="school-calendar-results-body"></tbody>
+                </table>
+              </div>
+              <button id="school-calendar-retry" type="button" hidden>다시 불러오기</button>
+            </section>
             <p id="exam-report-status" role="status">분석 글을 불러오는 중입니다.</p>
             <button id="exam-report-retry" type="button" hidden>다시 불러오기</button>
             <noscript><p><a href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_exam_reports">전체 분석 글과 사진 읽기</a></p></noscript>
