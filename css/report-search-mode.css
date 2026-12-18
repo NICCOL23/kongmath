@@ -205,3 +205,48 @@ html[data-report-mode="schedule"] #exam-report-retry{
     padding:8px 10px;
   }
 }
+
+/* 모바일 겹침 방지: 검색 버튼과 D-day를 서로 다른 영역으로 분리 */
+.exam-report-search .report-mode-dday{
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  margin-left:auto;
+  min-width:0;
+}
+.exam-report-search .report-mode-switch{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:228px;
+  width:auto;
+  flex:0 0 auto;
+}
+.exam-report-search .report-mode-dday > .report-dday-field{
+  flex:0 0 160px;
+  width:160px;
+  min-width:160px;
+}
+@media(max-width:700px){
+  .exam-report-search .report-mode-dday{
+    display:block;
+    width:100%;
+    margin-left:0;
+  }
+  .exam-report-search .report-mode-switch{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    min-width:0;
+  }
+  .exam-report-search .report-mode-switch button{
+    width:100%;
+    min-width:0;
+  }
+  .exam-report-search .report-mode-dday > .report-dday-field{
+    width:100%;
+    min-width:0;
+    margin-top:8px;
+  }
+}
