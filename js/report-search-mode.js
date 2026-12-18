@@ -88,6 +88,32 @@
     }
     return valid;
   }
+
+  function splitScheduleRange(from, to) {
+    const start = inputDate(from);
+    const end = inputDate(to);
+    const chunks = [];
+    let cursor = start;
+    while (cursor <= end) {
+      const quarterEnd = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 3, 0));
+      const chunkEnd = quarterEnd < end ? quarterEnd : end;
+      chunks.push({ from: isoDate(cursor), to: isoDate(chunkEnd) });
+      cursor = new Date(chunkEnd.getTime() + 86400000);
+    }
+    return chunks;
+  }
+  async function fetchScheduleRows(school, from, to, signal) {
+    const chunks = splitScheduleRange(from, to);
+    const parts = await Promise.all(chunks.map(chunk => fetchRange(school, chunk.from, chunk.to, signal)));
+    const seen = new Set();
+    return parts.flat().filter(row => {
+      const key = [row.SD_SCHUL_CODE, row.AA_YMD, row.EVENT_NM, row.EVENT_CNTNT, row.LOAD_DTM].join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
   function renderRows(rows, school, grade) {
     const groups = [];
     for (const row of rows) {
@@ -129,7 +155,7 @@
     if (query.from > query.to) { setStatus('조회 시작일이 종료일보다 늦습니다.'); results.removeAttribute('aria-busy'); return; }
     setStatus('NEIS 일정을 불러오는 중입니다.');
     try {
-      let rows = await fetchRange(query.school,query.from,query.to,controller.signal);
+      let rows = await fetchScheduleRows(query.school,query.from,query.to,controller.signal);
       rows = rows.filter(row => {
         const grade = schoolGrade(row,query.school,query.grade);
         return grade;
