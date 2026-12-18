@@ -1,0 +1,249 @@
+/* 메인 학교 선택 카드 전용. 기존 문구·사진·다른 페이지는 보존합니다. */
+.home-school-calendar{box-sizing:border-box;position:relative;width:calc(100% - 40px);max-width:1420px;margin:32px auto;padding:22px 24px 24px;border:1px solid #d7e1ec;border-radius:16px;background:#fff;box-shadow:0 8px 28px #1836530a;color:#163454}
+.home-school-calendar__title{display:flex;align-items:center;gap:10px}
+.home-school-calendar__title h3{margin:0;font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.04em}
+.home-school-calendar__icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;background:#f4f0e5;color:#735315;font-size:24px;line-height:1}
+.home-school-calendar__form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+.home-school-calendar__label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home-school-calendar select,.home-school-calendar button{box-sizing:border-box;min-height:48px;border-radius:8px;font:inherit;font-size:16px;line-height:1.4}
+.home-school-calendar select{width:100%;min-width:0;padding:11px 32px 11px 12px;border:1px solid #a4b5c9;background:#fff;color:#163454;cursor:pointer}
+.home-school-calendar button{display:flex;justify-content:center;align-items:center;gap:10px;padding:11px 16px;border:1px solid #163454;background:#163454;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.home-school-calendar button:hover{background:#244d76}
+.home-school-calendar :is(select,button):focus-visible{outline:3px solid #0068dc;outline-offset:3px}
+.home-school-calendar button{width:100%;white-space:normal}
+@media(max-width:960px){
+ .home-school-calendar{margin:24px auto;padding:22px 20px;border-radius:14px}
+ .home-school-calendar__title h3{font-size:22px}
+ .home-school-calendar__form{gap:12px}
+}
+@media(max-width:360px){.home-school-calendar{padding:20px 16px}.home-school-calendar__title h3{font-size:20px}}
+
+@media(min-width:961px){
+ .home-school-calendar{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:24px}
+ .home-school-calendar__title{white-space:nowrap}
+ .home-school-calendar__form{grid-template-columns:minmax(180px,320px) auto;justify-content:start;align-items:center;gap:12px}
+ .home-school-calendar button{white-space:nowrap}
+}
+
+.home-school-picker{position:relative;min-width:0}
+.home-school-calendar .home-school-picker__native{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;border:0}
+.home-school-calendar .home-school-picker__trigger{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 12px;border:1px solid #a4b5c9;background:#fff;color:#163454;text-align:left;font-weight:400;white-space:normal}
+.home-school-picker__trigger[aria-expanded=true]{border-color:#163454;box-shadow:0 0 0 1px #163454}
+.home-school-calendar .home-school-picker__trigger:hover{background:#f5f8fb;color:#163454}
+.home-school-picker__panel{position:absolute;z-index:100;left:0;top:calc(100% + 8px);display:flex;flex-direction:column;box-sizing:border-box;width:560px;max-width:calc(100vw - 80px);border:1px solid #c8d6e4;border-radius:12px;background:#fff;box-shadow:0 12px 32px #16345426;overflow:hidden}
+.home-school-picker__panel[hidden]{display:none}
+.home-school-picker__panel--above{top:auto;bottom:calc(100% + 8px)}
+.home-school-picker__panel--top-layer{position:fixed;inset:auto;margin:0}
+.home-school-picker__header{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:12px 12px 6px 16px}
+.home-school-picker__header h4{font-size:18px;line-height:1.4;margin:0;color:#163454;white-space:nowrap}
+.home-school-picker__count{padding:3px 8px;border-radius:999px;background:#f0f5f8;color:#465a70;font-size:13px;white-space:nowrap}
+.home-school-calendar .home-school-picker__close{width:40px;min-width:40px;min-height:40px;margin-left:auto;padding:0;border:0;background:transparent;color:#163454;font-size:28px;font-weight:400}
+.home-school-calendar .home-school-picker__close:hover{background:#f0f5f8}
+.home-school-picker__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0;padding:4px 12px 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.home-school-calendar .home-school-picker__option{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:46px;width:100%;padding:10px 12px;border:1px solid #d7e1ec;border-radius:6px;background:#fff;color:#163454;font-weight:400;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.home-school-calendar .home-school-picker__option:hover{background:#f3f7fb;border-color:#8da6c0}
+.home-school-calendar .home-school-picker__option[aria-selected=true]{background:#edf5fb;border-color:#163454;box-shadow:inset 0 0 0 1px #163454;font-weight:700}
+.home-school-picker__check{visibility:hidden;flex-shrink:0}
+.home-school-picker__option[aria-selected=true] .home-school-picker__check{visibility:visible}
+@media(max-width:960px){.home-school-picker__panel{width:100%;max-width:none}.home-school-picker__header{gap:8px;padding-left:12px}.home-school-picker__header h4{font-size:17px}.home-school-calendar .home-school-picker__option{padding:10px 8px}}
+
+.home-school-calendar__form > button[type="submit"]{font-size:18px;min-height:56px;padding:13px 20px}
+
+.home-school-calendar .home-school-picker__trigger{min-height:56px;font-size:18px;font-weight:700}
+
+.home-school-calendar .home-school-picker__trigger{position:relative;justify-content:center;text-align:center;padding-left:32px;padding-right:32px}
+.home-school-calendar .home-school-picker__trigger > span:last-child{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1}
+
+.home-exam-dday{grid-column:1/-1;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:18px 24px;border:1px solid #bfd5ed;border-radius:10px;background:#edf5ff;text-align:center;color:#163454}
+.home-exam-dday[hidden]{display:none}
+.home-exam-dday p{margin:0;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.home-exam-dday strong{display:block;margin:6px 0;font-size:32px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.home-exam-dday--message strong{font-size:18px;font-weight:600}
+.home-exam-dday .home-exam-dday__note{margin-top:6px;font-size:13px;color:#526178}
+@media(max-width:960px){.home-exam-dday{margin-top:16px;padding:16px}.home-exam-dday strong{font-size:26px}.home-exam-dday--message strong{font-size:17px}}
+
+.home-school-calendar #home-report-grade{min-height:56px;font-size:18px;font-weight:700;text-align:center;text-align-last:center;padding:11px 28px;color:#163454}
+@media(min-width:961px){.home-school-calendar__form{grid-template-columns:minmax(180px,280px) 130px auto}}
+
+/* 넓은 PC 화면에서는 오른쪽 여백에 시험 안내를 함께 배치합니다. */
+@media(min-width:1200px){
+ .home-school-calendar:has(.home-exam-dday:not([hidden])){grid-template-columns:auto auto minmax(240px,1fr);justify-content:stretch;gap:20px}
+ .home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(180px,240px) 100px auto}
+ .home-school-calendar .home-exam-dday{grid-column:auto;margin:0;padding:14px 16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .home-school-calendar .home-exam-dday[hidden]{display:none}
+}
+/* 학교·학년·보기·연습문제·D-day를 넓은 PC에서 한 줄로 배치합니다. */
+@media(min-width:1200px){
+ .home-school-calendar:has(.home-exam-dday:not([hidden])){grid-template-columns:auto minmax(0,1fr) 160px;gap:14px}
+ .home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(160px,220px) 120px auto minmax(120px,160px);gap:10px}
+ .home-school-calendar .home-school-calendar__form .home-practice-link{grid-column:auto;min-height:56px;padding:4px 6px;font-size:15px;white-space:nowrap}
+ .home-school-calendar .home-exam-dday{padding:10px;min-height:56px;align-self:center}
+ .home-school-calendar .home-exam-dday strong{margin:0;font-size:28px}
+ .home-school-calendar .home-exam-dday--message strong{font-size:17px;line-height:1.5}
+ .home-school-calendar .home-exam-dday p{font-size:14px}
+}
+.home-school-calendar .home-school-calendar__form .home-practice-link{font-size:18px;font-weight:700}
+@media(min-width:1200px){.home-school-calendar:has(.home-exam-dday:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(160px,220px) 120px auto minmax(150px,180px)}}
+.home-school-calendar .home-learning-links{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;min-width:0}
+.home-school-calendar .home-learning-links[hidden]{display:none}
+.home-school-calendar .home-school-calendar__form .home-learning-links a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:4px 2px;color:#075db0;font-size:18px;font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:3px;text-align:center;white-space:nowrap}
+.home-school-calendar .home-learning-links a[hidden]{display:none}
+.home-school-calendar .home-learning-links a:focus-visible{outline:3px solid #087bff;outline-offset:3px}
+@media(min-width:1200px){.home-school-calendar .home-learning-links{grid-column:auto;flex-direction:column;flex-wrap:nowrap;gap:0}}
+@media(min-width:1280px){
+ .home-school-calendar:has(.home-learning-links:not([hidden])){grid-template-columns:auto minmax(0,1fr) 150px;gap:10px}
+ .home-school-calendar:has(.home-learning-links:not([hidden])) .home-school-calendar__form{grid-template-columns:minmax(150px,220px) 120px auto minmax(260px,290px)}
+ .home-school-calendar .home-learning-links{flex-direction:row;gap:8px}
+ .home-school-calendar .home-school-calendar__form .home-learning-links a{min-height:56px}
+}
+
+
+/* 일정 검색과 시험 문제 검색을 메인에서도 작은 한 줄 버튼으로 분리합니다. */
+.home-school-calendar__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.home-school-calendar__actions button{width:100%;min-height:48px;padding:9px 12px;font-size:15px;white-space:nowrap}
+.home-school-calendar__actions button+button{background:#fff;color:#163454;border-color:#9db7d1}
+.home-school-calendar__actions button+button:hover{background:#edf5ff;color:#075db0}
+@media(min-width:961px){
+ .home-school-calendar__form{grid-template-columns:minmax(180px,280px) 130px minmax(220px,1fr)!important;gap:10px}
+ .home-school-calendar__actions{align-self:center}
+}
+@media(max-width:960px){
+ .home-school-calendar__actions{width:100%}
+}
+@media(max-width:420px){
+ .home-school-calendar__actions{grid-template-columns:1fr}
+}
+
+
+/* 메인 학교 일정 카드의 검색 버튼을 내신리포트와 동일하게 */
+.home-school-calendar__actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:228px;
+  width:auto;
+}
+.home-school-calendar__actions button{
+  box-sizing:border-box;
+  flex:0 0 108px;
+  width:108px;
+  height:56px;
+  min-height:56px;
+  padding:8px 14px;
+  border:1px solid #9db7d1;
+  border-radius:6px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-weight:700;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.home-school-calendar__actions button:first-child{
+  border-color:#087bff;
+  background:#087bff;
+  color:#fff;
+}
+.home-school-calendar__actions button:first-child:hover{
+  background:#0068dc;
+  border-color:#0068dc;
+}
+.home-school-calendar__actions button+button:hover{
+  background:#edf5ff;
+  color:#075db0;
+}
+@media(max-width:700px){
+  .home-school-calendar__actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    min-width:0;
+    width:100%;
+  }
+  .home-school-calendar__actions button{
+    width:auto;
+    min-width:0;
+    flex:initial;
+    padding:8px 10px;
+  }
+}
+
+
+/* 메인 버튼의 활성 상태를 내신리포트와 동일하게 강제 */
+.home-school-calendar__actions > button:first-child{
+  background:#087bff!important;
+  border-color:#087bff!important;
+  color:#fff!important;
+}
+.home-school-calendar__actions > button:nth-child(2){
+  background:#fff!important;
+  border-color:#9db7d1!important;
+  color:#163454!important;
+}
+
+/* 메인 버튼 순서: 시험 문제 검색은 왼쪽, 일정 검색은 오른쪽 */
+.home-school-calendar__actions > button[value="exam"]{
+  background:#fff!important;
+  border-color:#9db7d1!important;
+  color:#163454!important;
+}
+.home-school-calendar__actions > button[value="schedule"]{
+  background:#087bff!important;
+  border-color:#087bff!important;
+  color:#fff!important;
+}
+.home-school-calendar__actions > button[value="schedule"]:hover{
+  background:#0068dc!important;
+  border-color:#0068dc!important;
+}
+
+/* 메인 검색 박스에 연도·학기 입력을 내신리포트와 같은 높이로 추가 */
+.home-school-calendar .home-report-year,
+.home-school-calendar #home-report-term{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:56px;
+  padding:11px 28px 11px 12px;
+  border:1px solid #a4b5c9;
+  border-radius:8px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.4;
+}
+.home-school-calendar .home-report-year{text-align:center;padding-right:12px}
+.home-school-calendar .home-report-year:focus-visible,
+.home-school-calendar #home-report-term:focus-visible{
+  outline:3px solid #0068dc;
+  outline-offset:3px;
+}
+@media(min-width:961px){
+  .home-school-calendar__form{
+    grid-template-columns:minmax(180px,1fr) 130px 120px 130px auto!important;
+    gap:10px;
+  }
+}
+@media(max-width:960px){
+  .home-school-calendar .home-report-year,
+  .home-school-calendar #home-report-term{width:100%}
+}
+
+/* 앱 화면에서 연도와 학기를 한 줄의 반쪽 폭 컨트롤로 배치 */
+.home-school-calendar__period{display:contents}
+@media(max-width:960px){
+  .home-school-calendar__period{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    min-width:0;
+    width:100%;
+  }
+  .home-school-calendar__period .home-report-year,
+  .home-school-calendar__period #home-report-term{
+    width:100%;
+    min-width:0;
+  }
+}
