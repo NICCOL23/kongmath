@@ -2,7 +2,7 @@
  if(window.kmMainPopup||!/^\/(?:index\.html)?$/.test(location.pathname))return;
  const endpoint='https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_main_popups',mobile=matchMedia('(max-width:960px)'),preview=new URLSearchParams(location.search).get('km-popup-preview')==='1'&&window.parent!==window;
  const previewOrigin='https://kongmath.mycafe24.com',memory=new Map();let choices={desktop:null,mobile:null},current=null,dialog,banner,scrollArea,origin,returnY=0,previousOverflow='',closingTask=null,request=0,clockOffset=0,previewData=null,storageWorks=true,fetching=false;
- const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='https://kongmath.com/css/main-popup.css?v=1';document.head.append(sheet);
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='https://kongmath.com/css/main-popup.css?v=mobile-readable-1';document.head.append(sheet);
  try{sessionStorage.setItem('km-popup-test','1');sessionStorage.removeItem('km-popup-test');}catch{storageWorks=false;}
  function read(key,local=false){try{return (local?localStorage:sessionStorage).getItem(key)||memory.get(key)||null;}catch{return memory.get(key)||null;}}
  function write(key,value,local=false){memory.set(key,value);try{(local?localStorage:sessionStorage).setItem(key,value);}catch{}}

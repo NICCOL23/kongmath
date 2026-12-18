@@ -9,4 +9,29 @@
 .km-main-popup :focus-visible,.km-popup-banner :focus-visible{outline:3px solid #0068e8;outline-offset:3px}.km-main-popup__preview{padding:8px 12px;font-size:12px;background:#fff5d9;color:#795600;border-radius:8px}
 .km-popup-banner{position:relative;box-sizing:border-box;margin:16px auto;padding:14px 20px;max-width:1200px;border:1px solid #d5e5f6;border-radius:12px;background:#f0f6ff;color:#143454;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}.km-popup-banner[hidden]{display:none!important}.km-popup-banner>div{display:flex;gap:10px;align-items:center}.km-popup-banner strong{overflow-wrap:anywhere}.km-popup-banner button{font:inherit;min-height:44px;background:none;border:0;color:#075bb8;cursor:pointer;white-space:nowrap;padding:6px}.km-popup-banner__tools{font-size:12px;flex-shrink:0}
 @media(max-width:960px){.km-main-popup{position:fixed;inset:auto 0 0;margin:0;width:100%;max-height:80dvh;border-radius:20px 20px 0 0;transform:translateY(30px);padding-bottom:env(safe-area-inset-bottom)}.km-main-popup.is-open{transform:translateY(0)}.km-main-popup__header{padding:12px 20px}.km-main-popup__scroll{padding:20px}.km-main-popup h2{font-size:23px}.km-main-popup__footer{padding:8px 20px}.km-popup-banner{margin:12px 16px;padding:12px 14px;display:block}.km-popup-banner>div{justify-content:space-between}.km-popup-banner strong{min-width:0;line-height:1.45}.km-popup-banner__tools{margin-top:2px;justify-content:flex-end!important}}
+/* 모바일 공지: 큰 제목과 브랜드 대비, 기존 여백·간격의 70%. 터치 영역은 유지합니다. */
+@media(max-width:960px){
+ .km-popup-banner{margin:8.4px 11.2px;padding:8.4px 9.8px;border-color:#163454;background:#163454;color:#fff}
+ .km-popup-banner>div{gap:7px}
+ .km-popup-banner strong{color:#fff;font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.035em}
+ .km-popup-banner button{color:#fff;padding:4.2px;min-height:44px}
+ .km-popup-banner [data-popup-read]{flex-shrink:0;padding:6px 10px;border-radius:6px;background:#fff;color:#163454;font-size:16px;font-weight:700}
+ .km-popup-banner__tools{margin-top:1.4px;font-size:14px;gap:7px}
+ .km-popup-banner :focus-visible{outline-color:#fff}
+ .km-main-popup::backdrop{background:#071b33a6;backdrop-filter:none}
+ .km-main-popup__header{padding:8.4px 14px;gap:8.4px;background:#163454;color:#fff;font-size:14px}
+ .km-main-popup__header button{background:transparent;border-color:#ffffff80;color:#fff}
+ .km-main-popup__header button:focus-visible{outline-color:#fff}
+ .km-main-popup__scroll{padding:14px}
+ .km-main-popup__logo{margin-bottom:14px}
+ .km-main-popup h2{font-size:28px;line-height:1.4;margin-bottom:14px;color:#163454}
+ .km-main-popup__image{margin-bottom:14px}
+ .km-main-popup__info{padding:11.2px;gap:5.6px 11.2px;background:#f6f1e6;color:#163454;font-size:16px}
+ .km-main-popup__body{font-size:17px;line-height:1.7;margin:11.2px 0;color:#163454}
+ .km-main-popup__actions{gap:7px;margin-top:16.8px}
+ .km-main-popup__actions a{background:#163454;font-size:17px}
+ .km-main-popup__actions a+a{background:#f6f1e6;color:#163454}
+ .km-main-popup__footer{padding:5.6px 14px;background:#faf8f3}
+ .km-main-popup__footer button{font-size:14px;color:#163454}
+}
 @media(prefers-reduced-motion:reduce){.km-main-popup{transition:none;transform:none}.km-main-popup.is-open{transform:none}}
