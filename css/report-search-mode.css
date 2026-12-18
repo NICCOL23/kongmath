@@ -1,172 +1,39 @@
-/* 내신리포트 검색 모드 전환 */
-.report-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:end;min-width:220px}
-.report-mode-switch button{height:56px;min-height:56px;box-sizing:border-box;padding:8px 14px;border:1px solid #9db7d1;border-radius:6px;background:#fff;color:#163454;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
-.report-mode-switch button[aria-pressed=true]{border-color:#087bff;background:#087bff;color:#fff}
-.report-mode-switch button:focus-visible,.school-calendar-results button:focus-visible{outline:3px solid #087bff;outline-offset:3px}
-.exam-report-search [data-report-mode=exam][hidden],.report-schedule-fields[hidden],.school-calendar-results[hidden]{display:none}
-.school-calendar-results{width:calc(100% - 32px);max-width:960px;margin:0 auto 22px;padding:20px;border:1px solid #d7e1ec;border-radius:12px;background:#fff}
-.school-calendar-results__header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-.school-calendar-results h3{margin:0;color:#163454;font-size:22px;line-height:1.4}
-.school-calendar-results p{margin:8px 0 0;color:#526178;font-size:14px;line-height:1.6}
-#school-calendar-results-updated{margin-top:2px;text-align:right;white-space:nowrap}
-.school-calendar-results__table-wrap{margin-top:16px;overflow-x:auto;border:1px solid #d7e1ec;border-radius:8px}
-.school-calendar-results table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
-.school-calendar-results th,.school-calendar-results td{padding:13px 14px;border-bottom:1px solid #e2e8ef;text-align:left;vertical-align:top;line-height:1.5}
-.school-calendar-results th{background:#f5f9fd;color:#075db0;font-weight:700;white-space:nowrap}
-.school-calendar-results tr:last-child td{border-bottom:0}
-.school-calendar-results td:first-child{font-weight:700;white-space:nowrap}
-#school-calendar-retry{margin-top:16px;min-height:42px;padding:8px 14px;border:1px solid #087bff;border-radius:6px;background:#087bff;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-@media(min-width:701px){
- .exam-report-search .report-mode-switch{margin-left:auto}
-}
-@media(max-width:700px){
- .report-mode-switch{min-width:0;width:100%}
- .school-calendar-results{padding:16px}
- .school-calendar-results__header{display:block}
- #school-calendar-results-updated{text-align:left}
-}
-@media(max-width:480px){
-   .school-calendar-results{width:calc(100% - 24px)}
-}
-/* 시험 문제 검색: 학교명과 D-day를 한 줄에 맞추고 D-day만 유지 */
-@media(min-width:701px){
-  .exam-report-search .report-school{flex:0 1 138px;min-width:138px}
-  .exam-report-search .report-quick-fields{flex:0 1 150px;min-width:150px;grid-template-columns:minmax(0,1fr)}
-}
-.exam-report-search .report-keyword-choice-field[hidden]{display:none}
-.exam-report-search .report-dday-field{min-width:0}
-.exam-report-search #report-exam-dday{height:44px;min-height:44px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* 시험 문제 검색: 연도 다음에 학기·시험, 검색 종류는 오른쪽 끝 */
-@media(min-width:701px){
-  .exam-report-search{gap:4px}
-  .exam-report-search .report-school{order:1;flex:0 0 140px;width:140px;min-width:140px}
-  .exam-report-search > div:has(> #report-grade){order:2;flex:0 0 100px;width:100px}
-  .exam-report-search > div:has(> #report-year){order:3;flex:0 0 88px;width:88px}
-  .exam-report-search > [data-report-mode=schedule]{order:4;flex:0 0 112px;width:112px;min-width:112px}
-  .exam-report-search > div:has(> #report-term){order:5;flex:0 0 112px;width:112px}
-  .exam-report-search > div:has(> #report-exam){order:6;flex:0 0 112px;width:112px}
-  .exam-report-search .report-mode-dday{order:7;display:flex;align-items:end;gap:0;margin-left:auto;flex:0 0 auto}
-  .exam-report-search .report-mode-switch{display:flex;align-items:end;gap:2px;margin-left:0;flex:0 0 auto;width:auto;min-width:0}
-  .exam-report-search .report-dday-field{flex:0 0 72px;width:72px;min-width:72px}
-  .exam-report-search .report-mode-switch button{flex:0 0 108px;width:108px;padding:8px 6px;font-size:15px}
-  .exam-report-search .report-quick-fields{display:none!important}
-  .exam-report-search .report-keyword{order:8}
-  .exam-report-search > button{order:9}
-  .exam-report-search #report-exam-dday,.exam-report-search #report-exam-dday.report-dday-value--message{height:56px;min-height:56px;padding:6px 1px;font-size:10px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis}
-}
-
-/* 일정 검색 학기 선택과 주요 일정 요약 */
-.exam-report-search [data-report-mode=schedule][hidden]{display:none}
-.exam-report-search [data-report-mode=schedule] select{min-width:78px}
-.school-calendar-results table{min-width:650px}
-.school-calendar-results td:nth-child(2){font-weight:700;color:#163454}
-
-html[data-report-mode=exam] .exam-report-search [data-report-mode=schedule]{display:none!important}
-html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidden]{display:none!important}
-
-/* 일정 검색 학기 선택 박스를 다른 선택 박스와 동일하게 맞춤 */
-@media(min-width:601px){
-  .exam-report-search [data-report-mode=schedule]{flex:0 0 88px;min-width:88px}
-}
-.exam-report-search [data-report-mode=schedule] select{
-  box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:8px 28px 8px 12px;
-  border:1px solid #b7c3d2;border-radius:6px;background:#fff;color:#18243a;font:inherit;
-}
-@media(max-width:600px){
-  .exam-report-search [data-report-mode=schedule]{flex:1 1 calc(50% - 10px);min-width:0}
-  .exam-report-search [data-report-mode=schedule] select{width:100%}
-}
-
-/* 학기 선택을 검색 버튼과 같은 크기의 한 줄 박스로 정렬 */
-@media(min-width:601px){
-  .exam-report-search [data-report-mode=schedule]{flex:0 0 124px;min-width:124px}
-}
-.exam-report-search [data-report-mode=schedule] select{font-weight:700}
-@media(max-width:600px){
-  .exam-report-search [data-report-mode=schedule]{flex:1 1 calc(50% - 10px);min-width:0}
-}
-
-/* 학기 박스 폭을 일정 검색·시험 문제 검색 버튼과 강제로 동일하게 지정 */
-@media(min-width:601px){
-  .exam-report-search [data-report-mode=schedule]{display:block!important;flex:0 0 126px!important;width:126px!important;min-width:126px!important}
-  .exam-report-search #report-schedule-term{width:126px!important;min-width:126px!important}
-}
-@media(max-width:600px){
-  .exam-report-search [data-report-mode=schedule]{width:auto!important;min-width:0!important}
-  .exam-report-search #report-schedule-term{width:100%!important;min-width:0!important}
-}
-
-/* 학교명·학년·연도와 동일한 공통 박스 규칙 */
-.exam-report-search #report-schedule-term{
-  box-sizing:border-box;height:56px;min-height:56px;padding:8px 28px 8px 12px;
-  font-size:18px;font-weight:700;text-align:center;text-align-last:center;
-  border:1px solid #b7c3d2;border-radius:6px;background:#fff;color:#18243a;
-}
-
-/* D-day를 검색 종류 버튼 바로 오른쪽에 작은 한 줄 박스로 배치 */
-@media(min-width:701px){
-  .exam-report-search #report-exam-dday{height:56px;min-height:56px;padding:8px 8px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}
-@media(max-width:700px){
-  .exam-report-search .report-dday-field{flex:1 1 calc(50% - 10px);min-width:0}
-}
-
-/* 데스크톱 검색 버튼 그룹을 박스 오른쪽 끝에 고정 */
-@media(min-width:701px){
-  .exam-report-search{position:relative;box-sizing:border-box;width:100%;padding-right:320px;gap:2px}
-  .exam-report-search .report-mode-dday{position:absolute;right:18px;bottom:18px;display:flex;align-items:end;gap:0;margin:0;order:initial;flex:0 0 auto;width:auto;min-width:0}
-  .exam-report-search .report-mode-dday .report-mode-switch{display:flex;align-items:end;gap:0;margin:0;flex:0 0 auto;width:auto;min-width:0}
-  .exam-report-search .report-mode-dday .report-mode-switch button{flex:0 0 108px;width:108px}
-  .exam-report-search .report-mode-dday .report-dday-field{flex:0 0 72px;width:72px;min-width:72px}
-}
-
-/* 모바일에서도 일정 검색·D-day·시험 문제 검색을 한 줄로 고정 */
-@media(max-width:700px){
-  .exam-report-search .report-mode-dday{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:end;gap:0;width:100%;margin:0}
-  .exam-report-search .report-mode-dday .report-mode-switch{display:contents}
-  .exam-report-search .report-mode-dday .report-mode-switch button{width:auto;min-width:0;flex:0 0 auto;padding:8px 4px;font-size:14px}
-  .exam-report-search .report-mode-dday .report-dday-field{grid-column:3;width:72px;min-width:72px}
-  .exam-report-search .report-mode-dday #report-mode-schedule{grid-column:1}
-  .exam-report-search .report-mode-dday #report-mode-exam{grid-column:2}
-  .exam-report-search .report-mode-dday #report-exam-dday{font-size:10px;padding:6px 1px}
-}
-
-/* 모든 입력 박스와 검색 버튼 사이를 동일한 간격으로 유지 */
-@media(min-width:701px){
-  .exam-report-search{position:static!important;box-sizing:border-box;width:100%;padding-right:18px!important;display:flex;flex-wrap:nowrap;align-items:end;gap:12px}
-  .exam-report-search .report-mode-dday{position:static!important;display:flex;align-items:end;gap:0;margin:0!important;order:7;flex:0 0 auto;width:auto;min-width:0}
-  .exam-report-search .report-mode-dday .report-mode-switch{display:flex;align-items:end;gap:12px;margin:0;flex:0 0 auto;width:auto;min-width:0}
-  .exam-report-search .report-mode-dday .report-mode-switch button{flex:0 0 108px;width:108px}
-  .exam-report-search .report-mode-dday .report-dday-field{flex:0 0 72px;width:72px;min-width:72px;margin:0}
-}
-
-
-/* 일정 모드에서는 시험 전용 결과·체크리스트·추가 링크를 숨김 */
-html[data-report-mode="schedule"] #report-practice-entry,
-html[data-report-mode="schedule"] #exam-prep-checklist,
-html[data-report-mode="schedule"] #exam-report-results,
-html[data-report-mode="schedule"] #exam-report-paging,
-html[data-report-mode="schedule"] #exam-report-status,
-html[data-report-mode="schedule"] #exam-report-retry{
+/* 내신리포트 검색 모드와 일정 결과 */
+.exam-report-search [data-report-mode="exam"][hidden],
+.exam-report-search [data-report-mode="schedule"][hidden],
+.report-quick-fields[hidden],
+.report-keyword[hidden],
+.school-calendar-results[hidden]{
   display:none!important;
 }
 
-/* 내신리포트 검색 버튼을 메인 검색 버튼과 동일한 구조로 고정 */
+.exam-report-search .report-mode-dday{
+  display:flex;
+  align-items:flex-end;
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  margin:0;
+}
 .exam-report-search .report-mode-switch{
   display:flex;
   align-items:center;
   gap:12px;
-  min-width:228px;
   width:auto;
+  min-width:228px;
+  margin:0;
 }
 .exam-report-search .report-mode-switch button{
   box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   flex:0 0 108px;
   width:108px;
   height:56px;
   min-height:56px;
-  padding:8px 14px;
+  min-width:108px;
+  padding:8px 10px;
   border:1px solid #9db7d1;
   border-radius:6px;
   background:#fff;
@@ -175,6 +42,7 @@ html[data-report-mode="schedule"] #exam-report-retry{
   font-weight:700;
   line-height:1.35;
   white-space:nowrap;
+  cursor:pointer;
 }
 .exam-report-search .report-mode-switch button[aria-pressed="true"]{
   border-color:#087bff!important;
@@ -186,52 +54,161 @@ html[data-report-mode="schedule"] #exam-report-retry{
   background:#fff!important;
   color:#163454!important;
 }
-.exam-report-search .report-mode-switch button:focus-visible{
+.exam-report-search .report-mode-switch button:focus-visible,
+.school-calendar-results button:focus-visible{
   outline:3px solid #087bff;
   outline-offset:3px;
 }
-@media(max-width:700px){
-  .exam-report-search .report-mode-switch{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
-    min-width:0;
-    width:100%;
-  }
-  .exam-report-search .report-mode-switch button{
-    width:auto;
-    min-width:0;
-    flex:initial;
-    padding:8px 10px;
+
+.exam-report-search #report-schedule-term{
+  box-sizing:border-box;
+  width:100%;
+  height:56px;
+  min-height:56px;
+  padding:8px 28px 8px 12px;
+  border:1px solid #b7c3d2;
+  border-radius:6px;
+  background:#fff;
+  color:#18243a;
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  text-align:center;
+  text-align-last:center;
+}
+.exam-report-search #school-calendar{
+  flex:0 0 72px;
+  width:72px;
+  min-width:72px;
+}
+.exam-report-search #report-exam-dday{
+  box-sizing:border-box;
+  width:72px;
+  height:56px;
+  min-height:56px;
+  min-width:72px;
+  padding:6px 2px;
+  border:1px solid #b7c3d2;
+  border-radius:6px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.school-calendar-results{
+  width:calc(100% - 32px);
+  max-width:960px;
+  margin:0 auto 22px;
+  padding:20px;
+  border:1px solid #d7e1ec;
+  border-radius:12px;
+  background:#fff;
+}
+.school-calendar-results__header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+}
+.school-calendar-results h3{
+  margin:0;
+  color:#163454;
+  font-size:22px;
+  line-height:1.4;
+}
+.school-calendar-results p{
+  margin:8px 0 0;
+  color:#526178;
+  font-size:14px;
+  line-height:1.6;
+}
+#school-calendar-results-updated{
+  margin-top:2px;
+  text-align:right;
+  white-space:nowrap;
+}
+.school-calendar-results__table-wrap{
+  margin-top:16px;
+  overflow-x:auto;
+  border:1px solid #d7e1ec;
+  border-radius:8px;
+}
+.school-calendar-results table{
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.school-calendar-results th,
+.school-calendar-results td{
+  padding:13px 14px;
+  border-bottom:1px solid #e2e8ef;
+  text-align:left;
+  vertical-align:top;
+  line-height:1.5;
+}
+.school-calendar-results th{
+  background:#f5f9fd;
+  color:#075db0;
+  font-weight:700;
+  white-space:nowrap;
+}
+.school-calendar-results td:first-child{
+  font-weight:700;
+  white-space:nowrap;
+}
+.school-calendar-results td:nth-child(2){
+  color:#163454;
+  font-weight:700;
+}
+.school-calendar-results tr:last-child td{
+  border-bottom:0;
+}
+#school-calendar-retry{
+  margin-top:16px;
+  min-height:42px;
+  padding:8px 14px;
+  border:1px solid #087bff;
+  border-radius:6px;
+  background:#087bff;
+  color:#fff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(min-width:701px){
+  .exam-report-search .report-mode-dday{
+    margin-left:auto;
   }
 }
 
-/* 모바일 겹침 방지: 검색 버튼과 D-day를 서로 다른 영역으로 분리 */
-.exam-report-search .report-mode-dday{
-  display:flex;
-  align-items:flex-end;
-  gap:12px;
-  margin-left:auto;
-  min-width:0;
-}
-.exam-report-search .report-mode-switch{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:228px;
-  width:auto;
-  flex:0 0 auto;
-}
-.exam-report-search .report-mode-dday > .report-dday-field{
-  flex:0 0 160px;
-  width:160px;
-  min-width:160px;
-}
 @media(max-width:700px){
+  .exam-report-search{
+    gap:10px;
+    padding:14px;
+  }
+  .exam-report-search > div{
+    flex:1 1 calc(50% - 10px);
+    min-width:0;
+  }
+  .exam-report-search > .report-school,
+  .exam-report-search > .report-mode-dday,
+  .exam-report-search > #school-calendar,
+  .exam-report-search .report-keyword{
+    flex:1 1 100%!important;
+    width:100%;
+    min-width:0;
+  }
   .exam-report-search .report-mode-dday{
     display:block;
-    width:100%;
-    margin-left:0;
+    margin:0;
   }
   .exam-report-search .report-mode-switch{
     display:grid;
@@ -243,54 +220,19 @@ html[data-report-mode="schedule"] #exam-report-retry{
   .exam-report-search .report-mode-switch button{
     width:100%;
     min-width:0;
+    flex:initial;
   }
-  .exam-report-search .report-mode-dday > .report-dday-field{
-    width:100%;
-    min-width:0;
-    margin-top:8px;
+  .exam-report-search #school-calendar{
+    margin-top:0;
   }
-}
-
-
-/* 메인 앱과 동일한 검색 버튼 행: 모바일에서 학기와 분리해 2등분으로 고정 */
-@media(max-width:700px){
-  .exam-report-search > .report-mode-dday{
+  .school-calendar-results{
+    width:calc(100% - 24px);
+    padding:16px;
+  }
+  .school-calendar-results__header{
     display:block;
-    flex:1 1 100%!important;
-    width:100%!important;
-    max-width:100%;
-    min-width:0;
-    margin:0;
   }
-  .exam-report-search > .report-mode-dday .report-mode-switch{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
-    width:100%;
-    min-width:0;
-  }
-  .exam-report-search > .report-mode-dday .report-mode-switch button{
-    display:flex;
-    width:100%;
-    min-width:0;
-    height:56px;
-    min-height:56px;
-    margin:0;
-    padding:8px 10px;
-    align-items:center;
-    justify-content:center;
-  }
-  .exam-report-search > #school-calendar{
-    flex:1 1 100%!important;
-    width:100%!important;
-    min-width:0;
-  }
-}
-@media(min-width:701px){
-  .exam-report-search > #school-calendar{
-    order:8;
-    flex:0 0 72px;
-    width:72px;
-    min-width:72px;
+  #school-calendar-results-updated{
+    text-align:left;
   }
 }
