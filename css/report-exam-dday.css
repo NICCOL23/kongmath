@@ -1,0 +1,9 @@
+.exam-report-search>.report-quick-fields{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(132px,1fr);align-items:end;gap:10px;flex:0 1 380px;max-width:100%;min-width:0}
+.report-quick-fields>div{min-width:0}
+.report-quick-fields #report-keyword-choice{width:100%}
+.exam-report-search #school-calendar{margin:0;padding:0;border:0;background:transparent;box-shadow:none;scroll-margin-top:100px}
+.exam-report-search .report-dday-field label{text-align:center}
+.exam-report-search #report-exam-dday{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:56px;min-height:56px;padding:8px 10px;border:1px solid #b6c1cd;border-radius:6px;background:#faf8f3;color:#163454;font:inherit;font-size:25px;font-weight:800;line-height:1.35;text-align:center;white-space:nowrap;cursor:pointer}
+.exam-report-search #report-exam-dday.report-dday-value--message{font-size:16px;white-space:normal;overflow-wrap:anywhere}
+.exam-report-search #report-exam-dday:focus-visible{outline:3px solid #163454;outline-offset:3px}
+@media(max-width:700px){.exam-report-search>.report-quick-fields{flex:1 1 100%;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.report-quick-fields label{min-height:27px}.exam-report-search #report-exam-dday{padding:8px}}

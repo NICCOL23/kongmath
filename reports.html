@@ -47,7 +47,7 @@
   <script defer src="js/exam-reports.js?v=remember-school-1"></script>
 <link rel="stylesheet" href="css/board-theme.css?v=1.24.1">
 <link rel="stylesheet" href="https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=km_board_design_css&amp;board=reports">
-<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/school-calendar.css?v=dday-center-1"><script defer src="js/school-calendar.js?v=dday-placeholder-1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"><link rel="stylesheet" href="css/report-prep-checklist.css?v=1"><script type="module" src="js/report-prep-checklist.js?v=3"></script><style>#report-practice-entry[hidden]{display:none}#report-practice-entry a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #b9cde4;border-radius:8px;background:#edf5ff;color:#075db0;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}#report-practice-entry a:focus-visible{outline:3px solid #087bff;outline-offset:3px}</style><script type="module" src="js/report-practice-link.js?v=auto-trend-1"></script><style>#report-practice-entry{display:flex;flex-wrap:wrap;gap:10px}#report-practice-entry[hidden]{display:none}</style><style>#report-practice-entry a[hidden]{display:none}</style></head>
+<link rel="stylesheet" href="css/exam-report-close.css?v=1"><link rel="stylesheet" href="css/report-image-viewer.css?v=1"><script defer src="js/report-image-viewer.js?v=1"></script><link rel="stylesheet" href="css/board-pagination.css?v=1"><script defer src="js/site-image-viewer.js?v=1"></script><script defer src="js/article-reader.js?v=contact-2"></script><link rel="stylesheet" href="css/report-exam-dday.css?v=1"><script defer src="js/report-exam-dday.js?v=1"></script><link rel="stylesheet" href="css/report-school-picker.css?v=8"><link rel="stylesheet" href="css/report-prep-checklist.css?v=1"><script type="module" src="js/report-prep-checklist.js?v=3"></script><style>#report-practice-entry[hidden]{display:none}#report-practice-entry a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #b9cde4;border-radius:8px;background:#edf5ff;color:#075db0;font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}#report-practice-entry a:focus-visible{outline:3px solid #087bff;outline-offset:3px}</style><script type="module" src="js/report-practice-link.js?v=auto-trend-1"></script><style>#report-practice-entry{display:flex;flex-wrap:wrap;gap:10px}#report-practice-entry[hidden]{display:none}</style><style>#report-practice-entry a[hidden]{display:none}</style></head>
 
 <body>
   <div id="wrap">
@@ -72,7 +72,6 @@
         <div class="inner">
           <div class="treatment-title">
             <h2 id="exam-reports-title">공쌤의 <span>내신리포트</span></h2>
-            <button type="button" class="school-calendar-shortcut" data-calendar-shortcut aria-controls="school-calendar" aria-label="학교 시험·학사일정 바로 보기"><span>학교 시험·학사일정</span><span aria-hidden="true">↓</span></button>
             <p>2026학년도 2학기 학교별 수학 기출문제 분석</p>
           </div>
           <div class="exam-report-tools">
@@ -82,7 +81,7 @@
               <div><label for="report-year">연도</label><input id="report-year" name="year" type="number" min="2000" max="2100" value="2026" placeholder="전체" style="width:88px"></div>
               <div><label for="report-term">학기</label><select id="report-term" name="term"><option value="">전체</option><option value="1">1학기</option><option value="2">2학기</option></select></div>
               <div><label for="report-exam">시험</label><select id="report-exam" name="exam"><option value="">전체</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>기타</option></select></div>
-              <div><label for="report-keyword-choice">자주 찾는 검색어</label><select id="report-keyword-choice"><option value="">전체 내용</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>서술형</option><option>서답형</option><option>고난도</option><option>기출문제</option><option>다음 시험 대비</option><option value="__direct">직접 입력</option></select></div>
+              <div class="report-quick-fields"><div class="report-keyword-choice-field"><label for="report-keyword-choice">자주 찾는 검색어</label><select id="report-keyword-choice"><option value="">전체 내용</option><option>중간고사</option><option>기말고사</option><option>정기고사</option><option>서술형</option><option>서답형</option><option>고난도</option><option>기출문제</option><option>다음 시험 대비</option><option value="__direct">직접 입력</option></select></div><div id="school-calendar" class="report-dday-field" aria-busy="false"><label for="report-exam-dday">D-day</label><button id="report-exam-dday" class="report-dday-value report-dday-value--message" type="button" aria-live="polite" aria-label="시험 D-day: 학교와 학년을 선택해 주세요">—</button></div></div>
               <div class="report-keyword"><label for="report-keyword">제목·본문 검색</label><input id="report-keyword" name="keyword" type="search" maxlength="100" placeholder="선택하거나 직접 입력"></div>
               <button type="submit">검색</button><button type="reset">초기화</button>
             </form>
@@ -98,25 +97,6 @@
             <button type="button" data-prep-retry hidden>체크리스트 다시 불러오기</button>
             <div data-prep-content></div>
             <div data-prep-source hidden></div>
-          </section>
-          <section id="school-calendar" aria-labelledby="school-calendar-heading" aria-busy="false" hidden>
-            <h3 id="school-calendar-heading" tabindex="-1" data-calendar-heading>학교 시험·학사일정</h3>
-            <div data-calendar-controls hidden>
-              <div class="school-calendar-month">
-                <label for="school-calendar-month">일정 조회 월</label>
-                <button type="button" data-calendar-step="-1" aria-label="이전 달">이전</button>
-                <input id="school-calendar-month" type="month" min="2000-01" max="2100-12" data-calendar-month>
-                <button type="button" data-calendar-step="1" aria-label="다음 달">다음</button>
-              </div>
-              <div class="school-calendar-filters" role="group" aria-label="학사일정 종류">
-                <button type="button" data-calendar-filter="all" aria-pressed="true">전체 일정</button>
-                <button type="button" data-calendar-filter="exams" aria-pressed="false">시험 일정</button>
-              </div>
-            </div>
-            <p data-calendar-status role="status">위에서 학교를 선택하면 시험·방학·개학 등 학사일정을 볼 수 있습니다.</p>
-            <button type="button" data-calendar-retry hidden>일정 다시 불러오기</button>
-            <ul data-calendar-list tabindex="0" aria-label="선택한 학교의 월별 학사일정"></ul>
-            <p data-calendar-note hidden></p>
           </section>
           <ul class="exam-report-list" id="exam-report-results" aria-busy="true"></ul>
           <nav class="exam-report-paging" id="exam-report-paging" aria-label="분석 목록 페이지"></nav>
