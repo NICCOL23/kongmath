@@ -81,3 +81,6 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   font-size:18px;font-weight:700;text-align:center;text-align-last:center;
   border:1px solid #b7c3d2;border-radius:6px;background:#fff;color:#18243a;
 }
+
+/* 선택 박스와 검색 모드 버튼을 모두 동일한 높이로 정렬 */
+.report-mode-switch button{height:56px;min-height:56px;box-sizing:border-box}
