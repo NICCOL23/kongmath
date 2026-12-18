@@ -13,6 +13,41 @@
   const status = document.querySelector('#school-calendar-results-status');
   const retry = document.querySelector('#school-calendar-retry');
   const modeButtons = [...document.querySelectorAll('[data-report-mode-button]')];
+  const modeGroup = form.querySelector('.report-mode-dday');
+  const modeSwitch = form.querySelector('.report-mode-switch');
+  const ddayField = form.querySelector('#school-calendar');
+  function normalizeModeButtonLayout() {
+    if (!modeGroup || !modeSwitch) return;
+    // 이전 HTML에 D-day가 버튼 그룹 안에 남아 있어도 실행 시 분리합니다.
+    if (ddayField && ddayField.parentElement === modeGroup) form.insertBefore(ddayField, modeGroup.nextSibling);
+    const mobile = window.matchMedia('(max-width: 700px)').matches;
+    modeGroup.style.setProperty('box-sizing','border-box');
+    modeGroup.style.setProperty('min-width','0');
+    modeGroup.style.setProperty('margin','0');
+    modeGroup.style.setProperty('width', mobile ? '100%' : 'auto');
+    modeGroup.style.setProperty('flex', mobile ? '1 1 100%' : '0 0 auto', 'important');
+    modeSwitch.style.setProperty('box-sizing','border-box');
+    modeSwitch.style.setProperty('width', mobile ? '100%' : 'auto');
+    modeSwitch.style.setProperty('min-width', mobile ? '0' : '228px');
+    modeSwitch.style.setProperty('display', mobile ? 'grid' : 'flex', 'important');
+    modeSwitch.style.setProperty('grid-template-columns', mobile ? 'repeat(2,minmax(0,1fr))' : 'none');
+    modeSwitch.style.setProperty('gap', mobile ? '8px' : '12px');
+    modeButtons.forEach(button => {
+      button.style.setProperty('box-sizing','border-box');
+      button.style.setProperty('width', mobile ? '100%' : '108px');
+      button.style.setProperty('min-width', mobile ? '0' : '108px');
+      button.style.setProperty('height','56px');
+      button.style.setProperty('min-height','56px');
+      button.style.setProperty('margin','0');
+    });
+    if (ddayField) {
+      ddayField.style.setProperty('flex', mobile ? '1 1 100%' : '0 0 72px', 'important');
+      ddayField.style.setProperty('width', mobile ? '100%' : '72px');
+      ddayField.style.setProperty('min-width', mobile ? '0' : '72px');
+    }
+  }
+  normalizeModeButtonLayout();
+  window.addEventListener('resize', normalizeModeButtonLayout);
   const schools = [
     ['7181070','가야여자중학교','가야여중'],['7181084','부산개성중학교','개성중','부산개성중'],
     ['7181101','덕명여자중학교','덕명여중','부산덕명여중'],['7181105','부산동중학교','동중','부산동중'],
@@ -208,7 +243,6 @@
       quickFields.hidden = next !== 'exam';
       quickFields.setAttribute('aria-hidden',String(next !== 'exam'));
     }
-    const ddayField = form.querySelector('#school-calendar');
     if (ddayField) {
       ddayField.hidden = next !== 'exam';
       ddayField.setAttribute('aria-hidden',String(next !== 'exam'));
