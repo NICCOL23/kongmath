@@ -51,7 +51,7 @@
   .exam-report-search .report-quick-fields{display:none!important}
   .exam-report-search .report-keyword{order:9}
   .exam-report-search > button{order:10}
-  .exam-report-search #report-exam-dday{height:56px;min-height:56px;padding:6px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exam-report-search #report-exam-dday,.exam-report-search #report-exam-dday.report-dday-value--message{height:56px;min-height:56px;padding:6px 4px;font-size:12px;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis}
   .exam-report-search .report-mode-switch button{padding:8px 10px;font-size:16px}
 }
 
