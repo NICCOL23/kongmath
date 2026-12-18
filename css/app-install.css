@@ -23,3 +23,5 @@
  .armi-header:has(.km-app-install:not([hidden])) .armi-mobile-trigger{min-width:44px;padding-inline:5px}
 }
 .km-app-guide{position:fixed;inset:0;margin:auto}
+
+.km-app-install-status{position:fixed;z-index:2147483000;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;padding:16px 20px;border:1px solid #d9e0e7;border-radius:10px;background:#fff;color:#163454;box-shadow:0 4px 24px #0002;font:600 16px/1.6 system-ui,sans-serif}.km-app-install-status[hidden]{display:none}.km-app-install[data-install-state=waiting]{opacity:.75}.km-app-install[data-install-state=installing]{cursor:wait}
