@@ -1,0 +1,238 @@
+/* 내신리포트 검색 모드와 일정 결과 */
+.exam-report-search [data-report-mode="exam"][hidden],
+.exam-report-search [data-report-mode="schedule"][hidden],
+.report-quick-fields[hidden],
+.report-keyword[hidden],
+.school-calendar-results[hidden]{
+  display:none!important;
+}
+
+.exam-report-search .report-mode-dday{
+  display:flex;
+  align-items:flex-end;
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  margin:0;
+}
+.exam-report-search .report-mode-switch{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:auto;
+  min-width:228px;
+  margin:0;
+}
+.exam-report-search .report-mode-switch button{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 108px;
+  width:108px;
+  height:56px;
+  min-height:56px;
+  min-width:108px;
+  padding:8px 10px;
+  border:1px solid #9db7d1;
+  border-radius:6px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-weight:700;
+  line-height:1.35;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.exam-report-search .report-mode-switch button[aria-pressed="true"]{
+  border-color:#087bff!important;
+  background:#087bff!important;
+  color:#fff!important;
+}
+.exam-report-search .report-mode-switch button[aria-pressed="false"]{
+  border-color:#9db7d1!important;
+  background:#fff!important;
+  color:#163454!important;
+}
+.exam-report-search .report-mode-switch button:focus-visible,
+.school-calendar-results button:focus-visible{
+  outline:3px solid #087bff;
+  outline-offset:3px;
+}
+
+.exam-report-search #report-schedule-term{
+  box-sizing:border-box;
+  width:100%;
+  height:56px;
+  min-height:56px;
+  padding:8px 28px 8px 12px;
+  border:1px solid #b7c3d2;
+  border-radius:6px;
+  background:#fff;
+  color:#18243a;
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  text-align:center;
+  text-align-last:center;
+}
+.exam-report-search #school-calendar{
+  flex:0 0 72px;
+  width:72px;
+  min-width:72px;
+}
+.exam-report-search #report-exam-dday{
+  box-sizing:border-box;
+  width:72px;
+  height:56px;
+  min-height:56px;
+  min-width:72px;
+  padding:6px 2px;
+  border:1px solid #b7c3d2;
+  border-radius:6px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.school-calendar-results{
+  width:calc(100% - 32px);
+  max-width:960px;
+  margin:0 auto 22px;
+  padding:20px;
+  border:1px solid #d7e1ec;
+  border-radius:12px;
+  background:#fff;
+}
+.school-calendar-results__header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+}
+.school-calendar-results h3{
+  margin:0;
+  color:#163454;
+  font-size:22px;
+  line-height:1.4;
+}
+.school-calendar-results p{
+  margin:8px 0 0;
+  color:#526178;
+  font-size:14px;
+  line-height:1.6;
+}
+#school-calendar-results-updated{
+  margin-top:2px;
+  text-align:right;
+  white-space:nowrap;
+}
+.school-calendar-results__table-wrap{
+  margin-top:16px;
+  overflow-x:auto;
+  border:1px solid #d7e1ec;
+  border-radius:8px;
+}
+.school-calendar-results table{
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.school-calendar-results th,
+.school-calendar-results td{
+  padding:13px 14px;
+  border-bottom:1px solid #e2e8ef;
+  text-align:left;
+  vertical-align:top;
+  line-height:1.5;
+}
+.school-calendar-results th{
+  background:#f5f9fd;
+  color:#075db0;
+  font-weight:700;
+  white-space:nowrap;
+}
+.school-calendar-results td:first-child{
+  font-weight:700;
+  white-space:nowrap;
+}
+.school-calendar-results td:nth-child(2){
+  color:#163454;
+  font-weight:700;
+}
+.school-calendar-results tr:last-child td{
+  border-bottom:0;
+}
+#school-calendar-retry{
+  margin-top:16px;
+  min-height:42px;
+  padding:8px 14px;
+  border:1px solid #087bff;
+  border-radius:6px;
+  background:#087bff;
+  color:#fff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(min-width:701px){
+  .exam-report-search .report-mode-dday{
+    margin-left:auto;
+  }
+}
+
+@media(max-width:700px){
+  .exam-report-search{
+    gap:10px;
+    padding:14px;
+  }
+  .exam-report-search > div{
+    flex:1 1 calc(50% - 10px);
+    min-width:0;
+  }
+  .exam-report-search > .report-school,
+  .exam-report-search > .report-mode-dday,
+  .exam-report-search > #school-calendar,
+  .exam-report-search .report-keyword{
+    flex:1 1 100%!important;
+    width:100%;
+    min-width:0;
+  }
+  .exam-report-search .report-mode-dday{
+    display:block;
+    margin:0;
+  }
+  .exam-report-search .report-mode-switch{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    min-width:0;
+  }
+  .exam-report-search .report-mode-switch button{
+    width:100%;
+    min-width:0;
+    flex:initial;
+  }
+  .exam-report-search #school-calendar{
+    margin-top:0;
+  }
+  .school-calendar-results{
+    width:calc(100% - 24px);
+    padding:16px;
+  }
+  .school-calendar-results__header{
+    display:block;
+  }
+  #school-calendar-results-updated{
+    text-align:left;
+  }
+}
