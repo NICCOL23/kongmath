@@ -29,9 +29,11 @@
   const inputDate = value => new Date(Date.UTC(Number(value.slice(0,4)),Number(value.slice(5,7))-1,Number(value.slice(8,10))));
   const isoDate = date => date.toISOString().slice(0,10);
   const yearBounds = year => ({from: year+'-01-01', to: year+'-12-31'});
-  const semesterOf = value => {
-    const month = Number(String(value || '').slice(4,6));
-    return month <= 2 || month >= 9 ? '2' : '1';
+  // 학년도 기준으로 조회합니다. 2학기는 다음 해 3월까지 이어집니다.
+  const semesterBounds = (year, semester) => {
+    if (semester === '1') return {from: year+'-03-01', to: year+'-08-31'};
+    if (semester === '2') return {from: year+'-09-01', to: String(Number(year)+1)+'-03-31'};
+    return yearBounds(year);
   };
   const majorCategory = row => {
     const name = String(row.EVENT_NM || '') + ' ' + String(row.EVENT_CNTNT || '');
@@ -115,8 +117,9 @@
   }
   function readQuery() {
     const year = /^\d{4}$/.test(yearInput.value) ? yearInput.value : String(new Date().getFullYear());
-    const bounds = yearBounds(year);
-    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,semester:semesterInput?.value || '',from:bounds.from,to:bounds.to};
+    const semester = semesterInput?.value || '';
+    const bounds = semesterBounds(year, semester);
+    return {school:findSchool(schoolInput.value.trim()),grade:gradeInput.value,year,semester,from:bounds.from,to:bounds.to};
   }
   async function load() {
     const query = readQuery();
@@ -129,7 +132,7 @@
       let rows = await fetchRange(query.school,query.from,query.to,controller.signal);
       rows = rows.filter(row => {
         const grade = schoolGrade(row,query.school,query.grade);
-        return grade && (!query.semester || semesterOf(row.AA_YMD) === query.semester);
+        return grade;
       }).sort((a,b) => (a.AA_YMD || '').localeCompare(b.AA_YMD || '') || (a.EVENT_NM || '').localeCompare(b.EVENT_NM || ''));
       const majorRows = renderRows(rows,query.school,query.grade);
       const label = query.school[2] || query.school[1];
