@@ -1,4 +1,4 @@
-import {schools,materials,canonicalSchool,filterMaterials} from './archive-data.js';
+import {schools,materials,canonicalSchool,filterMaterials} from './archive-data.js?v=school-pdfs-1';
 import {config,authorizeDownload,safeURL} from './archive-access.js';
 import {initSchoolPicker} from './school-picker.js';
 const school=document.querySelector('#report-school'),grade=document.querySelector('#report-grade'),form=document.querySelector('#exam-report-search'),results=document.querySelector('#archive-results'),dialog=document.querySelector('#access-dialog'),errorBox=document.querySelector('#archive-error');
@@ -63,9 +63,9 @@ function render(){
     const card=text('article','','material-card'),top=text('div','','card-top');top.append(text('span',`${material.school} · ${material.grade}`,'school-badge'),text('span',material.exam,'exam-kind'));
     const heading=text('h3',material.title);heading.id=`material-${material.id}`;card.setAttribute('aria-labelledby',heading.id);
     const meta=text('p','','material-meta');meta.append(text('span',`${material.questionCount}문항`),text('span',material.difficulty));
-    const actions=text('div','','card-actions'),preview=text('a','무료 맛보기 (1~2p)','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
+    const actions=text('div','','card-actions'),preview=text('a','문제 미리보기 (1p)','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
     const full=text('button',config.accessMode==='public'?'전체 문제·해설 PDF 무료 다운로드':'전체 문제·해설 PDF 다운로드','button primary');full.type='button';full.disabled=downloadBusy;full.setAttribute('aria-label',`${material.title} 전체 문제·해설 PDF${config.accessMode==='public'?' 무료':''} 다운로드`);full.addEventListener('click',()=>download(material,full));
-    actions.append(preview,full);card.append(top,heading,meta,text('p','기능 확인용 샘플 자료','sample-badge'),actions);results.append(card);
+    actions.append(preview,full);card.append(top,heading,meta,text('p',material.sourceLabel||'리포트 참고 창작문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
   }
   document.querySelector('#archive-count').textContent=`자료 ${rows.length}개`;document.querySelector('#archive-empty').hidden=rows.length>0;
 }
