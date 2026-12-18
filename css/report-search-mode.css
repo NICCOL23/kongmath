@@ -120,3 +120,14 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   .exam-report-search .report-mode-dday .report-mode-switch button{flex:0 0 108px;width:108px}
   .exam-report-search .report-mode-dday .report-dday-field{flex:0 0 72px;width:72px;min-width:72px}
 }
+
+/* 모바일에서도 일정 검색·D-day·시험 문제 검색을 한 줄로 고정 */
+@media(max-width:700px){
+  .exam-report-search .report-mode-dday{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:end;gap:2px;width:100%;margin:0}
+  .exam-report-search .report-mode-dday .report-mode-switch{display:contents}
+  .exam-report-search .report-mode-dday .report-mode-switch button{width:auto;min-width:0;flex:0 0 auto;padding:8px 4px;font-size:14px}
+  .exam-report-search .report-mode-dday .report-dday-field{grid-column:2;width:72px;min-width:72px}
+  .exam-report-search .report-mode-dday #report-mode-schedule{grid-column:1}
+  .exam-report-search .report-mode-dday #report-mode-exam{grid-column:3}
+  .exam-report-search .report-mode-dday #report-exam-dday{font-size:10px;padding:6px 1px}
+}
