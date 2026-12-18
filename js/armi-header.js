@@ -1,6 +1,6 @@
 // 설치 이벤트를 외부 스크립트 로딩 전에도 보존합니다.
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); window.kmDeferredInstallPrompt = event; });
-if (!document.querySelector('script[data-km-app-install]')) { const app = document.createElement('script'); app.src='/js/app-install.js?v=2'; app.dataset.kmAppInstall=''; document.head.append(app); }
+if (!document.querySelector('script[data-km-app-install]')) { const app = document.createElement('script'); app.src='/js/app-install.js?v=3'; app.dataset.kmAppInstall=''; document.head.append(app); }
 (() => {
   const header = document.querySelector(".armi-header");
   const nav = header.querySelector(".armi-nav");
