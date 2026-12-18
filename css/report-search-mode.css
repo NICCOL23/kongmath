@@ -55,3 +55,12 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   .exam-report-search [data-report-mode=schedule]{flex:1 1 calc(50% - 10px);min-width:0}
   .exam-report-search [data-report-mode=schedule] select{width:100%}
 }
+
+/* 학기 선택을 검색 버튼과 같은 크기의 한 줄 박스로 정렬 */
+@media(min-width:601px){
+  .exam-report-search [data-report-mode=schedule]{flex:0 0 124px;min-width:124px}
+}
+.exam-report-search [data-report-mode=schedule] select{font-weight:700}
+@media(max-width:600px){
+  .exam-report-search [data-report-mode=schedule]{flex:1 1 calc(50% - 10px);min-width:0}
+}
