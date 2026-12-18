@@ -250,3 +250,47 @@ html[data-report-mode="schedule"] #exam-report-retry{
     margin-top:8px;
   }
 }
+
+
+/* 메인 앱과 동일한 검색 버튼 행: 모바일에서 학기와 분리해 2등분으로 고정 */
+@media(max-width:700px){
+  .exam-report-search > .report-mode-dday{
+    display:block;
+    flex:1 1 100%!important;
+    width:100%!important;
+    max-width:100%;
+    min-width:0;
+    margin:0;
+  }
+  .exam-report-search > .report-mode-dday .report-mode-switch{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    min-width:0;
+  }
+  .exam-report-search > .report-mode-dday .report-mode-switch button{
+    display:flex;
+    width:100%;
+    min-width:0;
+    height:56px;
+    min-height:56px;
+    margin:0;
+    padding:8px 10px;
+    align-items:center;
+    justify-content:center;
+  }
+  .exam-report-search > #school-calendar{
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0;
+  }
+}
+@media(min-width:701px){
+  .exam-report-search > #school-calendar{
+    order:8;
+    flex:0 0 72px;
+    width:72px;
+    min-width:72px;
+  }
+}
