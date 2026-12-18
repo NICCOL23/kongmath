@@ -39,14 +39,20 @@
 
 /* 시험 문제 검색: 연도 다음에 학기·시험, 검색 종류는 오른쪽 끝 */
 @media(min-width:701px){
-  .exam-report-search .report-school{order:1}
-  .exam-report-search > [data-report-mode=schedule]{order:2}
-  .exam-report-search > [data-report-mode=exam]:not(.report-quick-fields){order:3}
-  .exam-report-search .report-mode-switch{order:4;margin-left:auto}
-  .exam-report-search .report-dday-field{order:5;flex:0 0 132px;width:132px;min-width:132px}
+  .exam-report-search{gap:6px}
+  .exam-report-search .report-school{order:1;flex:0 0 140px;width:140px;min-width:140px}
+  .exam-report-search > div:has(> #report-grade){order:2;flex:0 0 100px;width:100px}
+  .exam-report-search > div:has(> #report-year){order:3;flex:0 0 88px;width:88px}
+  .exam-report-search > [data-report-mode=schedule]{order:4;flex:0 0 112px;width:112px;min-width:112px}
+  .exam-report-search > div:has(> #report-term){order:5;flex:0 0 112px;width:112px}
+  .exam-report-search > div:has(> #report-exam){order:6;flex:0 0 112px;width:112px}
+  .exam-report-search .report-mode-switch{order:7;margin-left:auto;flex:0 0 228px;width:228px;min-width:228px}
+  .exam-report-search .report-dday-field{order:8;flex:0 0 100px;width:100px;min-width:100px}
   .exam-report-search .report-quick-fields{display:none!important}
-  .exam-report-search .report-keyword{order:6}
-  .exam-report-search > button{order:7}
+  .exam-report-search .report-keyword{order:9}
+  .exam-report-search > button{order:10}
+  .exam-report-search #report-exam-dday{height:56px;min-height:56px;padding:6px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exam-report-search .report-mode-switch button{padding:8px 10px;font-size:16px}
 }
 
 /* 일정 검색 학기 선택과 주요 일정 요약 */
