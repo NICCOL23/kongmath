@@ -16,6 +16,9 @@
 .school-calendar-results tr:last-child td{border-bottom:0}
 .school-calendar-results td:first-child{font-weight:700;white-space:nowrap}
 #school-calendar-retry{margin-top:16px;min-height:42px;padding:8px 14px;border:1px solid #087bff;border-radius:6px;background:#087bff;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media(min-width:701px){
+ .exam-report-search .report-mode-switch{margin-left:auto}
+}
 @media(max-width:700px){
  .report-mode-switch{min-width:0;width:100%}
  .school-calendar-results{padding:16px}
