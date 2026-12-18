@@ -4,10 +4,6 @@
 .report-mode-switch button[aria-pressed=true]{border-color:#087bff;background:#087bff;color:#fff}
 .report-mode-switch button:focus-visible,.school-calendar-results button:focus-visible{outline:3px solid #087bff;outline-offset:3px}
 .exam-report-search [data-report-mode=exam][hidden],.report-schedule-fields[hidden],.school-calendar-results[hidden]{display:none}
-.report-schedule-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1 1 100%;width:100%;padding-top:4px}
-.report-schedule-fields label{display:block}
-.report-schedule-fields input,.report-schedule-fields select{width:100%}
-.report-schedule-fields .report-schedule-keyword{grid-column:span 2}
 .school-calendar-results{width:calc(100% - 32px);max-width:960px;margin:0 auto 22px;padding:20px;border:1px solid #d7e1ec;border-radius:12px;background:#fff}
 .school-calendar-results__header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
 .school-calendar-results h3{margin:0;color:#163454;font-size:22px;line-height:1.4}
@@ -22,14 +18,10 @@
 #school-calendar-retry{margin-top:16px;min-height:42px;padding:8px 14px;border:1px solid #087bff;border-radius:6px;background:#087bff;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:700px){
  .report-mode-switch{min-width:0;width:100%}
- .report-schedule-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
- .report-schedule-fields .report-schedule-keyword{grid-column:span 2}
  .school-calendar-results{padding:16px}
  .school-calendar-results__header{display:block}
  #school-calendar-results-updated{text-align:left}
 }
 @media(max-width:480px){
- .report-schedule-fields{grid-template-columns:1fr}
- .report-schedule-fields .report-schedule-keyword{grid-column:auto}
- .school-calendar-results{width:calc(100% - 24px)}
+   .school-calendar-results{width:calc(100% - 24px)}
 }
