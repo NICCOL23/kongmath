@@ -230,3 +230,20 @@
   .home-school-calendar .home-report-year,
   .home-school-calendar #home-report-term{width:100%}
 }
+
+/* 앱 화면에서 연도와 학기를 한 줄의 반쪽 폭 컨트롤로 배치 */
+.home-school-calendar__period{display:contents}
+@media(max-width:960px){
+  .home-school-calendar__period{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    min-width:0;
+    width:100%;
+  }
+  .home-school-calendar__period .home-report-year,
+  .home-school-calendar__period #home-report-term{
+    width:100%;
+    min-width:0;
+  }
+}
