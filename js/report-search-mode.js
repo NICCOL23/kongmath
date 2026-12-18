@@ -138,6 +138,16 @@
       keywordChoiceField.setAttribute('aria-hidden','true');
       keywordChoiceField.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; });
     }
+    const quickFields = form.querySelector('.report-quick-fields');
+    if (quickFields) {
+      quickFields.hidden = next !== 'exam';
+      quickFields.setAttribute('aria-hidden',String(next !== 'exam'));
+    }
+    const ddayField = form.querySelector('#school-calendar');
+    if (ddayField) {
+      ddayField.hidden = next !== 'exam';
+      ddayField.setAttribute('aria-hidden',String(next !== 'exam'));
+    }
     const examOutput = [document.querySelector('#exam-report-results'),document.querySelector('#exam-report-paging'),document.querySelector('#exam-report-status'),document.querySelector('#exam-report-retry'),document.querySelector('#exam-prep-checklist'),document.querySelector('#report-practice-entry')].filter(Boolean);
     examOutput.forEach(element => { element.hidden = next !== 'exam'; element.setAttribute('aria-hidden',String(next !== 'exam')); });
     results.hidden = next !== 'schedule'; results.setAttribute('aria-hidden',String(next !== 'schedule'));
