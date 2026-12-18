@@ -21,6 +21,8 @@ function setupHomePractice() {
     const pair = availableTrend(school.value,grade.value);
     link.hidden = !(middle || high);
     trend.hidden = !pair;
+    group.style.flexWrap = pair && (middle || high) ? 'wrap' : '';
+    trend.style.flexBasis = pair && (middle || high) ? '100%' : '';
     if(pair){trend.href=trendURL(pair);trend.setAttribute('aria-label',pair.school+' '+pair.grade+' 지난 시험 변화 비교');}
     group.hidden = link.hidden && trend.hidden; compare.hidden = link.hidden;
     if (link.hidden) return;
