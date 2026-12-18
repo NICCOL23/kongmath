@@ -196,3 +196,37 @@
   background:#0068dc!important;
   border-color:#0068dc!important;
 }
+
+/* 메인 검색 박스에 연도·학기 입력을 내신리포트와 같은 높이로 추가 */
+.home-school-calendar .home-report-year,
+.home-school-calendar #home-report-term{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:56px;
+  padding:11px 28px 11px 12px;
+  border:1px solid #a4b5c9;
+  border-radius:8px;
+  background:#fff;
+  color:#163454;
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.4;
+}
+.home-school-calendar .home-report-year{text-align:center;padding-right:12px}
+.home-school-calendar .home-report-year:focus-visible,
+.home-school-calendar #home-report-term:focus-visible{
+  outline:3px solid #0068dc;
+  outline-offset:3px;
+}
+@media(min-width:961px){
+  .home-school-calendar__form{
+    grid-template-columns:minmax(180px,1fr) 130px 120px 130px auto!important;
+    gap:10px;
+  }
+}
+@media(max-width:960px){
+  .home-school-calendar .home-report-year,
+  .home-school-calendar #home-report-term{width:100%}
+}
