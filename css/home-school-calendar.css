@@ -167,3 +167,16 @@
     padding:8px 10px;
   }
 }
+
+
+/* 메인 버튼의 활성 상태를 내신리포트와 동일하게 강제 */
+.home-school-calendar__actions > button:first-child{
+  background:#087bff!important;
+  border-color:#087bff!important;
+  color:#fff!important;
+}
+.home-school-calendar__actions > button:nth-child(2){
+  background:#fff!important;
+  border-color:#9db7d1!important;
+  color:#163454!important;
+}
