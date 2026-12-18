@@ -191,6 +191,38 @@
   const homeTerm = document.getElementById('home-report-term');
   const homeExamTerm = document.getElementById('home-report-exam-term');
   const homeScheduleTerm = document.getElementById('home-report-schedule-term');
+  const homeActions = document.querySelector('.home-school-calendar__actions');
+  const homeExamButton = homeActions?.querySelector('button[value="exam"]');
+  const homeScheduleButton = homeActions?.querySelector('button[value="schedule"]');
+  function normalizeHomeActions() {
+    if (!homeActions || !homeExamButton || !homeScheduleButton) return;
+    homeActions.append(homeExamButton, homeScheduleButton);
+    const mobile = window.matchMedia('(max-width: 700px)').matches;
+    homeActions.style.setProperty('box-sizing','border-box');
+    homeActions.style.setProperty('display','grid','important');
+    homeActions.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');
+    homeActions.style.setProperty('gap','8px');
+    homeActions.style.setProperty('width','100%','important');
+    homeActions.style.setProperty('min-width','0','important');
+    [homeExamButton,homeScheduleButton].forEach(button => {
+      button.style.setProperty('box-sizing','border-box');
+      button.style.setProperty('width','100%','important');
+      button.style.setProperty('min-width','0','important');
+      button.style.setProperty('height','56px','important');
+      button.style.setProperty('min-height','56px','important');
+      button.style.setProperty('margin','0');
+      button.style.setProperty('padding',mobile ? '8px 10px' : '8px 14px');
+      button.style.setProperty('white-space','nowrap');
+    });
+    homeExamButton.style.setProperty('background','#fff','important');
+    homeExamButton.style.setProperty('border-color','#9db7d1','important');
+    homeExamButton.style.setProperty('color','#163454','important');
+    homeScheduleButton.style.setProperty('background','#087bff','important');
+    homeScheduleButton.style.setProperty('border-color','#087bff','important');
+    homeScheduleButton.style.setProperty('color','#fff','important');
+  }
+  normalizeHomeActions();
+  window.addEventListener('resize',normalizeHomeActions);
   function syncHomePeriod() {
     if (homeYear && !/^\d{4}$/.test(homeYear.value)) homeYear.value = String(new Date().getFullYear());
   }
