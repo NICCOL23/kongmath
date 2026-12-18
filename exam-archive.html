@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="https://kongmath.com/css/armi-header.css?v=managed-layout">
   <script defer src="js/armi-header.js?v=archive-menu-1"></script>
   <script defer src="js/contact-map.js?v=contact-1"></script>
+  <script defer src="js/footer-component.js?v=managed-layout"></script>
   <link rel="stylesheet" href="css/exam-archive-school-picker.css?v=1">
-  <link rel="stylesheet" href="css/exam-archive.css?v=1">
-  <script type="module" src="js/exam-archive/exam-archive.js"></script>
+  <link rel="stylesheet" href="css/exam-archive.css?v=2">
+  <script type="module" src="js/exam-archive/exam-archive.js?v=2"></script>
 </head>
 <body class="exam-archive-page">
   <header class="armi-header">
@@ -40,6 +41,14 @@
     </form>
     <section aria-labelledby="result-title"><div class="result-heading"><h2 id="result-title">수학 시험 대비 PDF</h2><p id="archive-count" role="status" aria-live="polite"></p></div><p id="archive-error" role="alert" hidden></p><div id="archive-results" class="archive-grid"></div><div id="archive-empty" class="empty-state" hidden><h3>선택한 조건의 자료가 없습니다.</h3><p>다른 학교·학년을 선택하거나 조건을 초기화해 주세요.</p></div></section>
   </main>
-  <footer class="container archive-footer">공쌤수학원 · 학교별 수학 학습 자료</footer>
+  <div data-site-footer></div>
   <dialog id="access-dialog" class="access-dialog" aria-labelledby="access-title" aria-describedby="access-description"><div class="modal-heading"><p class="eyebrow">전체 문제·해설 PDF</p><button class="close-dialog" type="button" aria-label="안내 닫기">닫기 ×</button></div><h2 id="access-title">전용 자료 안내</h2><p id="access-description">재원생 및 프리미엄 이용권 회원 전용 자료입니다</p><p id="access-selected" class="selected-material"></p><p id="access-sale-status">프리미엄 이용권은 오픈 준비 중입니다.</p><a id="access-action" class="button primary" href="https://kongmath.com/consultation.html">학원 문의하기</a></dialog>
+  <dialog id="free-open-dialog" class="access-dialog" aria-labelledby="free-open-title" aria-describedby="free-open-description">
+    <div class="modal-heading"><p class="eyebrow">공쌤수학원 자료실</p><button type="button" class="close-dialog" data-free-close aria-label="무료 오픈 안내 닫기">닫기 ×</button></div>
+    <h2 id="free-open-title">무료 오픈 안내</h2>
+    <p id="free-open-description">오픈 기념 기간 동안 무료 회원에게도 전체 자료가 개방됩니다</p>
+    <p class="selected-material" data-free-material></p>
+    <p>현재는 로그인하지 않아도 무료로 다운로드할 수 있습니다.</p>
+    <button class="button primary" type="button" data-free-download>무료 다운로드</button>
+  </dialog>
 </body></html>

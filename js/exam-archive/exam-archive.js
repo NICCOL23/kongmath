@@ -18,7 +18,28 @@ function showAccess(material,trigger){
 dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 dialog.addEventListener('close',()=>{(opener?.isConnected?opener:grade).focus({preventScroll:true});});
+const freeDialog=document.querySelector('#free-open-dialog');
+let freeNoticeShown=false;
+freeDialog.querySelector('[data-free-close]').addEventListener('click',()=>freeDialog.close(''));
+freeDialog.querySelector('[data-free-download]').addEventListener('click',()=>freeDialog.close('download'));
+freeDialog.addEventListener('click',event=>{if(event.target!==freeDialog)return;const r=freeDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)freeDialog.close('');});
+function confirmFreeDownload(material,trigger){
+  if(freeNoticeShown)return Promise.resolve(true);
+  freeDialog.returnValue='';
+  freeDialog.querySelector('[data-free-material]').textContent=`${material.school} ${material.grade} · ${material.title}`;
+  return new Promise(resolve=>{
+    freeDialog.addEventListener('close',()=>{
+      const accepted=freeDialog.returnValue==='download';
+      if(accepted)freeNoticeShown=true;
+      if(trigger.isConnected)trigger.focus({preventScroll:true});
+      resolve(accepted);
+    },{once:true});
+    freeDialog.showModal();freeDialog.querySelector('[data-free-download]').focus();
+  });
+}
 async function download(material,button){
+  if(downloadBusy)return;
+  if(config.accessMode==='public'&&!freeNoticeShown){if(!await confirmFreeDownload(material,button))return;}
   if(downloadBusy)return;
   downloadBusy=true;const sequence=++downloadSequence;
   results.querySelectorAll('button').forEach(node=>node.disabled=true);errorBox.hidden=true;
