@@ -180,3 +180,19 @@
   border-color:#9db7d1!important;
   color:#163454!important;
 }
+
+/* 메인 버튼 순서: 시험 문제 검색은 왼쪽, 일정 검색은 오른쪽 */
+.home-school-calendar__actions > button[value="exam"]{
+  background:#fff!important;
+  border-color:#9db7d1!important;
+  color:#163454!important;
+}
+.home-school-calendar__actions > button[value="schedule"]{
+  background:#087bff!important;
+  border-color:#087bff!important;
+  color:#fff!important;
+}
+.home-school-calendar__actions > button[value="schedule"]:hover{
+  background:#0068dc!important;
+  border-color:#0068dc!important;
+}
