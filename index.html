@@ -239,11 +239,23 @@
                 </select>
                 <input type="hidden" name="year" value="">
                 <div class="home-school-calendar__actions" aria-label="검색 종류">
-                  <button type="submit" name="mode" value="schedule">일정 검색</button>
+                  <button type="button" id="home-schedule-button" data-home-mode="schedule">일정 검색</button>
                   <button type="submit" name="mode" value="exam">시험 문제 검색</button>
                 </div>
               </form>
             </section>
+              <section id="home-schedule-results" class="home-schedule-results" hidden aria-live="polite" aria-busy="false" aria-labelledby="home-schedule-results-title">
+                <div class="home-schedule-results__heading">
+                  <h4 id="home-schedule-results-title">주요 일정 요약</h4>
+                  <p id="home-schedule-results-status">학교를 선택하고 일정 검색을 눌러 주세요.</p>
+                </div>
+                <div class="home-schedule-results__table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">기간</th><th scope="col">주요 일정</th><th scope="col">정리</th><th scope="col">대상 학년</th></tr></thead>
+                    <tbody id="home-schedule-results-body"></tbody>
+                  </table>
+                </div>
+              </section>
 
 
 
