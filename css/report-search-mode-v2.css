@@ -236,3 +236,18 @@
     text-align:left;
   }
 }
+
+/* 모바일 앱 검색 상자: 입력칸 위의 설명 글자는 숨기고 접근성 라벨은 유지합니다. */
+#exam-report-search > .report-school > label,
+#exam-report-search > div:not(.report-mode-dday) > label,
+#exam-report-search .report-mode-dday label {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
