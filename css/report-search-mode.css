@@ -39,3 +39,6 @@
 .exam-report-search [data-report-mode=schedule] select{min-width:78px}
 .school-calendar-results table{min-width:650px}
 .school-calendar-results td:nth-child(2){font-weight:700;color:#163454}
+
+html[data-report-mode=exam] .exam-report-search [data-report-mode=schedule]{display:none!important}
+html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidden]{display:none!important}
