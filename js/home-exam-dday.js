@@ -110,8 +110,7 @@ function setup() {
     card.replaceChildren();
     card.classList.remove('home-exam-dday--message');
     const title = document.createElement('strong'); title.textContent = 'D-day';
-    const hint = document.createElement('p'); hint.textContent = '학교·학년을 선택해 주세요';
-    card.append(title, hint); card.hidden = false;
+    card.append(title); card.hidden = false;
   }
   async function load() {
     const id = ++version; controller?.abort(); controller = new AbortController();
