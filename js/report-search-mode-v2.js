@@ -16,6 +16,29 @@
   const modeGroup = form.querySelector('.report-mode-dday');
   const modeSwitch = form.querySelector('.report-mode-switch');
   const ddayField = form.querySelector('#school-calendar');
+  function normalizeVisibleReportSearchLabels() {
+    const hiddenLabels = [
+      '#exam-report-search > .report-school > label',
+      '#exam-report-search > div:not(.report-mode-dday) > label',
+      '#exam-report-search .report-mode-dday label'
+    ].join(',');
+    document.querySelectorAll(hiddenLabels).forEach(label => {
+      label.style.setProperty('position','absolute','important');
+      label.style.setProperty('width','1px','important');
+      label.style.setProperty('height','1px','important');
+      label.style.setProperty('padding','0','important');
+      label.style.setProperty('margin','-1px','important');
+      label.style.setProperty('overflow','hidden','important');
+      label.style.setProperty('clip','rect(0,0,0,0)','important');
+      label.style.setProperty('white-space','nowrap','important');
+      label.style.setProperty('border','0','important');
+    });
+    ['#report-schedule-term','#report-term'].forEach(selector => {
+      const option = form.querySelector(selector+' option[value=""]');
+      if (option) option.textContent = '학기 선택';
+    });
+  }
+  normalizeVisibleReportSearchLabels();
   function normalizeModeButtonLayout() {
     if (!modeGroup || !modeSwitch) return;
     // 이전 HTML에 D-day가 버튼 그룹 안에 남아 있어도 실행 시 분리합니다.
