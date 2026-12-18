@@ -43,7 +43,8 @@
   .exam-report-search > [data-report-mode=schedule]{order:2}
   .exam-report-search > [data-report-mode=exam]:not(.report-quick-fields){order:3}
   .exam-report-search .report-mode-switch{order:4;margin-left:auto}
-  .exam-report-search .report-quick-fields{order:5}
+  .exam-report-search .report-dday-field{order:5;flex:0 0 132px;width:132px;min-width:132px}
+  .exam-report-search .report-quick-fields{display:none!important}
   .exam-report-search .report-keyword{order:6}
   .exam-report-search > button{order:7}
 }
@@ -94,4 +95,12 @@ html[data-report-mode=schedule] .exam-report-search [data-report-mode=exam][hidd
   box-sizing:border-box;height:56px;min-height:56px;padding:8px 28px 8px 12px;
   font-size:18px;font-weight:700;text-align:center;text-align-last:center;
   border:1px solid #b7c3d2;border-radius:6px;background:#fff;color:#18243a;
+}
+
+/* D-day를 검색 종류 버튼 바로 오른쪽에 작은 한 줄 박스로 배치 */
+@media(min-width:701px){
+  .exam-report-search #report-exam-dday{height:56px;min-height:56px;padding:8px 8px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:700px){
+  .exam-report-search .report-dday-field{flex:1 1 calc(50% - 10px);min-width:0}
 }
