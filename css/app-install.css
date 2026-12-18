@@ -1,0 +1,25 @@
+.km-app-install{display:none!important}
+@media(max-width:960px){
+  .armi-header .km-app-install:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;min-height:44px;padding:0 9px;border:1px solid #163454;border-radius:10px;background:#163454;color:#fff;font-size:14px;font-weight:700;line-height:1.2;font-family:inherit;white-space:nowrap;cursor:pointer;margin-left:auto;margin-right:6px}
+  .armi-header .km-app-install[hidden]{display:none!important}
+}
+@media(max-width:360px){.armi-header .km-app-install:not([hidden]){padding-inline:6px;font-size:13px;margin-right:4px}}
+.km-app-guide{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:80dvh;padding:24px;border:1px solid #d9e0e7;border-radius:14px;color:#163454;background:#fff;overflow:auto;font-family:inherit}
+.km-app-guide::backdrop{background:rgb(10 25 42 / 55%)}
+.km-app-guide h2{margin:4px 0 18px;font-size:24px;line-height:1.4}
+.km-app-guide p,.km-app-guide li{font-size:16px;line-height:1.7}
+.km-app-guide ol{padding-left:23px}
+.km-app-guide button{display:block;margin:20px 0 0 auto;min-height:44px;padding:10px 20px;border:0;border-radius:7px;background:#163454;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.km-app-install:focus-visible,.km-app-guide button:focus-visible{outline:3px solid #b58a37;outline-offset:3px}
+@media(max-width:960px){
+ .armi-header:has(.km-app-install:not([hidden])) .armi-mobile-login{margin-right:0}
+ .armi-header .km-app-install:not([hidden]){margin-right:0}
+}
+@media(max-width:380px){
+ .armi-header:has(.km-app-install:not([hidden])) .armi-header-row{gap:4px}
+ .armi-header:has(.km-app-install:not([hidden])) .inner h1 a img.kong-header-logo{width:64px}
+ .armi-header:has(.km-app-install:not([hidden])) .armi-mobile-login{padding-inline:5px}
+ .armi-header:has(.km-app-install:not([hidden])) .km-header-blog{font-size:10px;padding-inline:5px}
+ .armi-header:has(.km-app-install:not([hidden])) .armi-mobile-trigger{min-width:44px;padding-inline:5px}
+}
+.km-app-guide{position:fixed;inset:0;margin:auto}
