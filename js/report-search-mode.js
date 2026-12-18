@@ -130,18 +130,23 @@
     modeButtons.forEach(button => { const active = button.dataset.reportModeButton === next; button.setAttribute('aria-pressed',String(active)); });
     const examFields = [...form.querySelectorAll('[data-report-mode="exam"]')];
     for (const field of examFields) { field.hidden = next !== 'exam'; field.setAttribute('aria-hidden',String(next !== 'exam')); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = next !== 'exam'; }); }
+    const examExtraFields = [form.querySelector('.report-quick-fields'), form.querySelector('.report-keyword')].filter(Boolean);
+    examExtraFields.forEach(field => { field.hidden = true; field.setAttribute('aria-hidden','true'); field.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; }); });
     const examOutput = [document.querySelector('#exam-report-results'),document.querySelector('#exam-report-paging'),document.querySelector('#exam-report-status'),document.querySelector('#exam-report-retry'),document.querySelector('#exam-prep-checklist'),document.querySelector('#report-practice-entry')].filter(Boolean);
     examOutput.forEach(element => { element.hidden = next !== 'exam'; element.setAttribute('aria-hidden',String(next !== 'exam')); });
     results.hidden = next !== 'schedule'; results.setAttribute('aria-hidden',String(next !== 'schedule'));
     const formActions = [...form.querySelectorAll('button[type="submit"],button[type="reset"]')];
-    formActions.forEach(control => { control.hidden = next === 'schedule'; control.setAttribute('aria-hidden',String(next === 'schedule')); control.disabled = next === 'schedule'; });
+    formActions.forEach(control => { control.hidden = true; control.setAttribute('aria-hidden','true'); control.disabled = true; });
     if (next === 'schedule') { updateUrl('schedule'); load(); }
-    else { updateUrl('exam'); if (submit) setTimeout(() => form.querySelector('button[type="submit"]')?.click(),0); }
+    else { updateUrl('exam'); if (submit) setTimeout(() => form.requestSubmit(),0); }
   }
   modeButtons.forEach(button => button.addEventListener('click',() => setMode(button.dataset.reportModeButton,true)));
   form.addEventListener('submit',event => { if (window.kmReportMode !== 'schedule') return; event.preventDefault(); event.stopImmediatePropagation(); updateUrl('schedule'); load(); },true);
   schoolInput.addEventListener('change',event => { if (window.kmReportMode === 'schedule') { event.stopImmediatePropagation(); load(); } },true);
-  for (const control of [gradeInput, yearInput]) control.addEventListener('change', () => { if (window.kmReportMode === 'schedule') load(); }, true);
+  for (const control of [gradeInput, yearInput]) control.addEventListener('change', () => { if (window.kmReportMode === 'schedule') load(); else form.requestSubmit(); }, true);
+  for (const control of [document.querySelector('#report-term'), document.querySelector('#report-exam')].filter(Boolean)) {
+    control.addEventListener('change', () => { if (window.kmReportMode === 'exam') form.requestSubmit(); }, true);
+  }
   retry.addEventListener('click',load);
   const initialMode = new URL(location.href).searchParams.get('mode') === 'exam' ? 'exam' : 'schedule';
   setMode(initialMode,false);
