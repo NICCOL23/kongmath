@@ -70,8 +70,9 @@ if(!document.querySelector('#km-community-menu-style')){const style=document.cre
         const directFamilyPage = depth === 0 && new URL(link.href).origin === 'https://kongmath.com' &&
           new URL(link.href).pathname === '/family.html';
         const reportChild = depth === 0 && row.title === '내신리포트' ? children.find(child => {try {const u=new URL(child.url);return u.origin==='https://kongmath.com' && u.pathname==='/reports.html';} catch {return false;}}) : null;
+        const reportDropdown = Boolean(reportChild && children.some(child => {try {return new URL(child.url).pathname === '/exam-archive.html';}catch{return false;}}));
         if(reportChild) link.href=reportChild.url;
-        if (children.length && depth < 20 && !reportChild) {
+        if (children.length && depth < 20 && (!reportChild || reportDropdown)) {
           const button = document.createElement('button');
           button.type = 'button'; button.textContent = row.title;
           button.className = depth === 0 ? 'armi-nav-trigger' : 'armi-group-trigger km-nav-nested-toggle';
