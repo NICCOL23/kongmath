@@ -33,3 +33,9 @@
 .exam-report-search .report-keyword-choice-field[hidden]{display:none}
 .exam-report-search .report-dday-field{min-width:0}
 .exam-report-search #report-exam-dday{height:44px;min-height:44px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 일정 검색 학기 선택과 주요 일정 요약 */
+.exam-report-search [data-report-mode=schedule][hidden]{display:none}
+.exam-report-search [data-report-mode=schedule] select{min-width:78px}
+.school-calendar-results table{min-width:650px}
+.school-calendar-results td:nth-child(2){font-weight:700;color:#163454}
