@@ -1,3 +1,4 @@
+import {availableTrend,trendURL,watchAutoTrends} from './auto-exam-trends.js?v=1';
 function setupPracticeLink() {
   const entry = document.getElementById('report-practice-entry');
   const school = document.getElementById('report-school');
@@ -11,11 +12,13 @@ function setupPracticeLink() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
-    const hasTrend = ['항도중','부산항도중','항도중학교'].includes(name) && grade.value === '중1';
+    const pair = availableTrend(school.value,grade.value,document.getElementById('report-year')?.value||'');
+    const hasTrend = !!pair;
     entry.hidden = !(middle || high || hasTrend);
     link.hidden = !(middle || high); compare.hidden = link.hidden; trend.hidden = !hasTrend;
     if (entry.hidden) return;
-    if (hasTrend) { trend.href = 'exam-trend.html?school=항도중&grade=중1&year=2026&v=1'; return; }
+    if (hasTrend) trend.href = trendURL(pair);
+    if (!(middle || high)) return;
     const set = middle ? 'middle' : 'high';
     compare.href = 'solution-compare.html?set=' + set + '&v=entry-20261217';
     compare.textContent = '서술형 풀이 비교 →';
@@ -26,10 +29,12 @@ function setupPracticeLink() {
   school.addEventListener('change',update);
   school.addEventListener('input',update);
   grade.addEventListener('change',update);
+  document.getElementById('report-year')?.addEventListener('input',update);
+  document.getElementById('report-year')?.addEventListener('change',update);
   form.addEventListener('submit',update);
   form.addEventListener('reset',()=>requestAnimationFrame(update));
   window.addEventListener('pageshow',update);
-  update();
+  watchAutoTrends(update); update();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setupPracticeLink,{once:true});
 else setupPracticeLink();

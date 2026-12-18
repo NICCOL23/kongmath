@@ -1,3 +1,4 @@
+import {availableTrend,trendURL,watchAutoTrends} from './auto-exam-trends.js?v=1';
 function setupHomePractice() {
   const school = document.getElementById('home-report-school');
   const grade = document.getElementById('home-report-grade');
@@ -17,9 +18,10 @@ function setupHomePractice() {
     const name = school.value.trim().replace(/\s+/g,'').normalize('NFC');
     const middle = ['덕명여중','부산덕명여중','덕명여자중학교'].includes(name) && grade.value === '중2';
     const high = ['양정고','부산양정고','양정고등학교'].includes(name) && grade.value === '고1';
-    const hangdo = ['항도중','부산항도중','항도중학교','부산항도중학교'].includes(name) && grade.value === '중1';
+    const pair = availableTrend(school.value,grade.value);
     link.hidden = !(middle || high);
-    trend.hidden = !hangdo;
+    trend.hidden = !pair;
+    if(pair){trend.href=trendURL(pair);trend.setAttribute('aria-label',pair.school+' '+pair.grade+' 지난 시험 변화 비교');}
     group.hidden = link.hidden && trend.hidden; compare.hidden = link.hidden;
     if (link.hidden) return;
     const set = middle ? 'middle' : 'high';
@@ -34,7 +36,7 @@ function setupHomePractice() {
   grade.addEventListener('change',update);
   form.addEventListener('submit',update);
   window.addEventListener('pageshow',update);
-  update();
+  watchAutoTrends(update); update();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHomePractice,{once:true});
 else setupHomePractice();
