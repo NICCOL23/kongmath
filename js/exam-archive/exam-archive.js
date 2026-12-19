@@ -65,8 +65,9 @@ function render(){
     const heading=text('h3',material.title);heading.id=`material-${material.id}`;card.setAttribute('aria-labelledby',heading.id);
     const meta=text('p','','material-meta');if(material.questionCount)meta.append(text('span',`${material.questionCount}문항`));if(material.difficulty)meta.append(text('span',material.difficulty));
     const actions=text('div','','card-actions'),preview=text('a','맛보기 PDF','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
+    const view=text('a','화면에서 보기','button outline');const viewURL=safeURL(material.fullUrl);if(viewURL)view.href=viewURL.href;view.target='_blank';view.rel='noopener';view.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 전체 문제·해설 PDF 화면에서 보기`);
     const full=text('button',config.accessMode==='public'?'전체 문제·해설 PDF 무료 다운로드':'전체 문제·해설 PDF 다운로드','button primary');full.type='button';full.disabled=downloadBusy;full.setAttribute('aria-label',`${material.title} 전체 문제·해설 PDF${config.accessMode==='public'?' 무료':''} 다운로드`);full.addEventListener('click',()=>download(material,full));
-    actions.append(preview,full);card.append(top,heading,meta,text('p',material.sourceLabel||'수학 연습문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
+    actions.append(preview,view,full);card.append(top,heading,meta,text('p',material.sourceLabel||'수학 연습문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
   }
   document.querySelector('#archive-count').textContent=loading?'자료 불러오는 중…':`자료 ${rows.length}개`;document.querySelector('#archive-empty').hidden=loading||rows.length>0;
 }
