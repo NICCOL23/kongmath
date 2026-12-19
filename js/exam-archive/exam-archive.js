@@ -57,22 +57,11 @@ async function download(material,button){
   }catch(error){if(sequence!==downloadSequence)return;errorBox.textContent=error.message||'자료를 불러오지 못했습니다.';errorBox.hidden=false;}
   finally{downloadBusy=false;results.querySelectorAll('button').forEach(node=>node.disabled=false);}
 }
-async function openPDF(material){
-  const url=safeURL(material.fullUrl);if(!url)return;
-  const popup=window.open('about:blank','_blank');
-  if(!popup){errorBox.textContent='새 화면이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.';errorBox.hidden=false;return;}
-  try{
-    const response=await fetch(url.href,{credentials:url.origin===location.origin?'same-origin':'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
-    if(!response.ok)throw Error('PDF를 화면에 열지 못했습니다.');
-    const blob=await response.blob();if(!/application\/pdf/i.test(blob.type)||!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('서버에서 PDF 파일을 받지 못했습니다.');
-    const objectURL=URL.createObjectURL(blob);
-    popup.document.open();
-    popup.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문제·정답·해설 보기</title><style>html,body{height:100%;margin:0;background:#eef2f6;font-family:system-ui,"Malgun Gothic",sans-serif}body{display:flex;flex-direction:column}.toolbar{height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#163454;color:#fff;font-size:15px;font-weight:700}.close{border:1px solid #fff;border-radius:6px;padding:8px 16px;background:#fff;color:#163454;font:inherit;cursor:pointer}.pdf{width:100%;flex:1;border:0;background:#fff}</style></head><body><div class="toolbar"><span>문제·정답·해설 보기</span><button class="close" id="close-viewer" type="button">닫기</button></div><iframe class="pdf" title="문제·정답·해설 PDF" src="${objectURL}"></iframe></body></html>`);
-    popup.document.close();
-    popup.document.querySelector('#close-viewer').addEventListener('click',()=>popup.close());
-    popup.document.querySelector('#close-viewer').focus();
-    setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
-  }catch(error){popup.close();errorBox.textContent=error.message||'PDF를 화면에 열지 못했습니다.';errorBox.hidden=false;}
+function viewerURL(material){
+  const url=safeURL(material.fullUrl);if(!url)return null;
+  const id=url.searchParams.get('id');
+  if(url.hostname==='kongmath.mycafe24.com'&&url.pathname.endsWith('/admin-post.php')&&url.searchParams.get('action')==='kmxea_public_pdf'&&/^\d+$/.test(id||''))return new URL(`pdf-viewer.html?id=${id}`,location.href);
+  return url;
 }
 function render(){
   downloadSequence++;
@@ -82,7 +71,7 @@ function render(){
     const heading=text('h3',material.title);heading.id=`material-${material.id}`;card.setAttribute('aria-labelledby',heading.id);
     const meta=text('p','','material-meta');if(material.questionCount)meta.append(text('span',`${material.questionCount}문항`));if(material.difficulty)meta.append(text('span',material.difficulty));
     const actions=text('div','','card-actions'),preview=text('a','맛보기 PDF','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
-    const view=text('a','화면에서 보기','button outline');const viewURL=safeURL(material.fullUrl);if(viewURL)view.href=viewURL.href;view.target='_blank';view.rel='noopener';view.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 전체 문제·해설 PDF 화면에서 보기`);view.addEventListener('click',event=>{event.preventDefault();openPDF(material);});
+    const view=text('a','화면에서 보기','button outline');const viewURL=viewerURL(material);if(viewURL)view.href=viewURL.href;view.target='_blank';view.rel='noopener';view.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 전체 문제·해설 PDF 화면에서 보기`);
     const full=text('button',config.accessMode==='public'?'전체 문제·해설 PDF 무료 다운로드':'전체 문제·해설 PDF 다운로드','button primary');full.type='button';full.disabled=downloadBusy;full.setAttribute('aria-label',`${material.title} 전체 문제·해설 PDF${config.accessMode==='public'?' 무료':''} 다운로드`);full.addEventListener('click',()=>download(material,full));
     actions.append(preview,view,full);card.append(top,heading,meta,text('p',material.sourceLabel||'수학 연습문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
   }

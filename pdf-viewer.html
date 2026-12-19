@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>문제·정답·해설 보기 | 공쌤수학원</title>
+  <style>
+    :root{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#163454;background:#eef2f6}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column}
+    .toolbar{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#163454;color:#fff;font-size:15px;font-weight:700}
+    .close{border:1px solid #fff;border-radius:6px;padding:8px 16px;background:#fff;color:#163454;font:inherit;cursor:pointer}
+    .status{margin:auto;padding:24px;text-align:center}.pdf{width:100%;flex:1;border:0;background:#fff}
+  </style>
+</head>
+<body>
+  <header class="toolbar"><span>문제·정답·해설 보기</span><button class="close" id="close-viewer" type="button">닫기</button></header>
+  <p class="status" id="status">PDF를 불러오는 중입니다…</p>
+  <iframe class="pdf" id="pdf" title="문제·정답·해설 PDF" hidden></iframe>
+  <script>
+    const status=document.querySelector('#status'),pdf=document.querySelector('#pdf');
+    const id=new URLSearchParams(location.search).get('id');
+    const source=/^\d+$/.test(id||'')?`https://kongmath.mycafe24.com/wp-admin/admin-post.php?action=kmxea_public_pdf&id=${id}`:'';
+    document.querySelector('#close-viewer').addEventListener('click',()=>{window.close();setTimeout(()=>{if(!window.closed)location.href='exam-archive.html';},150);});
+    if(!source){status.textContent='자료 주소를 확인하지 못했습니다.';}
+    else fetch(source,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(30000)})
+      .then(response=>{if(!response.ok)throw Error();return response.blob();})
+      .then(blob=>{if(!/application\/pdf/i.test(blob.type))throw Error();pdf.src=URL.createObjectURL(blob);pdf.hidden=false;status.hidden=true;})
+      .catch(()=>{status.textContent='PDF를 불러오지 못했습니다. 자료실로 돌아가 다시 시도해 주세요.';});
+  </script>
+</body>
+</html>
