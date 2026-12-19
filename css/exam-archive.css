@@ -11,3 +11,4 @@
 .exam-archive-page{font-size:16px}.exam-archive-page .archive-intro h1{font-size:clamp(28px,3.3vw,40px)}.exam-archive-page main.container{padding-top:0}.exam-archive-page .archive-footer{background:#fff}
 .exam-archive-page main :is(h1,h2,h3){color:var(--navy)}.exam-archive-page .archive-intro>p:not(.eyebrow):not(.demo-note){color:var(--navy)}
 .exam-archive-page [data-site-footer]{margin-top:64px}#free-open-dialog .button{width:100%}
+.card-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.card-actions .primary{grid-column:1/-1}

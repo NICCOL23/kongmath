@@ -57,6 +57,18 @@ async function download(material,button){
   }catch(error){if(sequence!==downloadSequence)return;errorBox.textContent=error.message||'자료를 불러오지 못했습니다.';errorBox.hidden=false;}
   finally{downloadBusy=false;results.querySelectorAll('button').forEach(node=>node.disabled=false);}
 }
+async function openPDF(material){
+  const url=safeURL(material.fullUrl);if(!url)return;
+  const popup=window.open('about:blank','_blank');
+  if(!popup){errorBox.textContent='새 화면이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.';errorBox.hidden=false;return;}
+  popup.document.title='PDF 불러오는 중…';popup.document.body.textContent='PDF를 불러오는 중입니다…';
+  try{
+    const response=await fetch(url.href,{credentials:url.origin===location.origin?'same-origin':'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
+    if(!response.ok)throw Error('PDF를 화면에 열지 못했습니다.');
+    const blob=await response.blob();if(!/application\/pdf/i.test(blob.type)||!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('서버에서 PDF 파일을 받지 못했습니다.');
+    const objectURL=URL.createObjectURL(blob);popup.location.replace(objectURL);setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+  }catch(error){popup.close();errorBox.textContent=error.message||'PDF를 화면에 열지 못했습니다.';errorBox.hidden=false;}
+}
 function render(){
   downloadSequence++;
   const rows=filterMaterials(materials,school.value,grade.value);results.replaceChildren();errorBox.hidden=true;
@@ -65,7 +77,7 @@ function render(){
     const heading=text('h3',material.title);heading.id=`material-${material.id}`;card.setAttribute('aria-labelledby',heading.id);
     const meta=text('p','','material-meta');if(material.questionCount)meta.append(text('span',`${material.questionCount}문항`));if(material.difficulty)meta.append(text('span',material.difficulty));
     const actions=text('div','','card-actions'),preview=text('a','맛보기 PDF','button outline');const previewURL=safeURL(material.previewUrl);if(previewURL)preview.href=previewURL.href;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 무료 맛보기 PDF 새 탭`);
-    const view=text('a','화면에서 보기','button outline');const viewURL=safeURL(material.fullUrl);if(viewURL)view.href=viewURL.href;view.target='_blank';view.rel='noopener';view.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 전체 문제·해설 PDF 화면에서 보기`);
+    const view=text('a','화면에서 보기','button outline');const viewURL=safeURL(material.fullUrl);if(viewURL)view.href=viewURL.href;view.target='_blank';view.rel='noopener';view.setAttribute('aria-label',`${material.school} ${material.grade} ${material.title} 전체 문제·해설 PDF 화면에서 보기`);view.addEventListener('click',event=>{event.preventDefault();openPDF(material);});
     const full=text('button',config.accessMode==='public'?'전체 문제·해설 PDF 무료 다운로드':'전체 문제·해설 PDF 다운로드','button primary');full.type='button';full.disabled=downloadBusy;full.setAttribute('aria-label',`${material.title} 전체 문제·해설 PDF${config.accessMode==='public'?' 무료':''} 다운로드`);full.addEventListener('click',()=>download(material,full));
     actions.append(preview,view,full);card.append(top,heading,meta,text('p',material.sourceLabel||'수학 연습문제 · 정답·해설 포함','sample-badge'),actions);results.append(card);
   }
