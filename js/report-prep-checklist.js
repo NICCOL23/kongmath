@@ -109,17 +109,6 @@ function setupChecklist(panel) {
   const grade = document.getElementById('report-grade');
   const heading = panel.querySelector('[data-prep-heading]');
   const status = panel.querySelector('[data-prep-status]');
-  const updated = createNode('p', 'exam-prep__report-meta');
-  updated.dataset.prepUpdated = '';
-  updated.hidden = true;
-  status.after(updated);
-  function showUpdatedTime() {
-    updated.textContent = '마지막 갱신: ' + new Date(loadedAt).toLocaleString('ko-KR', {
-      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-    }) + ' (한국 시간) · 1분마다 자동 확인';
-    updated.hidden = false;
-  }
   const content = panel.querySelector('[data-prep-content]');
   const retry = panel.querySelector('[data-prep-retry]');
   const hint = document.querySelector('[data-prep-hint]');
@@ -232,7 +221,6 @@ function setupChecklist(panel) {
     picker.append(label, select);
     fragment.append(picker);
     fragment.append(createNode('p', 'exam-prep__report-title', report.title));
-    fragment.append(createNode('p', 'exam-prep__report-meta', report.date + ' 등록 · 아래 항목은 이 시험 분석의 대비 포인트입니다.'));
     const items = extractPrepFromHTML(report.body);
     if (!items.length) {
       fragment.append(createNode('p', 'exam-prep__empty', '이 리포트에는 가져올 수 있는 대비 포인트 구간이 없습니다. 분석 본문에서 확인해 주세요.'));
@@ -292,7 +280,6 @@ function setupChecklist(panel) {
     controller = new AbortController();
     if (!chosen.school || !chosen.grade) {
       viewId++; reports = []; activeReport = null; loadedKey = ''; renderedSignature = '';
-      updated.hidden = true; updated.textContent = '';
       panel.hidden = true; panel.setAttribute('aria-busy', 'false'); content.replaceChildren();
       return;
     }
@@ -301,7 +288,7 @@ function setupChecklist(panel) {
     retry.hidden = true;
     if (!force && key === loadedKey && Date.now() - loadedAt < 300000) return;
     const sameSelection = key === loadedKey;
-    if (!sameSelection) { updated.hidden = true; updated.textContent = ''; viewId++; content.replaceChildren(); activeReport = null; reports = []; renderedSignature = ''; }
+    if (!sameSelection) { viewId++; content.replaceChildren(); activeReport = null; reports = []; renderedSignature = ''; }
     panel.setAttribute('aria-busy', 'true');
     status.textContent = sameSelection ? '공개 리포트를 다시 확인하고 있습니다.' : '선택한 학교·학년의 대비 포인트를 불러오는 중입니다.';
     status.hidden = false;
@@ -310,7 +297,6 @@ function setupChecklist(panel) {
       if (id !== requestId) return;
       const followedLatest = !activeReport || activeReport.id === reports[0]?.id;
       reports = found; loadedKey = key; loadedAt = Date.now();
-      showUpdatedTime();
       if (!reports.length) {
         viewId++; content.replaceChildren(); activeReport = null; renderedSignature = '';
         status.textContent = '선택한 학교·학년과 연도·학기·시험 조건에 맞는 공개 내신리포트가 없습니다. 다른 조건을 선택해 주세요.';
