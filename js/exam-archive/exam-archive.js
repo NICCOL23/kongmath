@@ -61,12 +61,17 @@ async function openPDF(material){
   const url=safeURL(material.fullUrl);if(!url)return;
   const popup=window.open('about:blank','_blank');
   if(!popup){errorBox.textContent='새 화면이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.';errorBox.hidden=false;return;}
-  popup.document.title='PDF 불러오는 중…';popup.document.body.textContent='PDF를 불러오는 중입니다…';
   try{
     const response=await fetch(url.href,{credentials:url.origin===location.origin?'same-origin':'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
     if(!response.ok)throw Error('PDF를 화면에 열지 못했습니다.');
     const blob=await response.blob();if(!/application\/pdf/i.test(blob.type)||!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('서버에서 PDF 파일을 받지 못했습니다.');
-    const objectURL=URL.createObjectURL(blob);popup.location.replace(objectURL);setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+    const objectURL=URL.createObjectURL(blob);
+    popup.document.open();
+    popup.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문제·정답·해설 보기</title><style>html,body{height:100%;margin:0;background:#eef2f6;font-family:system-ui,"Malgun Gothic",sans-serif}body{display:flex;flex-direction:column}.toolbar{height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#163454;color:#fff;font-size:15px;font-weight:700}.close{border:1px solid #fff;border-radius:6px;padding:8px 16px;background:#fff;color:#163454;font:inherit;cursor:pointer}.pdf{width:100%;flex:1;border:0;background:#fff}</style></head><body><div class="toolbar"><span>문제·정답·해설 보기</span><button class="close" id="close-viewer" type="button">닫기</button></div><iframe class="pdf" title="문제·정답·해설 PDF" src="${objectURL}"></iframe></body></html>`);
+    popup.document.close();
+    popup.document.querySelector('#close-viewer').addEventListener('click',()=>popup.close());
+    popup.document.querySelector('#close-viewer').focus();
+    setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
   }catch(error){popup.close();errorBox.textContent=error.message||'PDF를 화면에 열지 못했습니다.';errorBox.hidden=false;}
 }
 function render(){
