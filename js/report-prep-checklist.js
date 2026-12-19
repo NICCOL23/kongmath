@@ -246,10 +246,8 @@ function setupChecklist(panel) {
     count.setAttribute('role', 'status'); count.setAttribute('aria-live', 'polite');
     const list = createNode('ul', 'exam-prep__list');
     const entries = [];
-    const storageNote = createNode('p', 'exam-prep__storage');
     function updateCount() {
       count.textContent = items.length + '개 중 ' + entries.filter(({ checkbox }) => checkbox.checked).length + '개 확인';
-      storageNote.textContent = storageAvailable ? '체크 상태는 이 브라우저에 저장됩니다.' : '체크 상태는 현재 화면에서만 유지됩니다.';
     }
     items.forEach((item, index) => {
       const key = itemKey(item);
@@ -278,7 +276,7 @@ function setupChecklist(panel) {
       writeProgress(report.id, progress); updateCount();
     });
     updateCount();
-    const footer = createNode('div', 'exam-prep__footer'); footer.append(storageNote, clear);
+    const footer = createNode('div', 'exam-prep__footer'); footer.append(clear);
     fragment.append(count, list, footer);
     content.replaceChildren(fragment);
     renderedSignature = signature(report);
@@ -306,6 +304,7 @@ function setupChecklist(panel) {
     if (!sameSelection) { updated.hidden = true; updated.textContent = ''; viewId++; content.replaceChildren(); activeReport = null; reports = []; renderedSignature = ''; }
     panel.setAttribute('aria-busy', 'true');
     status.textContent = sameSelection ? '공개 리포트를 다시 확인하고 있습니다.' : '선택한 학교·학년의 대비 포인트를 불러오는 중입니다.';
+    status.hidden = false;
     try {
       const found = await collectPrepReports(chosen, controller.signal);
       if (id !== requestId) return;
@@ -318,12 +317,14 @@ function setupChecklist(panel) {
         return;
       }
       const selected = sameSelection && activeReport && !followedLatest ? reports.find(report => report.id === activeReport.id) || reports[0] : reports[0];
-      status.textContent = '공개 내신리포트의 ‘다음 시험 대비 포인트’를 원문 그대로 모았습니다.';
+      status.textContent = '';
+      status.hidden = true;
       if (renderedSignature !== signature(selected) || !sameSelection) renderReport(selected);
     } catch (error) {
       if (id !== requestId || error.name === 'AbortError') return;
       viewId++; content.replaceChildren(); activeReport = null; loadedKey = ''; renderedSignature = '';
       status.textContent = '체크리스트를 불러오지 못했습니다. 아래 내신리포트와 학사일정은 계속 이용할 수 있습니다.';
+      status.hidden = false;
       retry.hidden = false;
     } finally { if (id === requestId) panel.setAttribute('aria-busy', 'false'); }
   }
