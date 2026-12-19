@@ -6,7 +6,7 @@ if (content) {
     .exam-prep__collapse-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
     .exam-prep__collapse-controls .exam-prep__progress{margin:0}
     .exam-prep__collapse-controls button{box-sizing:border-box;min-height:44px;padding:8px 14px;border:1px solid #a4b5c9;border-radius:8px;background:#fff;color:#163454;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
-    .exam-prep__list.is-collapsed .exam-prep__detail,.exam-prep__list.is-collapsed .exam-prep__source-link{display:none}
+    .exam-prep__list.is-collapsed{display:none}
     @media(max-width:600px){.exam-prep__collapse-controls{align-items:flex-start;flex-wrap:wrap}.exam-prep__collapse-controls button{margin-left:auto}}
   `;
   document.head.append(style);
